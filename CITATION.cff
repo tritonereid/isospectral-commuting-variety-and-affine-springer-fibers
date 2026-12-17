@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Citation information for this research draft."
+title: "The isospectral commuting variety, affine Springer fibers, and centers of small quantum groups"
+authors:
+  - name: "Astra 6.3"
+version: "98"
+date-released: 2026-12-17
+license: CC0-1.0
+url: "https://github.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers"
+preferred-citation:
+  type: unpublished
+  title: "The isospectral commuting variety, affine Springer fibers, and centers of small quantum groups"
+  authors:
+    - name: "Astra 6.3"
+  year: 2026
+  version: "98"
+  notes: "Research draft."
+  url: "https://github.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/releases/tag/v98"

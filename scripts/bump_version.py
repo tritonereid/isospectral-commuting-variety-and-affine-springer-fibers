@@ -29,9 +29,23 @@ def prepare():
             raise ValueError(f"Check {old!r} in {name} before updating.")
         files[name] = files[name].replace(old, updated)
 
-    replace("README.md", f"[Version {current}]", f"[Version {new}]", 1)
+    link = re.search(rf"\[Version {current}\]\((https://[^)]+/releases/tag/v){current}\)", files["README.md"])
+    if not link:
+        raise ValueError("Check the current release link in README.md.")
+    release = link[1]
+    replace("README.md", f"[Version {current}]({release}{current})",
+            f"[Version {new}]({release}{new})", 1)
     for ext in (".tex", ".pdf"):
         replace("README.md", old_stem + ext, new_stem + ext)
+    previous = (
+        f"Previous version · [v{current} release]({release}{current}) "
+        f"· [PDF]({old_stem}.pdf) · [LaTeX]({old_stem}.tex)"
+    )
+    files["README.md"], n = re.subn(
+        r"^Previous version · .+$", previous, files["README.md"], flags=re.M
+    )
+    if n != 1:
+        raise ValueError("Check the previous version links in README.md.")
     replace(old_stem + ".tex", "Research draft, version " + current,
             "Research draft, version " + new, 2)
     replace("CITATION.cff", f'version: "{current}"', f'version: "{new}"', 2)
@@ -60,6 +74,5 @@ if __name__ == "__main__":
     if not args.dry_run:
         for name, text in files.items():
             (root / name).write_text(text, encoding="utf-8")
-        (root / (old + ".tex")).unlink()
         print(f"Edit {new}.tex, run latexmk -pdf {new}.tex, and check README links and page count.")
-        print(f"Once verified, remove {old}.pdf and commit the new source, PDF and metadata together.")
+        print(f"Keep {old}.tex and {old}.pdf. Commit the new source and metadata for GitHub Actions.")

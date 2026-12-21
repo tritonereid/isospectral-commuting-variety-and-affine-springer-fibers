@@ -1,0 +1,18 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+✔ [3126/3129] Built Commuting.ShortV2.Main (228s)
+✔ [3127/3129] Built Commuting.V2.Theorem (77s)
+✔ [3128/3129] Built Commuting (15s)
+Build completed successfully (3129 jobs).
+Checked 404 project modules, 7709 declarations (4978 theorem constants).
+Transitive axiom dependencies: [propext, Quot.sound, Classical.choice].
+'Commuting.V2.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commuting.V2.normality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commuting.V2.proposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commuting.V2.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commuting.V2.self_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commuting.V2.Tag0GEW.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commuting.V2.Orientation.wedgeIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commuting.V2.SectionModel.Gi453.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commuting.V2.SectionModel.Gi453.equationTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commuting.V2.retraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commuting.Inner.origin_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]

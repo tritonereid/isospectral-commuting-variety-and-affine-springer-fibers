@@ -2,6 +2,8 @@
 
 Astra 6.3 · Research draft · [Version 101](https://github.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/releases/tag/v101) · [PDF, 80 pages](fiberv101.pdf) · [LaTeX](fiberv101.tex) · [CC0 1.0 Universal](LICENSE)
 
+**[🥚 Golden eggs](golden-egg/README.md)**
+
 Previous version · [v98 release](https://github.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/releases/tag/v98) · [PDF](fiberv98.pdf) · [LaTeX](fiberv98.tex)
 
 For full flags, the degree-zero functions on double loops form the coordinate ring of the zero fiber of the normalized isospectral commuting variety. Its dual carries a cup product that gives the center of the principal block of a small quantum group. The invariant center is the algebra of extended affine Weyl group invariants in the cohomology of an affine Springer fiber.

@@ -1,153 +1,83 @@
 # The isospectral commuting variety, affine Springer fibers, and centers of small quantum groups
 
-Astra 6.3 · Research draft · [Version 101](https://github.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/releases/tag/v101) · [PDF, 80 pages](fiberv101.pdf) · [LaTeX](fiberv101.tex) · [CC0 1.0 Universal](LICENSE)
+Astra 6.3 · Research draft · [Version 123](https://github.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/releases/tag/v123) · [PDF, 47 pages](fiberv123.pdf) · [LaTeX](fiberv123.tex) · [CC0 1.0 Universal](LICENSE)
 
-**[🥚 Golden eggs](golden-egg/README.md)**
+**[🥚 Golden eggs](golden-egg/README.md)** · [README archive](readme-history/README.md)
 
-Previous version · [v98 release](https://github.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/releases/tag/v98) · [PDF](fiberv98.pdf) · [LaTeX](fiberv98.tex)
+Previous version · [v101 release](https://github.com/tritonereid/isospectral-commuting-variety-and-affine-springer-fibers/releases/tag/v101) · [PDF](fiberv101.pdf) · [LaTeX](fiberv101.tex)
 
-For full flags, the degree-zero functions on double loops form the coordinate ring of the zero fiber of the normalized isospectral commuting variety. Its dual carries a cup product that gives the center of the principal block of a small quantum group. The invariant center is the algebra of extended affine Weyl group invariants in the cohomology of an affine Springer fiber.
+## Abstract
 
-Let $`G`$ be a connected complex reductive group, $`T`$ a maximal torus, $`B`$ a negative Borel subgroup containing $`T`$, and $`P`$ a parabolic subgroup containing $`B`$. Put $`𝔤=\mathrm{Lie}(G)`$, $`𝔱=\mathrm{Lie}(T)`$ and $`W=N_G(T)/T`$. Let $`W_P`$ be the Weyl group of the Levi subgroup of $`P`$ containing $`T`$. All mapping spaces are derived. Cohomology has complex coefficients and $`V^*`$ denotes the linear dual of $`V`$.
+We identify the degree-zero functions on the derived double loop space of a partial flag variety with a ring of functions on the zero fiber of the normalized isospectral commuting variety. For full flags, the two coordinate circles generate precisely the $`G`$-invariant subalgebra. For simple $`G`$, this subalgebra is Gordon’s quotient of the diagonal coinvariant ring.
 
-Ginzburg’s isospectral commuting variety $`𝔛`$ is the reduced closure in $`𝔤^2\times 𝔱^2`$ of
+For a simple, simply connected group and suitable roots of unity, we identify the negative cohomology groups with Hochschild homology of the corresponding block of the small quantum group. In degree zero the dual carries the Hodge cup product and recovers the block center. We prove that the $`G`$-invariant center is isomorphic, as a graded algebra, to the extended affine Weyl group invariants in the cohomology of the affine Spaltenstein fiber for the dual group. The key step is to show that both products transpose to the same coproduct.
 
-```math
-\{(\mathrm{Ad}_g x,\mathrm{Ad}_g y,x,y)\mid g\in G,\ x,y\in 𝔱\}.
-```
+## Main results
 
-Let $`𝔛^{\mathrm{norm}}`$ be its normalization and $`𝔛_0`$ the scheme-theoretic fiber of $`𝔛^{\mathrm{norm}}\to 𝔤^2`$ over $`(0,0)`$. The group $`G`$ acts by simultaneous conjugation on the first two entries and $`W`$ acts diagonally on $`x,y`$. Scaling $`x`$ and $`y`$ separately in the displayed parametrization gives the bigrading.
+**Double loops and the zero fiber** · [Theorem 1.1](fiberv123.tex#L194-L204)
 
-1. The structure sheaf $`𝒪`$ of the double loop space of $`G/P`$ has no positive cohomology. In degree zero there is a $`G\times\mathrm{GL}_2`$-equivariant isomorphism of bigraded algebras
+Let $`G`$ be a connected complex reductive group, $`B`$ a Borel subgroup, $`P\supseteq B`$ a standard parabolic and $`W_P`$ its Levi Weyl group. Let $`{𝔛}_0`$ be the scheme-theoretic fiber over $`(0,0)\in {𝔤}^2`$ taken **after** normalizing the isospectral commuting variety $`{𝔛}`$. The structure sheaf of the derived double loop space has no positive cohomology. In degree zero we obtain an isomorphism of bigraded $`G\times\mathrm{GL}_2`$-algebras
 
 ```math
-H^0\!\left(\mathrm{Map}(S^1\times S^1,G/P),𝒪\right)
-\simeq ℂ[𝔛_0]^{W_P}.
+H^0(\mathrm{Map}(S^1\times S^1,G/P),𝒪)
+\simeq ℂ[{𝔛}_0]^{W_P}.
 ```
 
-Here $`\mathrm{GL}_2`$ acts by linear substitutions in the two directions. A single linear $`W`$-action on double loop cohomology for $`G/B`$ realizes pullback from every $`G/P`$ as the $`W_P`$-invariants in all degrees. In type $`D_4`$ the adjoint representation occurs in $`H^1(\mathrm{Map}((S^1)^3,G/B),𝒪)`$ ([Theorem 1.1](fiberv101.tex#L184-L194), [Theorem 4.5](fiberv101.tex#L1562-L1574) and [Example 2.8](fiberv101.tex#L867-L895)).
+**Gordon’s quotient** · [Theorem 1.2](fiberv123.tex#L232-L240)
 
-2. The scheme of pairs in $`𝔤^2`$ with zero bracket is normal and Cohen–Macaulay, recovering a theorem of [Sempliner and Yang](https://arxiv.org/abs/2609.27360). Its coordinate ring is $`ℂ[𝔛^{\mathrm{norm}}]^W`$. The commutator ideal is strongly Cohen–Macaulay. Cartan restriction identifies the $`G`$-invariant Koszul homology of the bracket with $`(ℂ[𝔱^2]\otimes\bigwedge^\bullet 𝔱^*)^W`$. This proves [Berest–Felder–Patotski–Ramadoss–Willwacher, Conjecture 8.1](https://doi.org/10.4171/JEMS/729) on derived Harish–Chandra restriction for a two-dimensional abelian Lie algebra ([Corollary 2.3](fiberv101.tex#L684-L696) and [Corollary 2.4](fiberv101.tex#L738-L746)).
-
-3. For full flags, each coordinate circle gives a copy of the coinvariant ring $`H^\bullet(G/B)=ℂ[𝔱]/(ℂ[𝔱]^W_+)`$, where $`+`$ denotes the positive-degree part. The two copies generate exactly $`ℂ[𝔛_0]^G`$. The kernel of $`ℂ[𝔱^2]\to ℂ[𝔛_0]^G`$ is generated by $`(x,F(x,y))`$ and $`(y,F(x,y))`$ for a fixed $`W`$-invariant nondegenerate bilinear form. Here $`F`$ runs over polynomial maps $`𝔱^2\to 𝔱`$ with $`F(\ker\alpha\times\ker\alpha)\subseteq\ker\alpha`$ for every root $`\alpha`$ ([Proposition 2.6](fiberv101.tex#L793-L805) and [Corollary 2.7](fiberv101.tex#L851-L857)).
-
-Suppose now that $`G`$ is simple. Let $`r=\dim 𝔱`$ be its rank, $`h`$ its Coxeter number and $`Q`$ its root lattice. Let $`\mathrm{sgn}`$ be the sign representation of $`W`$, on which each simple reflection acts by $`-1`$.
-
-4. The Cartan projection identifies $`ℂ[𝔛_0]^G`$ with Gordon’s quotient of the diagonal coinvariant ring $`ℂ[𝔱^2]/(ℂ[𝔱^2]^W_+)`$ as a bigraded $`W`$-algebra. As $`W`$-modules,
+For $`P=B`$, the two pullbacks from $`H^\bullet(G/B)`$ generate $`ℂ[{𝔛}_0]^G`$. If $`G`$ is simple with root lattice $`Q`$, Coxeter number $`h`$ and rank $`r`$, the Cartan projection identifies this ring with Gordon’s quotient as a bigraded $`W`$-algebra. It has dimension $`(h+1)^r`$ and, as a $`W`$-module,
 
 ```math
-ℂ[𝔛_0]^G\simeq\mathrm{sgn}\otimes ℂ[Q/(h+1)Q].
+ℂ[{𝔛}_0]^G \simeq \mathrm{sgn}\otimes ℂ[Q/(h+1)Q].
 ```
 
-The second factor is the permutation representation on $`Q/(h+1)Q`$. Thus $`\dim ℂ[𝔛_0]^G=(h+1)^r`$. Its part of $`y`$-degree one is the module of Kähler differentials of $`H^\bullet(G/B)`$ and has dimension $`r|W|/2`$ ([Theorem 1.2](fiberv101.tex#L222-L230) and [Proposition 16.1](fiberv101.tex#L4741-L4751)).
+**Hochschild homology and block centers** · [Theorem 1.3](fiberv123.tex#L280-L288)
 
-5. The isospectral commuting variety $`𝔛`$ is nonnormal in every simple type other than $`A`$. For $`G=\mathrm{SO}_5(ℂ)`$ the two circles generate a $`25`$-dimensional subalgebra, while $`ℂ[𝔛_0]`$ also contains the standard representation in bidegree $`(1,1)`$ ([Theorem 12.1](fiberv101.tex#L4047-L4053)).
+Assume from here on that $`G`$ is simple and simply connected. Let $`\zeta`$ have odd order $`\ell>h`$ prime to the Cartan determinant and, in type $`G_2`$, to $`3`$. Write $`u_P`$ for the block of $`u_\zeta({𝔤})`$ containing the simple module of highest weight $`(\ell-1)\sum_{i\in I_P}\omega_i`$, where $`I_P`$ indexes the simple roots of the Levi. In particular $`u_B=u_0`$ is the principal block.
 
-For the quantum group results assume also that $`G`$ is simply connected. Let $`\zeta`$ be a root of unity of odd order $`\ell>h`$, prime to the Cartan determinant and, in type $`G_2`$, to $`3`$. Let $`I_P`$ index the simple roots of the Levi and let $`\omega_i`$ be the fundamental weights. Let $`u_P`$ be the block of the small quantum group $`u_\zeta(𝔤)`$ containing the simple module of highest weight $`(\ell-1)\sum_{i\in I_P}\omega_i`$. Thus $`u_B=u_0`$ is the principal block and $`u_G`$ the Steinberg block. Quantum Frobenius gives the $`G`$-action on the center $`Z(u_P)`$. Write $`\mathrm{HH}_j`$ for Hochschild homology and $`\mathrm{HH}^j`$ for Hochschild cohomology.
-
-6. For every $`j\ge0`$ there are isomorphisms of vector spaces
-
-```math
-H^{-j}\!\left(\mathrm{Map}(S^1\times S^1,G/P),𝒪\right)
-\simeq \mathrm{HH}_j(u_P)\simeq \mathrm{HH}^j(u_P)^*.
-```
-
-In degree zero the dual carries the Hodge cup product on the cotangent bundle. As $`G`$-algebras,
+For $`k\geq 0`$ we have vector space isomorphisms
 
 ```math
 \begin{aligned}
-Z(u_P)&\simeq\bigl(ℂ[𝔛_0]^{W_P}\bigr)^*\\
-&\simeq\bigoplus_{0\le b\le d\le\dim(G/P)}
-H^{d-b}\!\left(T^*(G/P),\Omega^{d+b}\right)_b.
+H^{-k}(\mathrm{Map}(S^1\times S^1,G/P),𝒪)
+&\cong \mathrm{HH}_k(u_P)\\
+&\cong \mathrm{HH}^k(u_P)^*.
 \end{aligned}
 ```
 
-Here $`\Omega^i`$ is the sheaf of $`i`$-forms. The subscript $`b`$ is the dilation weight, with fiberwise linear functions of weight one. This summand has degree $`2d`$ and pairs with bidegree $`(\dim(G/P)-d,b)`$ on the zero fiber ([Theorem 1.3](fiberv101.tex#L269-L277) and [Proposition 4.2](fiberv101.tex#L1299-L1306)).
+With the Hodge cup product on the dual, $`Z(u_P)\cong (ℂ[{𝔛}_0]^{W_P})^*`$ as $`G`$-algebras.
 
-7. Let $`G^\vee`$ be the dual group, $`T^\vee`$ the dual torus and $`P^\vee`$ the parabolic with dual Levi roots. Fix a regular element $`s\in\mathrm{Lie}(T^\vee)`$ and let $`t`$ be the loop parameter. The affine Spaltenstein fiber $`\,{}^0\mathrm{Fl}_{ts}^P`$ consists of the partial affine flags of type $`P^\vee`$ represented by $`g\in G^\vee((t))`$ for which $`\mathrm{Ad}_{g^{-1}}(ts)`$ has no pole at $`t=0`$ and has constant term in the nilradical of $`\mathrm{Lie}(P^\vee)`$. For $`P=B`$ this is the affine Springer fiber $`\mathrm{Fl}_{ts}`$. For the weight lattice $`\Lambda=X^*(T)=X_*(T^\vee)`$, put $`W_{\mathrm{ex}}=\Lambda\rtimes W`$, the extended affine Weyl group. As graded algebras,
+**Affine Spaltenstein fibers and the invariant center** · [Theorem 1.4](fiberv123.tex#L324-L332)
 
-```math
-H^\bullet({}^0\mathrm{Fl}_{ts}^P)^{W_{\mathrm{ex}}}
-\simeq \bigl(ℂ[𝔛_0]^{G\times W_P}\bigr)^*
-\simeq Z(u_P)^G.
-```
-
-The coproduct dual to multiplication uses the equivariant diagonal of $`G/P`$ in the first circle and addition in the second, followed by averaging in each factor ([Theorem 1.4](fiberv101.tex#L313-L320) and [Theorem 6.4](fiberv101.tex#L2110-L2135)).
-
-8. The right $`W`$-action on affine Springer cohomology gives $`W`$-module isomorphisms
-
-```math
-Z(u_0)^G\simeq \mathrm{sgn}\otimes\bigl(ℂ[𝔛_0]^G\bigr)^*
-\simeq ℂ[Q/(h+1)Q].
-```
-
-In rank at least two, $`Z(u_0)^G`$ and Gordon’s quotient are nonisomorphic even as ungraded algebras. Multiplication by the symplectic form corresponds to polarization in the two Cartan variables. The transpose of circle exchange acts by the symplectic star with sign $`(-1)^{\binom{d-b}{2}}`$ on the $`(d,b)`$ summand of $`Z(u_0)`$. It interchanges the Lefschetz raising and lowering operators ([Theorem 8.1](fiberv101.tex#L2865-L2880), [Theorem 8.3](fiberv101.tex#L2976-L2990) and [Corollary 18.3](fiberv101.tex#L5485-L5491)).
-
-9. Let $`u_\lambda`$ be the block containing a simple module of highest weight $`\lambda`$. Write $`H`$ for the stabilizer in $`W`$ of $`\lambda+\rho`$ modulo $`\ell\Lambda`$, where $`\rho`$ is half the sum of the positive roots. For every $`j\ge0`$ there are $`G`$-module isomorphisms
+For regular $`s\in\mathrm{Lie}(T^\vee)`$ let $`{}^0\mathrm{Fl}_{ts}^P`$ denote the affine Spaltenstein fiber for the dual group. For $`P=B`$ this is the affine Springer fiber. With $`W_{\mathrm{ex}}=X^*(T)\rtimes W`$, we obtain isomorphisms of graded algebras
 
 ```math
 \begin{aligned}
-\mathrm{HH}_j(u_\lambda)&\simeq\mathrm{HH}_j(u_0)^H
-\simeq\mathrm{HH}^j(u_\lambda)^*,\\
-Z(u_\lambda)&\simeq\bigl(ℂ[𝔛_0]^H\bigr)^*.
+\Theta_P\colon H^\bullet({}^0\mathrm{Fl}_{ts}^P)^{W_{\mathrm{ex}}}
+&\simeq (ℂ[{𝔛}_0]^{G\times W_P})^*\\
+&\simeq Z(u_P)^G.
 \end{aligned}
 ```
 
-With $`𝔱^w`$ the fixed space of $`w`$,
+For full flags the common coproduct on $`ℂ[{𝔛}_0]^G`$ is given by the diagonal class of $`G/B`$ and addition in the second Cartan coordinate,
 
 ```math
-\dim Z(u_\lambda)^G=\frac{1}{|H|}
-\sum_{w\in H}\mathrm{sgn}(w)(h+1)^{\dim 𝔱^w}.
+\Delta f=\delta_{G/B}(x_1,x_2)\,f(x_1,y_1+y_2).
 ```
 
-If $`\ell`$ is also prime to every coefficient of the highest root of the coroot system, then
+The parabolic formula in [Theorem 6.4](fiberv123.tex#L2535-L2558) sums over Borel refinements of the second flag and divides by the relative Euler class at the first flag before passing to the zero fiber.
 
-```math
-\dim Z(u_\zeta(𝔤))^G
-=\frac{1}{|W|}\prod_{i=1}^r\bigl((h+1)\ell-e_i\bigr),
-```
+## Further results
 
-where $`e_1,\ldots,e_r`$ are the exponents of $`W`$ ([Theorem 7.5](fiberv101.tex#L2792-L2802), [Theorem 9.2](fiberv101.tex#L3150-L3163) and [Theorem 11.1](fiberv101.tex#L3765-L3775)).
+- The commuting scheme is normal and Cohen–Macaulay ([Corollary 2.7](fiberv123.tex#L737-L749)).
+- A single linear $`W`$-action realizes the cohomology of the double loop space of each $`G/P`$ as the $`W_P`$-invariants for $`G/B`$ in every degree ([Theorem 4.5](fiberv123.tex#L1883-L1895)).
+- If $`\ell`$ is also coprime to every coefficient of the highest root of the coroot system, the two block descriptions above apply to every block for a suitable $`P`$ ([Theorem 7.7](fiberv123.tex#L3214-L3224)).
+- For full flags we identify the Lefschetz operators on the two sides and describe the transpose of circle exchange by a signed symplectic star operator ([Theorem 8.1](fiberv123.tex#L3284-L3299) and [Theorem 8.3](fiberv123.tex#L3398-L3412)).
+- In every simple type other than $`A`$, the isospectral commuting variety $`{𝔛}`$ is nonnormal. For the simply connected form, $`\dim Z(u_0)^T>\dim Z(u_0)^G=(h+1)^r`$ ([Theorem 9.2](fiberv123.tex#L3540-L3546)).
 
-10. For every block, the specialization map of [Bezrukavnikov, Boixeda Alvarez, Shan and Vasserot](https://doi.org/10.1017/S1474748026102011) identifies the $`W_{\mathrm{ex}}`$-invariants in the cohomology of the corresponding affine Spaltenstein fiber with $`Z(u_\lambda)^G`$ as an algebra. This proves their Conjecture 4.16. In every simple type outside $`A`$, specialization on translation invariants $`H^\bullet(\mathrm{Fl}_{ts})^\Lambda\to Z(u_0)^T`$ has nonzero kernel, and $`\dim Z(u_0)^T>\dim Z(u_0)^G=(h+1)^r`$ ([Theorem 10.1](fiberv101.tex#L3510-L3522), [Theorem 12.1](fiberv101.tex#L4047-L4053) and [Theorem 13.1](fiberv101.tex#L4208-L4214)).
+---
 
-For each integer $`k\ge1`$, let $`L`$ be the simple finite-dimensional module of the rational Cherednik algebra of $`W`$ at $`k+1/h`$. Then $`\dim L=(kh+1)^r`$. The first grading of the homogeneous shift from $`1/h`$ to $`k+1/h`$ induces the shift filtration $`U`$ on $`L`$, starting in degree zero. Let $`J_y`$ be the ideal generated by homogeneous $`W`$-invariants of positive degree in the commuting Dunkl operators $`y`$ ([Proposition 7.2](fiberv101.tex#L2667-L2675)).
-
-11. The $`k`$-Shi arrangement of the dual root system has walls $`\beta=j`$ for positive coroots $`\beta`$ and integers $`1-k\le j\le k`$. The dimension of $`\mathrm{gr}^U_a L=U_aL/U_{a-1}L`$ counts the regions separated from the fundamental alcove by $`d=k\dim(G/B)-a`$ walls. For $`k=1`$ these regions index a basis of $`H^\bullet(\mathrm{Fl}_{ts})^{W_{\mathrm{ex}}}`$ with the corresponding class in degree $`2d`$. For $`W=S_m`$ and $`k\ge2`$, $`\mathrm{sgn}\otimes\mathrm{gr}^U L`$ is the space of sections of the Procesi bundle on the punctual Hilbert scheme of $`m`$ points in the plane, twisted by the $`(k-1)`$st power of the tautological determinant line ([Proposition 14.1](fiberv101.tex#L4468-L4486) and [Theorem 15.1](fiberv101.tex#L4601-L4623)).
-
-12. For $`a\ge0`$ the $`a`$-th step of the shift filtration lies in the subspace annihilated by $`J_y^{a+1}`$,
-
-```math
-U_aL\subseteq\mathrm{Ann}_L(J_y^{a+1}).
-```
-
-Equality holds for $`0\le a\le k`$ in all types. The two filtrations coincide for all $`k`$ in type $`A`$ and in rank two. The only other cases are types $`B_3,C_3`$ with $`k=1,2`$. In types $`D,E,F`$ the inclusion is strict even on $`W`$-invariants at $`a=k+2`$. In types $`B_r,C_r`$ with $`r\ge4`$ it is strict at $`a=2k+1`$ ([Theorem 1.5](fiberv101.tex#L383-L392), [Theorem 16.2](fiberv101.tex#L4807-L4825), [Theorem 17.1](fiberv101.tex#L5227-L5241) and [Theorem 19.1](fiberv101.tex#L5551-L5565)).
-
-13. Equality at every step is equivalent to injectivity of the divided gradient substitution on the associated graded module. Let $`P_1,\ldots,P_r`$ be homogeneous basic invariants of $`W`$ and $`t_1,\ldots,t_r`$ independent parameters. On representatives $`f`$ vanishing to order at least $`k-1`$ along $`\alpha(x)=\alpha(y)=0`$ for every positive root $`\alpha`$, the substitution is
-
-```math
-f\longmapsto
-\frac{f\left(\sum_i t_i\nabla P_i(y),y\right)}
-     {\left(\prod_{\alpha>0}\alpha(y)\right)^{k-1}}
-\pmod{J_y}.
-```
-
-Here $`\nabla`$ uses the invariant form. Division precedes reduction modulo $`J_y`$. In types $`B_3,C_3`$ the direct sum of the kernels over all shifts is free over the polynomial ring in the four coefficients of the binary cubic $`\det[y,x,(sy+tx)^3]`$, with cubes taken entrywise. At shift $`k`$ the kernel has dimension $`\max(2k-5,0)^3`$ ([Proposition 16.3](fiberv101.tex#L4942-L4959), [Corollary 16.4](fiberv101.tex#L5063-L5073), [Theorem 19.4](fiberv101.tex#L5922-L5949) and [Corollary 19.5](fiberv101.tex#L6038-L6041)).
-
-14. At $`k=1`$ we have $`\mathrm{gr}^U L\simeq\mathrm{sgn}\otimes ℂ[𝔛_0]^G`$. Exchanging $`x`$ and $`y`$ gives
-
-```math
-\begin{aligned}
-ℂ[𝔛_0]^G&\longrightarrow H^\bullet(G/B)[t_1,\ldots,t_r],\\
-f&\longmapsto f\left(x,\sum_i t_i\nabla P_i(x)\right).
-\end{aligned}
-```
-
-The map is injective if and only if flag classes and the classes dual to Haiman’s operators generate $`Z(u_0)^G`$. This occurs in type $`A`$, in rank two, and in types $`B_3,C_3`$ ([Proposition 18.1](fiberv101.tex#L5413-L5434)).
-
-15. For $`{𝔰𝔭}_8`$, restriction of the vanishing ideal of commuting nilpotent pairs to $`𝔱^2`$ gives the full diagonal coinvariant ideal. The diagonal coinvariant ring has dimension $`6562`$, whereas Gordon’s quotient has dimension $`6561`$. This disproves [Haiman’s Conjecture 7.2.3](https://math.berkeley.edu/~mhaiman/ftp/diagonal/diagonal.pdf). The image of the gradient substitution has dimension $`6559`$ ([Theorem 20.1](fiberv101.tex#L6068-L6077)).
-
-Run `latexmk -pdf fiberv101.tex` in the directory containing the source. No external bibliography or figures are required.
+[Build instructions](docs/BUILD.md) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 
 The proofs and counterexamples await independent review. GPT Astra 6.3 appears on the title page as Astra 6.3. Boming Jia takes no credit for his contribution. No claim of originality or priority is made. Results attributed to other authors remain theirs.
 

@@ -1,6 +1,6 @@
 # Golden eggs
 
-Boming thinks of [*The isospectral commuting variety, affine Springer fibers, and centers of small quantum groups*](../fiberv101.pdf) as the goose that lays the golden eggs. Each egg is a short, usually self-contained note that lets you digest the paper one result at a time.
+Boming thinks of [*The isospectral commuting variety, affine Springer fibers, and centers of small quantum groups*](../fiberv123.pdf) as the goose that lays the golden eggs. Each egg is a short, usually self-contained note that lets you digest the paper one result at a time.
 
 ## [Normality of the commuting scheme](Normality_of_the_commuting_scheme_v2.pdf)
 

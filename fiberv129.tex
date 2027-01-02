@@ -1,0 +1,4285 @@
+\pdfoutput=1
+\documentclass[a4paper,12pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=1in,headheight=17pt,headsep=12pt]{geometry}
+\usepackage{microtype,fancyhdr,needspace}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{
+    pdftitle={The isospectral commuting variety, affine Springer fibers, and centers of small quantum groups},
+    pdfauthor={Astra 6.3},
+    pdfsubject={Research draft, version 129. Geometric representation theory.}
+}
+% SPDX-License-Identifier: CC0-1.0
+\title{The isospectral commuting variety,\\affine Springer fibers,\\and centers of small quantum groups}
+\author{Astra 6.3}
+\date{Research draft, version 129}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\fontsize{20}{24}\selectfont\@title\par}\vskip .6em
+    {\large\@author\par}\vskip .4em
+    {\small\itshape\@date\par}
+  \end{center}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-3.25ex plus -1ex minus -.2ex}{1.65ex plus .2ex}%
+  {\centering\normalfont\large}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\renewcommand{\l@section}{\@dottedtocline{1}{0em}{2.2em}}
+\renewcommand{\tableofcontents}{%
+  \vspace{-.45\baselineskip}\section*{\normalsize\scshape Contents}%
+  \begingroup\fontsize{11.5}{14}\selectfont\setlength{\parskip}{1.3pt}\@starttoc{toc}\endgroup}
+\renewenvironment{abstract}
+  {\vspace{-.5\baselineskip}\begin{quotation}\fontsize{11.5}{14}\selectfont\noindent{\scshape Abstract.}\enspace}
+  {\end{quotation}}
+\makeatother
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\fontsize{9.5}{11}\selectfont\itshape The isospectral commuting variety, affine Springer fibers, and centers of small quantum groups}
+\fancyhead[R]{\small\thepage}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\emergencystretch=1.7em
+\allowdisplaybreaks[1]
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{%
+  \par\pushQED{\qed}\normalfont\topsep6pt plus2pt\relax
+  \trivlist\item\relax\textbf{#1\@addpunct{.}}\par\nobreak
+  \@afterheading\ignorespaces
+}{\popQED\endtrivlist\@endpefalse}
+\makeatother
+\widowpenalty=4000
+\clubpenalty=4000
+
+\newtheoremstyle{statement}{.7\baselineskip}{.7\baselineskip}
+  {\itshape}{}{\normalfont\scshape}{.}{.55em}{}
+\newtheoremstyle{illustration}{.7\baselineskip}{.7\baselineskip}
+  {}{}{\normalfont\scshape}{.}{.55em}{}
+\theoremstyle{statement}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{illustration}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\makeatletter
+\newcommand{\keepstatement}{\samepage\@beginparpenalty=-50\relax}
+\AddToHook{env/lemma/begin}{\keepstatement}
+\AddToHook{env/theorem/begin}{\keepstatement}
+\AddToHook{env/proposition/begin}{\keepstatement}
+\AddToHook{env/corollary/begin}{\keepstatement}
+\AddToHook{env/enumerate/begin}{\@beginparpenalty=\@M}
+\makeatother
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\pfr}{\mathfrak p}
+\DeclareMathOperator{\Kos}{Kos}
+\DeclareMathOperator{\res}{res}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\tfr}{\mathfrak t}
+\newcommand{\bfr}{\mathfrak b}
+\newcommand{\X}{\mathfrak X}
+\newcommand{\rtimesd}{\times^{\mathbf R}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Fl}{\mathrm{Fl}_{ts}}
+\newcommand{\We}{W_{\mathrm{ex}}}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\HH}{HH}
+\newcommand{\sgn}{\mathrm{sgn}}
+
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\Xn}{\X^{\mathrm{norm}}}
+\newcommand{\cech}{\v Cech}
+\DeclareMathOperator{\Lie}{Lie}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\RHom}{RHom}
+\DeclareMathOperator{\Spec}{Spec}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Let $P$ be a parabolic subgroup of a connected complex reductive
+group $G$. The structure sheaf of the derived mapping space
+$\Map(S^1\times S^1,G/P)$ has no positive cohomology. Its
+degree-zero cohomology is the bigraded $G\times\mathrm{GL}_2$-algebra
+$\C[\X_0]^{W_P}$, where $W_P$ is the Levi Weyl group and $\X_0$ is
+the fiber over $(0,0)\in\g^2$ of the normalized isospectral
+commuting variety. For full flags the two circles generate
+$\C[\X_0]^G$. If $G$ is simple with Coxeter number $h$, this is
+Gordon's quotient of the diagonal coinvariant ring. It has
+dimension $(h+1)^{\operatorname{rk}G}$.
+
+Suppose $G$ is simple and simply connected. Take an odd order
+$\ell>h$ prime to the Cartan determinant and, in type $G_2$, to $3$.
+For the corresponding block $u_P$ of the small quantum group,
+$H^{-k}(\Map(S^1\times S^1,G/P),\cO)$ is its Hochschild homology
+$\HH_k(u_P)$ and is dual to its Hochschild cohomology $\HH^k(u_P)$
+for $k\ge0$. With the Hodge cup product, $(\C[\X_0]^{W_P})^*$
+is the center of $u_P$ as a $G$-algebra.
+
+We prove that the invariant center $Z(u_P)^G$ and the extended
+affine Weyl group invariants in the cohomology of the affine
+Spaltenstein fiber for the dual group are isomorphic as graded
+algebras. We identify the transposes of the two products with
+one coproduct on $\C[\X_0]^{G\times W_P}$. For full flags it is
+given by the diagonal class of $G/B$ and addition in the second
+Cartan coordinate.
+\end{abstract}
+
+\tableofcontents
+
+\vfill
+\begingroup
+\fontsize{10}{12}\selectfont
+\noindent
+The arguments await independent review. The byline credits GPT Astra 6.3.
+Boming Jia takes no credit for this work. No claim of originality or priority is made.
+To the extent of his rights, Boming Jia dedicates these notes to the public domain under
+\href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 Universal}. Other authors retain their rights.
+\par
+\endgroup
+\clearpage
+
+\section{Introduction}\label{sec:intro}
+
+Let $G$ be a connected complex reductive group, $T$ a maximal
+torus and $B$ a negative Borel subgroup containing $T$. Write
+$\g=\Lie G$, $\tfr=\Lie T$ and $W=N_G(T)/T$. All mapping spaces
+are derived. Cohomology has complex coefficients.
+
+For one circle the Hochschild--Kostant--Rosenberg theorem and
+Borel's presentation \cite[Th\'eor\`eme~26.1]{Bo} give
+\[
+    H^0(\Map(S^1,G/B),\cO)
+    \cong\bigoplus_d H^d(G/B,\Omega^d)
+    \cong H^\bullet(G/B)
+    \cong\C[\tfr]\otimes_{\C[\tfr]^W}\C.
+\]
+Thus one circle gives the coinvariant ring of $W$. For a
+parabolic subgroup $P\supseteq B$, pullback along $G/B\to G/P$
+identifies $H^0(\Map(S^1,G/P),\cO)$ with the invariants under
+the Weyl group of the Levi subgroup containing $T$.
+For two circles we begin with the isospectral commuting variety.
+
+Let $\X$ be the reduced closure in $\g^2\times\tfr^2$ of
+\[
+    \{(\Ad_g x,\Ad_g y,x,y)\mid g\in G,\ x,y\in\tfr\}.
+\]
+This is Ginzburg's isospectral commuting variety \cite{Gi}.
+Write $(X_1,X_2,x,y)$ for its coordinates. The group $G$ acts by
+conjugation on $X_1,X_2$ and $W$ acts diagonally on $x,y$.
+Give linear functions in $(X_1,x)$ weight $(1,0)$ and those in
+$(X_2,y)$ weight $(0,1)$. Linear substitutions in the two pairs
+give an action of $\mathrm{GL}_2$. On double loops the same
+substitutions act on the two circle differentials
+(Section~\ref{sec:loops}).
+
+All three actions lift to the normalization $\Xn$.
+Write $\X_0$ for the scheme-theoretic fiber of
+$\Xn\to\g^2$ over $(0,0)$. For $P\supseteq B$ write $W_P\subseteq W$
+for its Levi Weyl group.
+
+\begin{theorem}\label{thm:fiber}
+    There is a $G\times\mathrm{GL}_2$-equivariant isomorphism of
+    bigraded algebras
+    \[
+        H^0(\Map(S^1\times S^1,G/P),\cO)
+        \xrightarrow{\ \sim\ }\C[\X_0]^{W_P}.
+    \]
+    Pullback along $G/B\to G/P$ corresponds to the inclusion
+    $\C[\X_0]^{W_P}\subseteq\C[\X_0]$. Moreover
+    $H^i(\Map(S^1\times S^1,G/P),\cO)=0$ for $i>0$.
+\end{theorem}
+
+The proof uses the Koszul complex of the bracket. Its pairing
+gives a trace from full flags to partial flags. On regular
+semisimple pairs the trace sums over the Borel refinements of
+a parabolic. For $P=G$ the same argument before passage to the
+fiber recovers normality and Cohen--Macaulayness of the
+commuting scheme \cite[Corollary~5.13]{SY}. Keeping the odd
+Cartan generators gives derived Harish--Chandra restriction
+for a two-dimensional abelian Lie algebra
+\cite[Conjecture~8.1]{BFPRW}. See Corollary~\ref{cor:commuting}.
+
+The vanishing can fail for three circles. In type $D_4$ the
+adjoint representation occurs in $H^1(\Map((S^1)^3,G/B),\cO)$
+(Example~\ref{ex:three}).
+
+For $P=B$ each coordinate circle gives a copy of $H^\bullet(G/B)$
+in $\C[\X_0]$. The two pullbacks send a class represented by $p$
+to $p(x)$ and $p(y)$, respectively. By Corollary~\ref{prop:restriction}
+their images generate precisely $\C[\X_0]^G$. For $P=G$ we have
+$\C[\X_0]^W=\C$. Thus every diagonal invariant of positive
+degree vanishes in $\C[\X_0]$. It follows that $\C[\X_0]^G$
+is a quotient of the diagonal coinvariant ring.
+
+\Needspace{10\baselineskip}
+For the next theorem let $G$ be simple with root lattice $Q$
+and Coxeter number $h$. Write $\sgn(w)=\det(w\mid\tfr)$. The Cartan projection
+$\X_0\to\tfr^2$ records the ordered pair $(x,y)$.
+
+\begin{theorem}\label{thm:gordon}
+    The Cartan projection identifies $\C[\X_0]^G$ with Gordon's
+    quotient of the diagonal coinvariant ring \cite[\S5]{Go}
+    as a bigraded $W$-algebra. As $W$-modules,
+    \[
+        \C[\X_0]^G\simeq\sgn\otimes\C[Q/(h+1)Q].
+    \]
+\end{theorem}
+
+Here $W$ permutes the basis indexed by $Q/(h+1)Q$ in the second factor.
+In particular $\dim\C[\X_0]^G=(h+1)^{\dim\tfr}$.
+For $G=\mathrm{SO}_5$ the two circles thus generate an algebra of
+dimension $25$. They miss a copy of the standard representation
+in bidegree $(1,1)$.
+
+If $\X$ were normal, every function on the fiber would be a polynomial
+in $x,y$, hence $G$-invariant. The example proves nonnormality in
+type $B_2$. The same argument works in type $G_2$. In type $D_4$
+a nontrivial $G$-module occurs in degree four. An \'etale slice for a Levi subgroup
+then gives nonnormality of $\X$ in every simple type other
+than $A$ (Theorem~\ref{thm:normality}).
+
+The dual of $\C[\X_0]^{W_P}$ also carries a natural product.
+Put $n_P=\dim(G/P)$. Give fiberwise linear
+functions on $T^*(G/P)$ weight one. By Lemma~\ref{lem:pairing}
+and Serre duality,
+\begin{equation}\label{eq:partial-hodge}
+    \bigl(\C[\X_0]^{W_P}\bigr)^*
+    \cong\bigoplus_{0\le b\le d\le n_P}
+    H^{d-b}(T^*(G/P),\Omega^{d+b})_b.
+\end{equation}
+The summand indexed by $(d,b)$ has degree $2d$ and pairs with
+bidegree $(n_P-d,b)$. We give the dual the cup product on the
+right. By reductivity it induces a product on
+$\bigl(\C[\X_0]^{G\times W_P}\bigr)^*$.
+
+For the quantum group results let $G$ be simple and simply
+connected with Coxeter number $h$. Let $\zeta$ have odd order
+$\ell>h$ prime to the
+Cartan determinant and, in type $G_2$, to $3$.
+For the small quantum group $u_\zeta=u_\zeta(\g)$ write
+$\operatorname{rep}(u_\zeta)$ for the category of finite-dimensional
+modules and $L(\mu)$ for the simple module of restricted highest
+weight $\mu$ \cite[\S\S3.3.1--3.3.2]{BBASV}.
+Let $I_P$ index the simple Levi roots and $\omega_i$ the
+fundamental weights. Let $u_P$ be the block containing
+$L((\ell-1)\sum_{i\in I_P}\omega_i)$.
+Thus $u_B=u_0$ is the principal block and $u_G$ the Steinberg block.
+Quantum Frobenius gives a $G$-action on $Z(u_P)$.
+Write $\HH_k$ and $\HH^k$ for Hochschild homology and cohomology.
+
+\begin{theorem}\label{thm:hochschild}
+    For $k\ge0$ there are isomorphisms of vector spaces
+    \[
+        H^{-k}(\Map(S^1\times S^1,G/P),\cO)
+        \cong\HH_k(u_P)\cong\HH^k(u_P)^*.
+    \]
+    In degree zero $Z(u_P)\cong\bigl(\C[\X_0]^{W_P}\bigr)^*$
+    as $G$-algebras for the Hodge cup product of \eqref{eq:partial-hodge}.
+\end{theorem}
+
+The group Grothendieck resolution parametrizes pairs consisting
+of an element of $G$ and a flag it fixes. Its derived fiber at
+the identity is $\Map(S^1,G/P)$. We descend the algebra of quantum
+differential operators to a resolution of the center and take
+derived sections. On the fiber we obtain an equivalence
+\[
+    D(u_P\text{-}\mathrm{Mod})\simeq\operatorname{QCoh}(\Map(S^1,G/P))
+\]
+between the unbounded derived category of left $u_P$-modules
+and the category of quasi-coherent complexes on the loop space.
+The identity functor has kernel the structure sheaf of the diagonal. Its trace
+gives the functions on double loops and its endomorphisms give
+Hochschild cohomology.
+
+For the polyvector description see \cite[Theorem~7]{BL} for the
+principal block and \cite[Corollary~2.2]{LQ2} for the singular
+block formula. In type $A$ see Hemelsoet, Lachowska, and Qi
+\cite[Theorem~4.1]{HLQ} for the principal block duality and
+\cite[Theorem~2.1 and Proposition~5.2]{HLQs} for singular
+localization and the action on the center.
+
+The trace giving Theorem~\ref{thm:fiber} realizes the parabolic
+invariants simultaneously in every homological degree
+(Theorem~\ref{thm:simultaneous}).
+
+There is a second description of the cup product on invariants.
+Let $G^\vee$ be the dual group with dual torus $T^\vee$.
+Let $B^\vee$ be the positive Borel and $P^\vee\supseteq B^\vee$
+the parabolic with Levi roots dual to those of $P$.
+Write $R_u(P^\vee)$ for its unipotent radical.
+Fix regular $s\in\Lie T^\vee$.
+Let $\operatorname{ev}_0$ denote evaluation at zero on
+$G^\vee[[t]]$. The affine Spaltenstein fiber $\,{}^0\Fl^P$
+consists of the cosets $g\operatorname{ev}_0^{-1}(P^\vee)$
+in the partial affine flag variety for which
+\[
+    \Ad_{g^{-1}}(ts)\in\Lie R_u(P^\vee)+t\Lie(G^\vee)[[t]].
+\]
+For $P=B$ this is the affine Springer fiber $\Fl$ for the
+Iwahori subgroup $\operatorname{ev}_0^{-1}(B^\vee)$.
+The extended affine Weyl group $\We=X^*(T)\rtimes W$ acts on
+cohomology by the left action of Section~\ref{sec:springer}.
+
+For $P\supseteq B$ let $W_P$ be the Levi Weyl group and $u_P$
+the block containing $L((\ell-1)\sum_{i\in I_P}\omega_i)$.
+Give $\bigl(\C[\X_0]^{G\times W_P}\bigr)^*$ the Hodge cup product
+and grading of \eqref{eq:partial-hodge}, and $Z(u_P)^G$ the
+induced grading.
+
+\begin{theorem}\label{thm:quantum}
+    There are isomorphisms of graded algebras
+    \begin{equation}\label{eq:partial}
+        \Theta_P\colon H^\bullet({}^0\Fl^P)^{\We}
+        \xrightarrow{\ \sim\ }\bigl(\C[\X_0]^{G\times W_P}\bigr)^*
+        \xrightarrow{\ \sim\ }Z(u_P)^G.
+    \end{equation}
+\end{theorem}
+
+We identify both duals with $\C[\X_0]^{G\times W_P}$ on the
+zero fiber of the normalization. The diagonal on the affine fiber and
+the transpose of the Hodge cup product give the same coproduct
+on this space.
+
+Let $c\in H^\bullet({}^0\Fl^P)^{\We}$. For $p\in\C[\tfr]$ and
+$\nu\in X^*(T)$, the fixed point formula \eqref{eq:theta-P} pairs $\Theta_P(c)$
+with the $W_P$-average of $p(x)e^{-\nu(y)}$. For $P=B$ this
+pairing is $\tr_{G/B}(p\,c|_\nu)$, where $c|_\nu$ is the flag class
+obtained by restricting an equivariant lift to the points
+$t^{w\nu}w$ and setting the equivariant parameter to zero
+as in \eqref{eq:exp}. At $\nu=0$ this is restriction to constant flags.
+For full flags the common coproduct on $\C[\X_0]^G$ is
+\begin{equation}\label{eq:coproduct}
+    \Delta f=\delta_{G/B}(x_1,x_2)\,f(x_1,y_1+y_2).
+\end{equation}
+Here $f$ is represented by a Cartan polynomial and $\delta_{G/B}$
+is the diagonal class for the trace normalized by
+$\tr_{G/B}(\prod_{\alpha>0}\alpha)=|W|$.
+For $G/P$ we lift \eqref{eq:coproduct} to equivariant fixed point
+coordinates. Sum over the Borel refinements of the second flag
+and divide by the relative Euler class at the first flag.
+Taking the fiber at zero gives the coproduct $\Delta_P$
+of Theorem~\ref{thm:par-coproduct}.
+For instance, if $G/P=\PP^m$ and $H_1$ is the hyperplane class
+from the first circle, then
+$\Delta_P(1)=\sum_{i=0}^m H_1^i\otimes H_1^{m-i}$
+(Example~\ref{ex:partial-projective}).
+
+Interchanging the two circles induces the symplectic star on
+the principal center, with the sign of Theorem~\ref{thm:exchange}.
+Multiplication by the symplectic form corresponds to polarization
+in the Cartan coordinates (Theorem~\ref{thm:lef}).
+Exchanging $x,y$ in \eqref{eq:orbit} identifies $\C[\X_0]^G\otimes\sgn$
+with a specialization of the Procesi bimodule of Boixeda Alvarez
+and Losev \cite{BAL}. This gives Theorem~\ref{thm:gordon}.
+
+\section{Double loops on flag varieties}\label{sec:loops}
+
+Let $P$ be a parabolic subgroup of $G$ containing $B$.
+For the derived mapping space, decomposing $S^1$ into two arcs gives
+$\Map(S^1,G/P)\simeq (G/P)\rtimesd_{(G/P)^2}(G/P)$.
+View the structure sheaf of the mapping space on $G/P$ by direct
+image under evaluation at the base point.
+The Hochschild--Kostant--Rosenberg theorem gives
+\begin{equation}\label{eq:hkr}
+    \cO_{\Map(S^1,G/P)}\simeq\Sym_{\cO_{G/P}}(\Omega_{G/P}^1[1])
+    =\bigoplus_{j\geq0}\Omega_{G/P}^j[j].
+\end{equation}
+Here $\Sym$ is graded commutative and a $j$-form has degree $-j$.
+For a derived scheme the cotangent complex takes the place of
+$\Omega^1$ \cite[Proposition~4.4]{BN}.
+
+Put $n_P=\dim(G/P)$. Choose coordinates $z^1,\ldots,z^{n_P}$
+on a translate of the big cell. Applying \eqref{eq:hkr} once more,
+now to the free graded algebra
+on $z^i,d_1z^i$, gives the algebra of iterated forms \cite{KS}
+\[
+    \cO_{\Map(S^1\times S^1,G/P)}\simeq
+    \cO_{G/P}[d_1z^i,d_2z^i,d_1d_2z^i]_{1\leq i\leq n_P}.
+\]
+The derivations $d_1,d_2$ have degree $-1$, anticommute and square
+to zero. Thus $d_1d_2z^i$ is even. The chain rule gives
+\begin{equation}\label{eq:chain}
+    d_1d_2f=\sum_i\partial_i f\,d_1d_2z^i+
+             \sum_{i,j}\partial_i\partial_j f\,d_1z^i\,d_2z^j.
+\end{equation}
+Let $\Omega_{G/P}^{a,b}$ denote the bundle of forms of bidegree $(a,b)$.
+Here $a$ counts occurrences of $d_1$ and $b$ those of $d_2$.
+A mixed differential $d_1d_2z^i$ counts once in each.
+
+Let $\eta_1,\eta_2$ be the invariant one-forms of period one
+on the two circles. Their exterior algebra models the cochains on $S^1\times S^1$.
+On the big cell the universal map pulls $z^i$ back to
+\[
+    z^i+d_1z^i\,\eta_1+d_2z^i\,\eta_2+d_1d_2z^i\,\eta_2\eta_1.
+\]
+The sign of $\eta_2\eta_1$ follows from \eqref{eq:chain}.
+Under linear substitutions in $d_1,d_2$, the mixed differential
+$d_1d_2$ transforms by the determinant. In particular interchanging
+the circles changes its sign.
+
+The differential on the sheaf of iterated forms is zero. Hence
+\begin{equation}\label{eq:total}
+    H^i(\Map(S^1\times S^1,G/P),\cO)
+    \cong\bigoplus_{a,b\geq0}H^{i+a+b}(G/P,\Omega^{a,b}).
+\end{equation}
+In degree zero the product in bidegrees $(a,b)$ and $(a',b')$
+has the sign $(-1)^{(a+b)(a'+b')}$ from moving the first form
+past the second \cech{} cochain. Only weights with $a+b\le\dim(G/P)$
+occur in degree zero. Hence the ideal of
+positive weights is nilpotent.
+
+To compute \eqref{eq:total}, consider the infinitesimal action of
+$\g$ on $G/P$. Let $\pfr_{G/P}\subset\g\otimes\cO_{G/P}$ have fiber
+$\Ad_g\pfr$ at $gP$, where $\pfr=\Lie P$. Then
+$T_{G/P}=(\g\otimes\cO_{G/P})/\pfr_{G/P}$. The vector fields
+$V_X=X\bmod\pfr_{G/P}$ satisfy $[V_X,V_{X'}]=-V_{[X,X']}$.
+
+For a Lie algebra $\mathfrak a$ let
+\[
+    \Kos(\mathfrak a)=
+    \C[\mathfrak a^2]\otimes\textstyle\bigwedge^\bullet\mathfrak a^*,
+    \qquad \partial\varepsilon=[X_2,X_1]
+\]
+be the Koszul algebra of the bracket. The linear coordinates
+of the projections $X_1,X_2$ have bidegrees $(1,0),(0,1)$.
+The components of $\varepsilon$ are the exterior generators,
+of degree $-1$ and bidegree $(1,1)$.
+
+\Needspace{11\baselineskip}
+On $G/P$ let $\Kos(\pfr)$ have fiber $\Kos(\Ad_g\pfr)$ at $gP$,
+where $\pfr=\Lie P$. Restriction makes it an algebra over
+$\Kos(\g)$. Let $\Kos(\g)$ act on $\C$ by augmentation at the origin.
+
+\begin{lemma}\label{lem:grothendieck}
+    There is a natural quasi-isomorphism of bigraded
+    differential graded algebras
+    \begin{equation}\label{eq:full-fiber}
+        \mathrm R\Gamma(\Map(S^1\times S^1,G/P),\cO)
+        \simeq
+        \mathrm R\Gamma(G/P,\Kos(\pfr))\otimes^{\mathbf L}_{\Kos(\g)}\C.
+    \end{equation}
+    Pullback along $G/B\to G/P$ corresponds to restriction
+    from $\pfr$ to $\bfr=\Lie B$.
+\end{lemma}
+
+\begin{proof}
+On the iterated forms over $\Kos(\g)$ put $\partial f=0$ for $f\in\cO_{G/P}$ and
+\begin{equation}\label{eq:action}
+    \partial d_i f=V_{X_i}f,\qquad
+    \partial d_1d_2 f=d_2(V_{X_1}f)-d_1(V_{X_2}f)+V_\varepsilon f.
+\end{equation}
+By \eqref{eq:chain} these formulas agree on overlaps. Moreover
+$\partial^2d_1d_2f=([V_{X_2},V_{X_1}]+V_{[X_2,X_1]})f=0$.
+Linear substitutions in the two $d_i$ and the two $X_i$ preserve
+\eqref{eq:action} if $\varepsilon$ transforms by the determinant.
+
+Kill the iterated differentials and restrict
+$X_1,X_2,\varepsilon$ to $\pfr_{G/P}$. This gives a map to $\Kos(\pfr)$.
+Locally split $\g\otimes\cO_{G/P}\to T_{G/P}$.
+Use components in this splitting. The coefficient of the
+$T_{G/P}$-part of $\varepsilon$ in $\partial(d_1d_2z^i)$
+is the $i$th coordinate functional. Replace the corresponding
+components of $\varepsilon$ by $\partial(d_1d_2z^i)$. This triangular change of generators splits
+off the pairs $d_1d_2z^i,\partial(d_1d_2z^i)$. Each pair generates a
+polynomial de Rham complex with cohomology $\C$.
+Filter the remaining complex by exterior degree in the components
+of $\varepsilon$ in $\pfr_{G/P}$. On the associated graded, the $d_i z^j$
+resolve the independent linear equations $V_{X_i}z^j=0$ cutting out
+$X_i\in\pfr_{G/P}$. Thus the map is a quasi-isomorphism.
+
+On a finite affine \cech{} cover filter the source by the total
+weight $a+b$ of the iterated forms alone. Each graded piece is
+$\Kos(\g)$ tensored with a bounded complex of vector spaces.
+The filtration is increasing and exhaustive. Since extensions and
+filtered colimits preserve homotopical flatness, the source is
+homotopically flat over $\Kos(\g)$. Setting $X_1=X_2=\varepsilon=0$
+therefore computes the derived fiber and leaves the iterated forms
+with zero differential. Pullback along $G/B\to G/P$ commutes with
+the vector fields and the two differentials.
+\end{proof}
+
+On $G/B$ and $G/P$ write $\Kos(\bfr)$ and $\Kos(\pfr)$ for the
+Koszul complexes of the bracket in the corresponding subalgebras.
+The group $\mathrm{GL}_2$ acts by linear substitutions in the two
+entries of the bracket and by the determinant on the exterior
+generators.
+Write $\pi\colon G/B\to G/P$ for the projection and $W_P$ for
+the Levi Weyl group.
+
+\begin{lemma}\label{lem:parabolic-transpose}
+There is a $G\times\mathrm{GL}_2$-equivariant trace of bidegree zero
+\[
+    \tr_\pi\colon\mathrm R\Gamma(G/B,\Kos(\bfr))
+    \longrightarrow\mathrm R\Gamma(G/P,\Kos(\pfr))
+\]
+with $\tr_\pi\pi^*=|W_P|\mathrm{id}$ in the derived category of
+$\mathrm R\Gamma(G/P,\Kos(\pfr))$-modules. If either entry of a
+commuting pair is regular semisimple, $\tr_\pi$ sums over the
+Borel refinements of each parabolic containing the pair.
+\end{lemma}
+
+\begin{proof}
+The projection $p\colon G\times^P\pfr^2\to\g^2$ is proper.
+On its source take the Koszul complex of $[X_2,X_1]$ with values
+in $\pfr_{G/P}$. Its direct image under the affine bundle projection
+to $G/P$ is $\Kos(\pfr)$. The total space has dimension
+$\dim\g+\dim P$ and canonical bundle $\det\g^*\otimes\det\pfr_{G/P}^*$.
+Hence
+\[
+    p^!\bigl(\omega_{\g^2}[\dim\g]\otimes\det\g\bigr)
+    =\det\pfr_{G/P}^*[\dim P].
+\]
+The two fiber coordinates for each basis vector of $\pfr_{G/P}$
+contribute $(1,1)$ to the weight of a volume form, the weight
+of the corresponding Koszul generator. Both lines carry the
+$\mathrm{GL}_2$-character $\det^{\dim P}$. Thus multiplication followed
+by projection to the last exterior power is a perfect pairing of
+bidegree zero. Proper duality
+\cite[Example~48.3.9 and \S48.19(2)]{Stacks} gives
+\[
+    \mathrm R\Gamma(G/P,\Kos(\pfr))
+    \xrightarrow{\ \sim\ }
+    \RHom_{\C[\g^2]}\bigl(\mathrm R\Gamma(G/P,\Kos(\pfr)),
+                     \omega_{\g^2}[\dim\g]\otimes\det\g\bigr).
+\]
+The pairing takes the product, projects to the top exterior
+power and applies the duality trace. Associativity makes the
+displayed map linear over the algebra of derived sections.
+Define the trace along $G/B\to G/P$ as the transpose of pullback
+for these pairings, up to the normalization below. It is linear
+over $\mathrm R\Gamma(G/P,\Kos(\pfr))$ since the dual of pullback is.
+
+Suppose $X_1$ is regular semisimple. The Borels containing $X_1$
+are the Borels containing its centralizer.
+They form a finite \'{e}tale cover since the differential in
+the flag direction is, up to sign, $\operatorname{ad}(X_1)$ on
+$\g/\bfr'$. Split the cover \'{e}tale locally. Duality commutes
+with this base change \cite[Tags 0AA8 and 0B6J]{Stacks}.
+Each parabolic $\pfr'$ containing $X_1$ has $|W_P|$ refinements
+$\bfr'$ containing $X_1$. On each sheet the equations
+\[
+ [X_2,X_1]\bmod\bfr'=-\operatorname{ad}(X_1)(X_2\bmod\bfr')
+\]
+resolve $X_2\bmod\bfr'=0$ in $\pfr'/\bfr'$. Indeed they are
+independent linear forms. Split $\pfr'\to\pfr'/\bfr'$ locally
+and tensor this resolution with the Koszul complex for the
+remaining components. Thus restriction to each sheet is a
+quasi-isomorphism.
+
+Distinct sheets are orthogonal for the exterior pairing,
+since their idempotents have product zero. Each summand is
+therefore self-dual. The transpose of restriction to a single
+refinement is an isomorphism on that summand. After identifying
+the two complexes by restriction, it is linear over the regular
+module. Its endomorphism in degree zero is multiplication by
+a unit in $H^0$.
+Interchange $X_1$ and $X_2$. The units agree on the overlap since
+the flags there contain the common Cartan. Over
+\[
+ \{(x,y)\in\tfr^2\mid x\text{ or } y\text{ is regular}\}
+\]
+the flags are constant. Each unit and its inverse extend to
+$\tfr^2$ by codimension two. Thus the units are constants,
+equal by $N_G(T)$-equivariance. Rescale the pairing for $P$ so
+that the common value is one.
+The bidegree $(0,0)$ part of $\Kos(\pfr)$ is $\cO_{G/P}$.
+Thus the transpose sends $1$ to a scalar. The calculation on
+the cover gives $|W_P|$. By linearity over
+$\mathrm R\Gamma(G/P,\Kos(\pfr))$, pullback followed by trace
+is multiplication by this scalar in the derived category.
+\end{proof}
+
+Take $P=G$. The commuting scheme $\mathfrak C_\g$ has coordinate ring
+\[
+    \C[\mathfrak C_\g]=H^0(\Kos(\g))
+      =\C[\g^2]/\bigl(\xi([X_2,X_1])\mid \xi\in\g^*\bigr).
+\]
+Fix the Cartan subalgebra $\tfr=\Lie T\subset\bfr$ with Weyl
+group $W$. The quotient $\bfr\to\bfr/[\bfr,\bfr]=\tfr$ in both
+entries gives the Cartan projection $G\times^B\bfr^2\to\tfr^2$.
+Pullback gives classes in the hypercohomology
+$\mathbb H^0(G/B,\Kos(\bfr))$. The trace of
+Lemma~\ref{lem:parabolic-transpose} maps them to $\C[\mathfrak C_\g]$.
+
+\begin{theorem}[Joseph restriction]\label{thm:joseph}
+Restriction in the two entries gives maps of bigraded algebras
+\[
+    \C[\g^2]^G\twoheadrightarrow\C[\mathfrak C_\g]^G
+          \xrightarrow{\ \sim\ }\C[\tfr^2]^W.
+\]
+The inverse of the second map is pullback by the Cartan
+projection followed by the trace divided by $|W|$.
+\end{theorem}
+
+\begin{proof}
+The first arrow is surjective by reductivity. For $f\in\C[\tfr^2]$
+the trace of its pullback restricts to $\sum_{w\in W}wf$ on
+$\tfr^2$ by Lemma~\ref{lem:parabolic-transpose}. Indeed this holds
+when the first entry is regular, hence everywhere by polynomiality.
+The trace is $G$-equivariant, so division by $|W|$ lifts each
+$W$-invariant to a $G$-invariant.
+
+Conversely let $F\in\C[\g^2]^G$. A cocharacter positive on the
+roots of $\bfr$ contracts $\bfr^2$ to $\tfr^2$. Thus the pullbacks
+of $F$ and $F|_{\tfr^2}$ to $G\times^B\bfr^2$ coincide.
+By Lemma~\ref{lem:parabolic-transpose} their common trace is
+$|W|F|_{\mathfrak C_\g}$ in $H^0(\Kos(\g))$.
+This proves the inverse formula on the scheme.
+\end{proof}
+
+The composite is Joseph's surjection \cite{J}.
+If a polynomial on $\g^2$ vanishes on all pairs in a common
+Borel, its pullback to $G\times^B\bfr^2$ is zero. By the splitting
+it belongs to the bracket ideal.
+
+Recall that $\Xn$ is the normalization of the reduced closure of
+the quadruples $(\Ad_g x,\Ad_g y,x,y)$ with $g\in G$, $x,y\in\tfr$.
+The quotient $\bfr/[\bfr,\bfr]=\tfr$ is a trivial $B$-module.
+Thus $\tfr^*$ gives global odd generators of the bracket complex
+$\Kos(\bfr)$ on $G/B$. They are cycles since the bracket takes
+values in $[\bfr,\bfr]$. The Cartan coordinates on the quotient
+complex $\Kos(\bfr)/(\tfr^*)$ come from the projections
+$\bfr\to\tfr$ in the two entries.
+
+\begin{theorem}[Ginzburg {\cite[Theorem~1.3.4, \S3.4 and Corollary~4.5.3]{Gi}}]\label{thm:gin-koszul}
+The normalization $\Xn$ is Cohen--Macaulay and Gorenstein with
+trivial canonical sheaf. Moreover
+\[
+ \mathbb H^i(G/B,\Kos(\bfr)/(\tfr^*))=
+ \begin{cases}
+   \C[\Xn] & i=0,\\
+   0 & i\ne0.
+ \end{cases}
+\]
+In degree zero this is a $G$-equivariant isomorphism of bigraded
+$\C[\g^2\times\tfr^2]$-algebras.
+\end{theorem}
+
+Indeed $[\bfr,\bfr]\simeq(\g/\bfr)^*$ identifies the quotient with
+the direct image of Ginzburg's complex. Reversing the bracket
+acts by $(-1)^j$ in exterior degree $j$.
+
+\begin{corollary}\label{cor:full-koszul}
+Multiplication by the Cartan cycles $\tfr^*$ in the bracket complex
+on $G/B$ gives an isomorphism of graded algebras
+\begin{equation}\label{eq:borel-homology}
+    \mathbb H^{-\bullet}(G/B,\Kos(\bfr))\cong
+    \C[\Xn]\otimes\textstyle\bigwedge^\bullet\tfr^*.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Filter by powers of $(\tfr^*)$. Splitting the cycles locally
+identifies the $j$th quotient with
+$\Kos(\bfr)/(\tfr^*)\otimes\bigwedge^j\tfr^*[j]$.
+Its hypercohomology lies in degree $-j$ by Theorem~\ref{thm:gin-koszul}.
+All differentials raise both degree and filtration index, so
+they vanish. The filtration is multiplicative with one graded
+piece per degree.
+\end{proof}
+
+Let $W$ act on $\C[\Xn]$ by inverse pullback in the two Cartan
+coordinates and on $\tfr^*$ by the dual reflection representation.
+Use Corollary~\ref{cor:full-koszul} to transport the diagonal action
+to the hypercohomology of $\Kos(\bfr)$. For $P\supseteq B$ let $W_P\subseteq W$
+be the Levi Weyl group. Use the trace of
+Lemma~\ref{lem:parabolic-transpose} along $G/B\to G/P$.
+
+\begin{lemma}\label{lem:trace}
+On $\mathbb H^\bullet(G/B,\Kos(\bfr))$ the trace followed by
+pullback acts by $\sum_{w\in W_P}w$. For $j\ge0$ pullback induces
+\begin{equation}\label{eq:parabolic-homology}
+    \mathbb H^{-j}(G/P,\Kos(\pfr))\xrightarrow{\ \sim\ }
+    \bigl(\C[\Xn]\otimes\textstyle\bigwedge^j\tfr^*\bigr)^{W_P}.
+\end{equation}
+The positive hypercohomology of $\Kos(\pfr)$ vanishes.
+\end{lemma}
+
+\begin{proof}
+Pullback is split injective by Lemma~\ref{lem:parabolic-transpose}.
+Where $X_1$ is regular semisimple the surviving odd generators
+are dual to the common Cartan. A change of refinement acts on
+them by the same Weyl group element as on the ordered Cartan
+coordinates. Thus the sum over refinements gives the asserted
+operator in every degree on this open set.
+
+By \eqref{eq:borel-homology} each hypercohomology group for $B$
+is free over $\C[\Xn]$. Localization at the discriminant of $X_1$
+is injective on these groups. This proves the trace formula.
+Hence the image of pullback is the image of the averaging operator.
+Now apply \eqref{eq:borel-homology}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fiber}]
+By Lemma~\ref{lem:trace} both factors in \eqref{eq:full-fiber}
+are connective over $\Kos(\g)$. Their derived tensor product
+has no positive cohomology. Its degree zero part is the ordinary
+tensor product over $H^0(\Kos(\g))$.
+Let $\X_0$ be the fiber of $\Xn\to\g^2$ at $(0,0)$.
+Since $W_P$ fixes the entries of $X_1,X_2$, averaging gives
+\begin{equation}\label{eq:kappa}
+    H^0(\Map(S^1\times S^1,G/P),\cO)
+    \xrightarrow{\ \sim\ }\C[\Xn]^{W_P}\otimes_{H^0(\Kos(\g))}\C
+    \xrightarrow{\ \sim\ }\C[\X_0]^{W_P}.
+\end{equation}
+The maps commute with $G$ and with linear substitutions in the
+two differentials. For \eqref{eq:borel-homology} in degree zero
+the latter assertion can be checked on regular semisimple pairs.
+\end{proof}
+
+For $P=G$ we recover $\Kos(\g)$, the Koszul complex
+of the entries of $[X_2,X_1]$ on $\g^2$. The Weyl group $W$ acts
+on the normalized isospectral commuting variety $\Xn$ through
+its two Cartan coordinates. Give
+$\C[\tfr^2]\otimes\bigwedge^\bullet\tfr^*$ the diagonal $W$-action
+and zero differential.
+
+\begin{corollary}\label{cor:commuting}
+    The projection $\Xn\to\g^2$ induces an isomorphism
+    \[
+        \C[\g^2]/([X_2,X_1])\xrightarrow{\ \sim\ }\C[\Xn]^W.
+    \]
+    The commuting scheme is normal and Cohen--Macaulay.
+    Restriction to the Cartan subalgebra is a quasi-isomorphism
+    \begin{equation}\label{eq:hc}
+        \Kos(\g)^G\longrightarrow
+        \bigl(\C[\tfr^2]\otimes\textstyle\bigwedge^\bullet\tfr^*\bigr)^W.
+    \end{equation}
+\end{corollary}
+
+\begin{proof}
+Take $P=G$ in \eqref{eq:parabolic-homology}. Since $G/G$ is a point, the left side is $H^{-j}(\Kos(\g))$.
+In degree zero we get the quotient by the entries of the
+bracket on the left and the normal ring $\C[\Xn]^W$ on the right.
+A homogeneous system of parameters remains one in the finite
+extension $\C[\Xn]$. It is a regular sequence there by
+Theorem~\ref{thm:gin-koszul}, hence on the invariant summand
+by averaging. The retraction onto the invariant ring is the
+trace of Lemma~\ref{lem:trace} divided by $|W|$.
+
+Take $G$-invariants in every degree. On the ordered regular
+semisimple locus an invariant function is a function of $x,y$.
+The omitted locus in $\tfr^2$ is the union of the squares of
+reflecting hyperplanes. It has codimension two, so the function
+extends to $\tfr^2$. Pullback is inverse to restriction by density.
+Over the regular semisimple locus the map
+in \eqref{eq:parabolic-homology} on invariants restricts the even
+and the odd variables to the common Cartan. This agrees with
+\eqref{eq:hc} there. Since the target consists of polynomial
+forms, the two maps agree everywhere.
+\end{proof}
+
+Sempliner and Yang \cite[Theorem~1.2 and Corollary~5.13]{SY}
+prove normality and Cohen--Macaulayness also in positive
+characteristic under restrictions on the prime. The last assertion
+of Corollary~\ref{cor:commuting} is the derived Harish--Chandra
+restriction of Berest, Felder, Patotski, Ramadoss, and Willwacher
+\cite[Conjecture~8.1 and Proposition~8.2]{BFPRW}.
+For $\mathfrak{gl}_m$ this includes \cite[Conjecture~4.6]{BFPRW}.
+Taking the character in all three degrees gives
+\[
+    \sum_{j,a,b} u^j q^a t^b\dim H^{-j}(\Kos(\g))^G_{a,b}
+    =\frac1{|W|}\sum_{w\in W}
+    \frac{\det(1+uqt\,w)}{\det(1-qw)\det(1-tw)}.
+\]
+Setting $u=-1$ and applying the Weyl integration formula on
+the left gives the constant term identity
+\cite[Conjecture~8.5]{BFPRW}.
+For the group commuting stack and the classical Lie algebra
+commuting scheme, see \cite[Theorems~1.4.7 and 1.4.11]{LNY},
+stated there under Ansatz~1.4.2. For the monoidal equivalence
+see \cite[Theorem~1.1]{DT}.
+
+We also recover \cite[Lemma~2.1.3(i) and Definition~2.1.4]{Gi},
+\[
+    \X=\bigl(\mathfrak C_\g\times_{\tfr^2/W}\tfr^2\bigr)_{\mathrm{red}}.
+\]
+Indeed Theorem~\ref{thm:joseph} gives the map to $\tfr^2/W$.
+The projection $\X\to\mathfrak C_\g$ is finite since the
+Cartan coordinates are integral over the matrix coordinates by
+Chevalley restriction. It is surjective by Corollary~\ref{cor:commuting}
+and lying over. Each fiber of $\tfr^2\to\tfr^2/W$ is a single
+orbit on points, and $\X$ is $W$-stable.
+
+For a parabolic $P\supseteq B$ let the Levi Weyl group $W_P$
+act diagonally on the two Cartan coordinates of the normalization
+$\Xn$ of $\X$ and on $\tfr^*$.
+
+\begin{corollary}
+    The ideal generated by the entries of $[X_2,X_1]$ in $\C[\g^2]$
+    is strongly Cohen--Macaulay. For $0\le j\le\dim\tfr$ the module
+    \[
+        \bigl(\C[\Xn]\otimes\textstyle\bigwedge^j\tfr^*\bigr)^{W_P}
+    \]
+    is maximal Cohen--Macaulay of rank $\binom{\dim\tfr}{j}$
+    over $\C[\Xn]^{W_P}$.
+\end{corollary}
+
+\begin{proof}
+A system of parameters of the local invariant ring
+$\C[\Xn]^{W_P}$ remains a system of parameters in each local
+ring above it under the finite quotient. It is a regular sequence
+there by Theorem~\ref{thm:gin-koszul}. By averaging, the module is a
+direct summand of a finite sum of copies of $\C[\Xn]$. Its rank
+follows by descent on the regular semisimple locus. For $P=G$,
+\eqref{eq:parabolic-homology} identifies these modules with the
+Koszul homology of the bracket. If $\g$ has a center, delete the zero equations, which
+only give exterior factors.
+\end{proof}
+
+On the zero fiber $\X_0$ of $\Xn\to\g^2$ write $x,y$ for the
+ordered Cartan coordinates. Let $d_1,d_2$ be the differentials of
+the two circles. For $\lambda\in X^*(T)$ choose local frames
+$e_i=g_{ij}e_j$ of the homogeneous line bundle on $G/B$ with
+fiber character $\lambda$ at $B$.
+
+\begin{lemma}\label{lem:frames}
+    On the two \cech{} classes of this line bundle the isomorphism
+    $H^0(\Map(S^1\times S^1,G/B),\cO)\simeq\C[\X_0]$
+    of \eqref{eq:kappa} is given by
+    \begin{equation}\label{eq:frames}
+        [d_1\log g_{ij}]\longmapsto\lambda(x),\qquad
+        [d_2\log g_{ij}]\longmapsto\lambda(y).
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+For $k=1,2$ write
+$\exp(tX_k)e_i(b)=(1+t a_i)e_i(\exp(tX_k)b)$ modulo $t^2$.
+Then $a_j-a_i=V_{X_k}\log g_{ij}$, so the pair
+$(a_i,d_k\log g_{ij})$ is a cocycle for \eqref{eq:action}
+with total differential $\delta+(-1)^p\partial$ in \cech{} degree $p$.
+At zero this gives $d_k\log g_{ij}$, and under
+Lemma~\ref{lem:grothendieck} it gives $\lambda(X_k\bmod[\bfr,\bfr])$.
+Now apply \eqref{eq:kappa}.
+\end{proof}
+
+Each circle inclusion admits a retraction. Hence the two maps
+from the coinvariant ring are injective. The characters span
+$\tfr^*$ and hence generate this ring by Borel's presentation.
+
+\Needspace{15\baselineskip}
+To determine the subalgebra they generate together, we describe
+restriction to the Cartan for arbitrary $G$-modules.
+Recall that $\X\subset\g^2\times\tfr^2$ is the reduced closure of
+the quadruples $(\Ad_g x,\Ad_g y,x,y)$. Write $X_1,X_2$ for the
+first two coordinates and $Z_G(x,y)$ for the common centralizer.
+Fix a Levi subgroup $L$ containing $T$. Consider the reduced
+stratum of $\X$ over the locus $Z_G(x,y)=L$ in $\tfr^2$.
+
+\begin{theorem}[Ginzburg {\cite[Corollary~2.6.5 and Lemma~6.2.2]{Gi}}]\label{thm:gin-strata}
+On this stratum the projection $\X\to\tfr^2$ is a product
+over the given locus with fiber
+\[
+ G\times^L\{(u,v)\in\Lie(L)^2\mid
+             u,v\text{ nilpotent},\ [u,v]=0\}_{\mathrm{red}}.
+\]
+The isomorphism sends $([g,u,v],x,y)$ to
+$(\Ad_g(x+u),\Ad_g(y+v),x,y)$. Each component of the stratum
+has codimension $\operatorname{rk}[L,L]$ in $\X$.
+The open set in $\X$ where $X_1$ or $X_2$ is regular is smooth,
+and its complement has codimension at least two.
+\end{theorem}
+
+Write $\Xn$ for the normalization of $\X$ and $\X_0$ for its
+fiber over $(0,0)\in\g^2$. Fix a root vector $e_\alpha$ for each
+root $\alpha$ and a nondegenerate invariant form on $\g$ positive
+definite on the real span of the cocharacters.
+
+Let $V$ be a finite-dimensional $G$-module. On polynomial maps
+$F\colon\tfr^2\to V^T$ put $(wF)(x,y)=wF(w^{-1}x,w^{-1}y)$,
+using representatives in $N_G(T)$ on $V^T$. The root vector
+$e_\alpha$ acts on the values of $F$, and $(\alpha(x),\alpha(y))$
+denotes an ideal in $\C[\tfr^2]$.
+
+\begin{proposition}\label{prop:covariants}
+    Restriction to $(x,y,x,y)$ for $Z_G(x,y)=T$ gives a
+    $W$-equivariant identification of $(\C[\Xn]\otimes V)^G$
+    with the polynomial maps $F\colon\tfr^2\to V^T$ satisfying
+    \begin{equation}\label{eq:covariants}
+        e_\alpha^j F\in(\alpha(x),\alpha(y))^j\otimes V
+        \qquad(\alpha\text{ a root},\ j\geq1).
+    \end{equation}
+    The quotient by contractions with $x$ and $y$ in the $\g$-factor
+    of the corresponding maps for $\g\otimes V$ is $(\C[\X_0]\otimes V)^G$.
+\end{proposition}
+
+\begin{proof}
+Off the union of the $(\ker\alpha)^2$ over all roots,
+the Cartan projection is the product with $G/T$ by
+Theorem~\ref{thm:gin-strata}. An equivariant map is thus given by
+$(gT,x,y)\mapsto gF(x,y)$ with $F$ valued in $V^T$.
+Since $w\in W$ sends $gT$ to $gw^{-1}T$, this gives the stated
+action on $F$. The omitted set in $\tfr^2$ has codimension at least two, so
+$F$ extends to $\tfr^2$.
+
+For each root $\alpha$ consider the chart
+\[
+ \{(x,y,z)\in\tfr^2\times\mathbb A^1\mid \alpha(y)=z\alpha(x)\}
+\]
+of the blowup along $(\ker\alpha)^2$. The map
+\[
+ (g,x,y,z)\longmapsto
+ \bigl(\Ad_g(x+e_\alpha),\Ad_g(y+ze_\alpha),x,y\bigr)
+\]
+from the product of $G$ with this chart to $\X$ is dominant.
+Indeed, for $\alpha(x)\ne0$ conjugation by
+$\exp(-e_\alpha/\alpha(x))$ sends $(x,y)$ to $(x+e_\alpha,y+ze_\alpha)$.
+The source is smooth, so the map lifts to $\Xn$.
+
+Every boundary divisor in $\Xn$ is dominated by the exceptional
+divisor $\alpha(x)=0$ in one such chart. Indeed normalization is
+finite. Theorem~\ref{thm:gin-strata} puts the general point
+over a single $(\ker\alpha)^2$. The common centralizer of the
+semisimple parts has derived Lie algebra $\mathfrak{sl}_2$.
+The commuting nilpotent pairs in $\mathfrak{sl}_2$ are the
+closure of the pairs $(u,zu)$ with $u$ nonzero nilpotent.
+Indeed the centralizer of $u$ is its span, and $(0,v)$ is a
+limit of $(tv,v)$ for $v$ nilpotent. Thus the first nilpotent
+part is generically nonzero. Conjugating it to $e_\alpha$
+gives precisely the pairs above. At the general point $x$
+lies on no other root hyperplane, so $X_1$ is regular.
+These points are smooth and have a unique lift.
+
+At the generic points of these divisors the map of local
+rings is an inclusion of discrete valuation rings taking a
+uniformizer to a unit times a positive power of a uniformizer.
+It therefore detects poles. By equivariance we may compute the
+pullback at $g=1$. Away from $\alpha(x)=0$ it is
+\[
+ \sum_{j\ge0}\frac{(-1)^j e_\alpha^j F(x,y)}{j!\,\alpha(x)^j}.
+\]
+The terms have distinct weights. Substituting $z\alpha(x)$ for
+$\alpha(y)$ turns order in $(\alpha(x),\alpha(y))$ into order
+in $\alpha(x)$ since $z$ is an indeterminate. Thus regularity
+along the divisor is equivalent to \eqref{eq:covariants}.
+Normality gives the extension.
+
+Finally take $G$-invariants in
+\[
+    \C[\Xn]\otimes\g^{\oplus2}\otimes V
+    \xrightarrow{\ (X_1,-)+(X_2,-)\ }\C[\Xn]\otimes V
+    \longrightarrow\C[\X_0]\otimes V\longrightarrow0.\qedhere
+\]
+\end{proof}
+
+Write $x,y$ for the Cartan coordinates on the zero fiber $\X_0$
+of $\Xn\to\g^2$. Use the invariant form on $\tfr$ for pairings.
+
+\begin{corollary}\label{prop:restriction}
+    Cartan projection induces a surjection
+    $\C[\tfr^2]\twoheadrightarrow\C[\X_0]^G$ of bigraded $W$-algebras.
+    Its kernel is generated by $(x,F)$ and $(y,F)$ for polynomial maps
+    $F\colon\tfr^2\to\tfr$ satisfying
+    $F((\ker\alpha)^2)\subset\ker\alpha$ for every root $\alpha$.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:covariants} with $V=\C$.
+For the contractions use $[e_\alpha,z]=-\alpha(z)e_\alpha$
+for $z\in\tfr$. Thus only $j=1$ matters in \eqref{eq:covariants}
+for the adjoint representation. The condition is that $\alpha(F)$
+vanish on $\ker\alpha\times\ker\alpha$.
+\end{proof}
+
+We compare the scheme-theoretic zero fibers of the isospectral
+commuting variety $\X$ and its normalization over $\g^2$.
+Write $\X_0$ for the latter fiber and $+$ for positive degree.
+
+\begin{proposition}\label{prop:diagonal-fiber}
+Cartan projection and pullback by normalization give maps of
+bigraded $W$-algebras
+\[
+ \C[\tfr^2]/\bigl\langle\C[\tfr^2]^W_+\bigr\rangle
+ \xrightarrow{\ \sim\ }\C[\X\times_{\g^2}\{(0,0)\}]
+ \twoheadrightarrow\C[\X_0]^G .
+\]
+The first ring is the diagonal coinvariant ring.
+\end{proposition}
+
+\begin{proof}
+The Cartan coordinates generate the middle ring.
+By Theorem~\ref{thm:joseph} every positive-degree invariant lifts
+to a positive-degree invariant in the matrix coordinates, so it
+vanishes on this fiber. Conversely, if $p(x,y)$ vanishes there,
+write it on $\X$ as a sum of products $f(X_1,X_2)q(x,y)$ with
+$f(0,0)=0$. Average over $G$ and evaluate at $(x,y,x,y)$.
+Each averaged coefficient belongs to $\C[\tfr^2]^W_+$.
+This proves the first isomorphism. The surjection is
+Corollary~\ref{prop:restriction}.
+\end{proof}
+
+\begin{example}\label{ex:three}
+For $G$ of type $D_4$, $H^1(\Map((S^1)^3,G/B),\cO)$ contains
+the adjoint representation. Indeed, apply \eqref{eq:hkr} once
+more. In weight $(1,1,1)$ the calculation reduces to cohomological
+degree four on $G/B$. Filter the iterated forms by the number of
+factors, as in \eqref{eq:chain}. The graded pieces are sums of
+tensor powers of $\Omega^1_{G/B}$ of orders $j\le3$, with one
+copy of the third tensor power.
+
+Normalize roots to have square length two. Let $\rho$ be the
+half sum of the positive roots. For positive roots
+$\beta_1,\ldots,\beta_j$ the Casimir eigenvalue in the
+Borel--Weil--Bott calculation is
+\[
+  \|\rho-\textstyle\sum_i\beta_i\|^2-\|\rho\|^2
+  \le 2j(j-1)\le12.
+\]
+Indeed $(\rho,\beta_i)\ge1$ and $(\beta_i,\beta_j)\le2$.
+Equality at $12$ requires three copies of one simple root. At the flag
+fixed by the positive Borel, the cotangent space identifies
+with the nilradical of that Borel. Its abelianization is the
+sum of the simple root lines. Their tensor cubes split off in
+the third tensor power of this quotient. No other term has eigenvalue $12$,
+so these lines compute the entire corresponding summand.
+
+Let $\alpha$ be the central simple root. Reflect $\rho-3\alpha$
+first at $\alpha$ and then at its three neighbors. Each step
+crosses a negative simple pairing. The result is $\rho$ plus the
+highest root, which gives the adjoint representation in degree four.
+\end{example}
+
+\section{Quantum blocks and the group Grothendieck resolution}\label{sec:duality}
+
+Let $G$ be simple and simply connected. Fix a maximal torus
+$T$ in a negative Borel $B$ and a parabolic $P\supseteq B$.
+Write $W_P$ for the Weyl group of its Levi containing $T$.
+The group resolution relates quantum blocks to loops on $G/P$.
+We split the algebra of quantum differential operators only
+on the fiber at the identity.
+
+\begin{definition}
+The group Grothendieck resolution for $P$ is
+\[
+    \widetilde G_P=\{(g,bP)\in G\times G/P\mid b^{-1}gb\in P\}.
+\]
+Write $[b^{-1}gb]_P\in T/W_P$ for the conjugacy class of the
+semisimple part of the Levi projection. This is independent of
+the representative $b$.
+\end{definition}
+
+\begin{lemma}\label{lem:group-loop}
+    The derived fiber of the first projection $\widetilde G_P\to G$
+    at $1$ is $G$-equivariantly isomorphic to the derived loop
+    space $\Map(S^1,G/P)$.
+\end{lemma}
+
+\begin{proof}
+The map $G\times G/P\to(G/P)^2$, $(g,z)\mapsto(gz,z)$, is smooth
+by transitivity. The inverse image of the diagonal is therefore
+also the derived inverse image. At $g=1$ the map is the diagonal.
+Apply derived base change.
+\end{proof}
+
+Write $Q\subseteq\Lambda=X^*(T)$ for the root and weight lattices
+and $h$ for the Coxeter number. In this section and the next take
+$\zeta$ of odd order $\ell>h$ prime to $|\Lambda/Q|$ and, in type
+$G_2$, to $3$. Normalize the invariant form so that short roots
+have square length two. For $\zeta^{1/|\Lambda/Q|}$ take the
+unique $\ell$th root of unity whose $|\Lambda/Q|$th power is $\zeta$.
+
+\begin{definition}
+Let $U_\zeta(\g)$ be the simply connected De Concini--Kac algebra
+with toral generators $K_\nu$ for $\nu\in\Lambda$. The Frobenius
+center is generated by $K_{\ell\nu}$ and the $\ell$th powers
+of the positive and negative root vectors.
+\end{definition}
+
+\Needspace{22\baselineskip}
+Let $N^-$ and $N^+$ be the unipotent radicals of $B$ and its
+opposite. The Poisson dual group $G^*$ and its map to $G$ are
+\[
+ G^*=\{(n_+t,n_-t^{-1})\mid n_\pm\in N^\pm,\ t\in T\},\qquad
+ \eta(k_1,k_2)=k_1k_2^{-1}.
+\]
+For $\lambda$ in the weight lattice $\Lambda=X^*(T)$ define
+$t_\lambda\in T$ by $\nu(t_\lambda)=\zeta^{2(\lambda,\nu)}$
+for all $\nu\in\Lambda$.
+Write $[t]_\circ$ for the orbit under
+$w\circ t=t_{-\rho}w(t_\rho t)$, where $\rho$ is the half sum of
+the positive roots. Write $[g]\in T/W$ for the ordinary semisimple
+class of $g\in G$ and $G^{\rm reg}$ for the regular locus.
+
+For the small quantum group $u_\zeta=u_\zeta(\g)$ let
+$L(\mu)\in\operatorname{rep}(u_\zeta)$ be the simple module
+of restricted highest weight $\mu$. As above $G$ is simple and
+simply connected and $\ell=\operatorname{ord}(\zeta)$.
+
+\begin{theorem}[The center and its fibers]\label{thm:dk-center}
+$U_\zeta(\g)$ has finite global dimension and is finite free over
+its Frobenius center $\C[G^*]$, with fiber $u_\zeta$ at $1$.
+Its full center has spectrum
+\begin{equation}\label{eq:full-center}
+ \Spec Z(U_\zeta(\g))=
+ \{(k,[t]_\circ)\mid k\in G^*,\ t\in T,\ [\eta(k)]=[t^\ell]\}
+\end{equation}
+as a fiber product. The points over $1$ index the blocks of
+$u_\zeta$, with $L(\mu)$ in the block at $(1,[t_\mu]_\circ)$.
+Over $\eta^{-1}(G^{\rm reg})$ the algebra is Azumaya of degree
+$\ell^{\dim(G/B)}$ over its center.
+\end{theorem}
+
+For freeness and the fiber see \cite[Proposition~1.7]{DK},
+\cite[\S\S1.2, 2.4]{BL}. The simple roots form a basis of
+$\Lambda/\ell\Lambda$ over $\Z/\ell\Z$ since the Cartan
+determinant is invertible modulo $\ell$. Thus their toral
+generators suffice on this fiber. For \eqref{eq:full-center}
+and the character see \cite[Proposition~2.1, (2.12)--(2.15),
+(4.11)--(4.13), Proposition~5.2 and (5.7)]{Ta}.
+Indeed $K_{2\nu}$ in the Harish--Chandra projection corresponds
+to the character $\nu$ and acts by $\zeta^{2(\nu,\lambda)}$
+on a highest weight vector. For the block idempotents and
+the Azumaya locus see \cite[\S2.10, Theorems~2.9(2) and~4.17]{BG}.
+For global dimension see \cite[\S6.4, Proposition~(b)]{BZ}.
+Passing from the root lattice to the weight lattice preserves
+finiteness. The larger algebra is free over the smaller
+one and every module is a summand of its induced restriction
+by $m\mapsto|\Lambda/Q|^{-1}\sum_{\nu\in\Lambda/Q}
+K_\nu\otimes K_{-\nu}m$, using any representatives.
+
+Choose a weight $\lambda$ with $\lambda+\rho$ dominant. Assume
+\begin{equation}\label{eq:block-stabilizers}
+    W_{\lambda+\rho}=W_{\overline{\lambda+\rho}}=W_P,
+\end{equation}
+where the bar denotes reduction modulo $\ell\Lambda$ and $W_P$
+is the Levi Weyl group. In this section and the next, $u_P$
+denotes the block at $[t_\lambda]_\circ$ for this choice of
+$\lambda$. Different choices can give different blocks.
+The shifted stabilizer of
+$t_\lambda$ is $W_P$. Indeed $t_\gamma=1$ precisely for
+$\gamma\in\ell\Lambda$, as one sees by evaluating the simple
+roots and using that their square lengths are prime to $\ell$.
+
+\begin{example}\label{ex:block}
+For the block in the introduction take
+$\lambda=-\sum_{i\in I_P}\omega_i$, where $I_P$ indexes the simple
+Levi roots and $\omega_i$ are the fundamental weights. Then $\lambda+\rho=\sum_{i\notin I_P}\omega_i$
+lies in the relative interior of the corresponding face of the
+closed $\ell$-alcove since $\ell$ exceeds the Coxeter number.
+Its stabilizer in $\ell Q\rtimes W$ is $W_P$. This gives
+\eqref{eq:block-stabilizers} since $Q\cap\ell\Lambda=\ell Q$.
+The choices $0,-\rho$ of $\lambda$ give the principal and
+Steinberg blocks, respectively.
+\end{example}
+
+Use $[a]_P$ for the ordinary $W_P$-orbit of $a\in T$.
+Let $S$ be an affine open neighborhood of $(1,[1]_P)$ in
+\[
+ \{(k,[a]_P)\in G^*\times T/W_P\mid [\eta(k)]=[a^\ell]\}.
+\]
+We may shrink $S$ about this point. The map to the full center
+in \eqref{eq:full-center} sends $(k,[a]_P)$ to $(k,[t_\lambda a]_\circ)$.
+It is \'etale near the point. Indeed translation by $t_\lambda$
+identifies $W_P$ with the shifted stabilizer by \eqref{eq:block-stabilizers}.
+A small analytic neighborhood of $t_\lambda$, invariant under
+its stabilizer, is disjoint from its other translates. Its quotient
+by the stabilizer is thus open in the full quotient. This proves
+the assertion by the analytic criterion for \'etaleness. In particular
+$T/W_P$ is smooth near $[1]_P$ since $T/W$ is smooth by Steinberg's
+theorem. Also $[a]_P\mapsto[a^\ell]_P$ is \'etale at $[1]_P$,
+since the power map is a $W_P$-equivariant local isomorphism at $1$.
+
+Write $U_S$ for the pullback of $U_\zeta(\g)$ along $S\to\Spec Z(U_\zeta(\g))$.
+Take $S$ small enough that $(1,[1]_P)$ is its only point over
+$1\in G^*$. Since the map to the full center is \'etale and the
+fiber over $1$ is Artinian, it induces an isomorphism on the local
+factors of that fiber. In particular
+\[
+    U_S\otimes^{\mathbf L}_{\C[G^*]}\C=u_P .
+\]
+Indeed $U_\zeta(\g)$ is free over $\C[G^*]$ and $\C[S]$ is flat
+over the full center. The local factor retains the entire block.
+
+\begin{definition}
+On the affine chart $S$ near $(1,[1]_P)$ a point consists of
+$k=(k_1,k_2)\in G^*$ and a Levi Weyl orbit $[a]_P\in T/W_P$
+such that $[\eta(k)]=[a^\ell]$ in $T/W$, with $\eta(k)=k_1k_2^{-1}$.
+Prescribing the semisimple Levi class $[a^\ell]_P$ of the element
+fixing a flag gives the projective morphism
+\[
+ Y=\{(k,[a]_P,bP)\in S\times G/P\mid b^{-1}\eta(k)b\in P,\
+       [b^{-1}\eta(k)b]_P=[a^\ell]_P\}\longrightarrow S .
+\]
+The ordered cover $Y^{\rm ord}=Y\times_{T/W_P}T$ replaces
+$[a]_P$ by $a$. The regular locus is where $\eta(k)$ is regular.
+\end{definition}
+
+We may shrink $S$ about $(1,[1]_P)$. Write $\pi\colon Y\to S$
+for the projection and $Y_s=\pi^{-1}(s)$.
+
+\begin{lemma}\label{lem:small-resolution}
+$Y$ is smooth, $S$ is Gorenstein and $\pi^!\cO_S\simeq\cO_Y$.
+The map $\pi$ is an isomorphism over the regular locus. For $j>0$,
+\begin{equation}\label{eq:smallness}
+ \operatorname{codim}_S\{s\in S\mid\dim Y_s\ge j\}\ge 2j+1.
+\end{equation}
+$Y^{\rm ord}$ is normal and finite flat over $Y$. The nonregular
+locus has codimension at least two in $S$, $Y$ and $Y^{\rm ord}$.
+\end{lemma}
+
+\begin{proof}
+The map $\eta$ is \'etale at $1$ by the triangular decomposition.
+The power map above thus makes $Y$ \'etale over $\widetilde G_P$.
+The latter is smooth with trivial canonical bundle. Indeed in
+$G\times^P P$ the vertical tangent bundle is obtained from
+$\pfr=\Lie P$ by left translation. Its determinant cancels the
+determinant of the tangent bundle of $G/P$.
+The scheme $S$ is a local complete intersection of dimension
+$\dim G$. Indeed the finite map $[a]_P\mapsto[a^\ell]$ is flat at
+$[1]_P$ by smoothness of the quotients. The equations are
+pulled back from the diagonal of $T/W$.
+After shrinking, the dualizing line of $S$ is trivial.
+The dimensions agree, giving the relative dualizing complex.
+
+An element of $G$ lies in finitely many Borels precisely when
+it is regular, and $G\to T/W$ is smooth there
+\cite[Corollary~3.8 and Theorem~8.1]{St}.
+Every parabolic containing an element admits a Borel refinement
+containing it. Hence $Y\to S$ is finite over the regular locus.
+There it is an isomorphism since the target is smooth and the map
+is an isomorphism over the regular semisimple locus, where a
+coset in $W/W_P$ specifies the parabolic.
+
+Over each diagonal $G$-orbit in $(G/B)^2$, the elements common to
+the two Borels form a family of stabilizer groups of total dimension
+$\dim G$. Each stabilizer is connected and contains a maximal
+torus, so its regular semisimple elements are dense. There are
+finitely many orbits. The triples with nonregular element thus
+have dimension at most $\dim G-1$. Where the variety of Borels
+containing the element has dimension $j>0$, the variety of pairs
+has dimension $2j$. This gives codimension at least $2j+1$ in
+$G$ and at least $j+1$ in the full resolution. The bounds pass
+to partial flags by surjectivity and to $S$ by flat base change
+of relative dimension zero.
+
+Finally $T\to T/W_P$ is finite flat near $[1]_P$. Hence the ordered
+cover is a local complete intersection and the codimension bound
+persists. Over the regular locus the cover is smooth by base
+change of the smooth adjoint quotient along $a\mapsto[a^\ell]$.
+Apply Serre's criterion.
+\end{proof}
+
+On the ordered cover $Y^{\rm ord}$ a point $(k,a,bP)$ records
+$a\in T$ and a flag fixed by $\eta(k)=k_1k_2^{-1}$ with Levi
+class $[a^\ell]_P$. Recall that $U_S$ is the De Concini--Kac
+algebra pulled back to the chart $S$ with coordinates $(k,[a]_P)$.
+For a highest weight $\lambda$ with shifted stabilizer $W_P$
+as in \eqref{eq:block-stabilizers}, Tanisaki's Cartan parameter is
+$t=t_\lambda a$, where $\nu(t_\lambda)=\zeta^{2(\lambda,\nu)}$
+for each weight $\nu$. Since $\zeta$ has order $\ell$ we have
+$t^\ell=a^\ell$. Thus the flag condition is \cite[(6.51)]{Ta},
+using $b^{-1}$ to pass to left cosets.
+
+\begin{theorem}[Tanisaki]\label{thm:tanisaki-split}
+The ordered cover $Y^{\rm ord}$ carries a coherent algebra of
+quantum differential operators with central $\cO_{Y^{\rm ord}}$-action.
+The compatible map from the pullback of $U_S$ is generically an
+isomorphism. On the ordinary fiber $G/P$ at $k=a=1$ the algebra
+is the endomorphism algebra of a vector bundle of rank
+$\ell^{\dim(G/B)}$.
+\end{theorem}
+
+For the algebra and the two actions see
+\cite[(6.54)--(6.55) and (6.61)]{Ta}. The generic assertion follows
+from \cite[Lemma~6.8, (6.62) and Proposition~6.13]{Ta} on the
+unramified locus. For the last assertion apply the ordinary fiber
+part of \cite[Theorem~6.14]{Ta}. The unramified parameter is
+$t_{-\rho}$, since $\alpha(t_{-\rho})=\zeta^{-2(\rho,\alpha)}$
+for every root. The shift $\lambda+\rho$ vanishes on the Levi
+coroots and $t_{-\rho}t_{\lambda+\rho}=t_\lambda$. At $k=1$ no
+extra restriction on the prime divisors of $\ell$ is required
+\cite[Remark~6.11]{Ta}.
+
+The unshifted bundle has rank $\ell^{\dim(G/B)}$ by
+\cite[Propositions~6.9 and~6.13]{Ta}. The shift tensors it
+with the quantum line bundle of weight $\lambda+\rho$ over
+the quantum structure sheaf \cite[(6.3)--(6.7)]{Ta}.
+Take the highest weight coefficient $c$ of this weight,
+normalized to be one at the identity. Its $\ell$th power is
+the Frobenius image of the corresponding classical coefficient.
+Indeed both have weight $\ell(\lambda+\rho)$ on the two torus
+factors and value one at the identity \cite[\S\S3.1, 6.1]{Ta}.
+In the triangular decomposition they vanish on monomials with
+a nontrivial negative or positive divided power, and their values
+on the torus agree. Where $c^\ell$ is invertible, left multiplication
+by $c$ trivializes the shift as a right module, with inverse
+multiplication by $c^{\ell-1}/c^\ell$. Now use connectedness of $G/P$.
+
+Over $(k,[a]_P)\in S$ the resolution $Y$ parametrizes flags in
+$G/P$ fixed by $\eta(k)=k_1k_2^{-1}$ with Levi class $[a^\ell]_P$.
+Here $k\in G^*$ and $\ell$ is the order of $\zeta$. Recall the
+ordered cover
+\[
+ Y^{\rm ord}\longrightarrow Y,\qquad
+ (k,a,bP)\longmapsto(k,[a]_P,bP).
+\]
+We may again shrink $S$ about $(1,[1]_P)$.
+
+\begin{lemma}\label{lem:az-descent}
+Tanisaki's quantum differential operators descend to an Azumaya
+algebra on $Y$ split on the fiber $G/P$ over $(1,[1]_P)$.
+The map from the pullback of the De Concini--Kac algebra $U_S$
+also descends and is an isomorphism where $\eta(k)$ is regular.
+\end{lemma}
+
+\begin{proof}
+Write $\mathcal D$ for the algebra on the ordered cover.
+Its generic rank is $\ell^{2\dim(G/B)}$ on every component.
+At each point of the indicated fiber the dimension of the
+matrix algebra is this rank. By Nakayama there is a surjection
+locally from a free module of that rank. Its kernel is torsion
+in a free module on a normal scheme, hence zero. The map
+$\mathcal D\otimes\mathcal D^{\rm op}\to
+\mathcal E\!nd_{\cO}(\mathcal D)$ is an isomorphism along the
+fiber, hence in a neighborhood. Properness allows us to shrink
+$S$ so that $\mathcal D$ is Azumaya everywhere.
+
+Over the regular locus the map from the pullback of $U_S$ is a
+unital map of Azumaya algebras of equal degree, hence an isomorphism.
+Thus $W_P$ acts on $\mathcal D$ there through the ordered cover.
+The action and its identities extend uniquely across the complement
+by normality and Lemma~\ref{lem:small-resolution}.
+For $p\colon Y^{\rm ord}\to Y$ put
+\[
+ \mathcal A=(p_*\mathcal D)^{W_P}.
+\]
+It is locally free by finite flatness and averaging.
+The map $p^*\mathcal A\to\mathcal D$ is an isomorphism over the
+regular locus since $(p_*\cO)^{W_P}=\cO_Y$. Its inverse extends by
+the same codimension bound. Hence $\mathcal A$ is Azumaya by
+faithful flatness. The map from $U_S$ is invariant by density.
+The point $a=1$ gives a section of the ordered cover over the
+ordinary fiber. Restriction to this section proves splitting there.
+\end{proof}
+
+Recall that $S$ is an affine chart of the full center over
+the spectrum $G^*$ of the Frobenius center. To a pair
+$(k,[a]_P)\in G^*\times T/W_P$ in this chart the resolution
+$Y\to S$ adjoins a flag in $G/P$ fixed by $k_1k_2^{-1}$ with
+Levi class $[a^\ell]_P$, where $\ell$ is the order of $\zeta$.
+Write $\mathcal A$ for the descended Azumaya algebra on $Y$ and
+$U_S$ for the De Concini--Kac algebra pulled back to $S$.
+
+Following \cite[\S1.5]{BBASV}, let $A\text{-}\mathrm{Mod}$ be the
+category of left $A$-modules and $A\text{-}\mathrm{mod}$ its full
+subcategory of finitely generated modules. We use the unbounded
+and bounded derived categories $D$ and $D^b$ with their differential
+graded enhancements. Write $\operatorname{QCoh}(X)$ for
+quasi-coherent complexes on a derived scheme $X$ and
+$\operatorname{QCoh}(Y,\mathcal A)$ for such complexes of left
+$\mathcal A$-modules on $Y$.
+
+\begin{proposition}\label{prop:localization}
+Derived global sections give a $\C[G^*]$-linear equivalence
+\[
+ \mathrm R\Gamma(Y,-)\colon \operatorname{QCoh}(Y,\mathcal A)
+      \xrightarrow{\ \sim\ }D(U_S\text{-}\mathrm{Mod}).
+\]
+\end{proposition}
+
+\begin{proof}
+First $\Gamma(Y,\mathcal A)=U_S$. Indeed this holds on the
+regular locus by Lemma~\ref{lem:az-descent}. Both sides extend
+across its complement. On $Y$ use local freeness. On $S$ use
+that $U_S$ is maximal Cohen--Macaulay. This follows from freeness
+of $U_\zeta(\g)$ over the smooth Frobenius center, finiteness of
+the full center over it and \'etale base change.
+
+For $j>0$ the support of $H^j(Y,\mathcal A)$ in $S$ has
+codimension at least $2j+1$. In fact a projective fiber of
+dimension $<j$ misses the common intersection of $j$ general
+hyperplanes. Their affine complements still cover over an affine
+neighborhood by properness, so the assertion follows from
+\eqref{eq:smallness} and the \cech{} complex.
+The reduced trace identifies $\mathcal A$ with its dual.
+Relative duality for $Y\to S$ now gives
+\[
+ \operatorname{Ext}^p_{\C[S]}(H^j(Y,\mathcal A),\C[S])
+      \ \Longrightarrow\ H^{p-j}(Y,\mathcal A).
+\]
+Since $S$ is Gorenstein, the row $j=0$ contributes only in
+degree zero. In every nonzero row with $j>0$ we have
+$p-j\ge j+1$ by the support bound. A least positive degree of
+nonvanishing cohomology could receive no contribution. Thus
+$\mathrm R\Gamma(Y,\mathcal A)=U_S$.
+
+The algebra $U_S$ has finite global dimension. Indeed
+$\C[S]$ is flat over the full center and its diagonal over that
+center is open and closed. The corresponding idempotent splits
+multiplication as a bimodule map. Every $U_S$-module $M$ is
+therefore a summand of $U_S\otimes_{U_\zeta(\g)} M$.
+Induce a projective resolution over $U_\zeta(\g)$ and apply
+Theorem~\ref{thm:dk-center}.
+
+On bounded coherent complexes the left adjoint of derived sections
+is $\mathcal A\otimes^{\mathbf L}_{U_S} -$. Its unit is an
+isomorphism on $U_S$ and hence on $D^b(U_S\text{-}\mathrm{mod})$
+by finite global dimension. The resulting decomposition
+into its image and the kernel of derived sections is orthogonal
+in both directions. Indeed for bounded coherent $\mathcal A$-modules
+$F,F'$ relative duality gives
+\[
+ \RHom_{\mathcal A}(F,F')
+ \simeq \RHom_{\C[S]}(\RHom_{\mathcal A}(F',F),\C[S]).
+\]
+Here every bounded coherent complex is perfect since $Y$ is
+smooth and $\mathcal A$ is Azumaya. The duality on internal Homs
+is the trace pairing, as is checked for free modules and then
+for their summands.
+
+At each closed point the simple module for the matrix fiber is
+indecomposable and has nonzero sections. Hence it belongs to the
+image. Every nonzero bounded coherent complex maps nontrivially
+to a shift of such a module, by taking a simple quotient of its
+last nonzero cohomology sheaf at a closed point of the support.
+Thus the kernel vanishes. We obtain
+\[
+ D^b(\operatorname{Coh}(Y,\mathcal A))\simeq D^b(U_S\text{-}\mathrm{mod}),
+\]
+where $\operatorname{Coh}(Y,\mathcal A)$ denotes coherent left
+$\mathcal A$-modules. The equivalence extends by direct sums. Indeed derived sections commute with direct sums by
+a finite affine cover, and the free $\mathcal A$-modules twisted
+by powers of a relatively ample line bundle compactly generate
+by adjunction to the forgetful functor. All maps are linear over
+the Frobenius center.
+\end{proof}
+
+Let $G$ be simple and simply connected with Coxeter number $h$
+and $P\supseteq B$ a parabolic with Levi Weyl group $W_P$.
+Take $\zeta$ of odd order $\ell>h$ prime to the Cartan determinant
+and, in type $G_2$, to $3$.
+Write $\Lambda=X^*(T)$ and $\rho=\frac12\sum_{\alpha>0}\alpha$.
+Choose $\lambda\in\Lambda$ with $\lambda+\rho$ dominant and
+$W_{\lambda+\rho}=W_{\overline{\lambda+\rho}}=W_P$, where the bar
+denotes reduction modulo $\ell\Lambda$. Take the block $u_P$
+of $u_\zeta(\g)$ containing $L(\mu)$, where $\mu$ is the restricted
+dominant weight with $\bar\mu=\bar\lambda$.
+
+\begin{corollary}\label{cor:derived-fiber}
+There is an equivalence of unbounded derived categories
+\[
+ D(u_P\text{-}\mathrm{Mod})\simeq\operatorname{QCoh}(\Map(S^1,G/P)).
+\]
+\end{corollary}
+
+\begin{proof}
+We use the fact that \'etale maps to a derived
+scheme, and maps between them, are determined by the ordinary
+truncation. More precisely, truncation gives an equivalence
+of categories \cite[Theorem~7.5.0.6]{Lu}, applied on affine opens.
+
+Take the derived fiber over $1\in G^*$ in
+Proposition~\ref{prop:localization}. On the algebra side this
+gives $u_P$. On the geometric side the map
+$Y\to G^*\times_G\widetilde G_P$ forgetting $[a]_P$ is
+\'etale and identifies the ordinary fibers over $1$ with $G/P$.
+It therefore identifies the derived fibers. By
+Lemma~\ref{lem:group-loop} the common fiber is $\Map(S^1,G/P)$.
+The equivalence now identifies complexes of $u_P$-modules with
+complexes of modules over the restriction of the Azumaya algebra
+$\mathcal A$ to this loop space. Indeed taking modules over the
+residue field commutes with a $\C[G^*]$-linear equivalence.
+On affine opens this is derived tensor product of the algebra
+with the residue field, and these descriptions glue.
+
+By Lemma~\ref{lem:az-descent} choose a splitting bundle $E$ of
+rank $m=\ell^{\dim(G/B)}$ on the ordinary fiber $G/P$.
+Pull $\det E$ back to the loop space by evaluation. Pair a
+projective frame of $\mathcal A$ with a frame of this line.
+The resulting bundle of pairs is a torsor under
+$\mathrm{PGL}_m\times\mathbb G_m$. On $G/P$ it has a finite
+\'etale cover by the frames of $E$, since
+\[
+  \mathrm{GL}_m\longrightarrow\mathrm{PGL}_m\times\mathbb G_m,
+        \qquad g\longmapsto([g],\det g)
+\]
+is a surjective isogeny with kernel the scalar $m$th roots of unity.
+
+Lift this cover by the same truncation property. The
+$\mathrm{GL}_m$-action lifts uniquely as well. Indeed the action
+identifies the two pullbacks of the cover along projection and
+translation, and this identification and its cocycle identity
+lift uniquely.
+
+Given two pairs of frames over the same loop, choose a lift
+of the first. The matrices carrying the first pair to the second
+and the lifts of the second pair form two finite \'etale covers
+of these data. The action identifies the covers on truncations,
+hence everywhere. Thus we have a $\mathrm{GL}_m$-torsor. Its
+associated vector bundle splits $\mathcal A$ on the loop space.
+Apply Morita equivalence.
+\end{proof}
+
+\Needspace{11\baselineskip}
+Let $h$ be the Coxeter number. Take $\zeta$ of odd order $\ell>h$
+prime to the Cartan determinant and, in type $G_2$, to $3$.
+Fix Chevalley generators $e_i,f_i$ of $\g=\Lie G$ and corresponding
+quantum generators $E_i,F_i$. Take divided powers in Lusztig's form.
+On functions $X\in\g$ acts by differentiating pullback under
+conjugation by $\exp(-sX)$ at $s=0$.
+
+\begin{theorem}[Lachowska--Qi {\cite[Theorem~3.3 and Corollary~3.4]{LQ}}]\label{thm:quantum-action}
+The Hopf adjoint action of Lusztig's quantum group preserves
+each block of $u_\zeta(\g)$. On the center it factors through
+quantum Frobenius to an action of $U(\g)$ given by
+\[
+ e_i c=[E_i^{(\ell)},c],\qquad f_i c=[F_i^{(\ell)},c]
+ \qquad(c\in Z(u_\zeta(\g))).
+\]
+\end{theorem}
+
+Recall that $G^*$ consists of pairs $(n_+t,n_-t^{-1})$
+with $n_\pm$ in the opposite maximal unipotent subgroups and $t\in T$.
+Use the invariant form for which short roots have square length two.
+For the weight and root lattices $\Lambda,Q$, the parameter called
+$\zeta$ in \cite[\S3.9]{Tm} is our chosen $\zeta^{1/|\Lambda/Q|}$.
+
+For $a,b$ in the Frobenius center $\C[G^*]$ of the De Concini--Kac
+algebra take lifts $\widetilde a,\widetilde b$ in its unrestricted
+integral form at $q=\zeta$. With $\ell$ the order of $\zeta$, put
+\[
+ \{a,b\}=\left.\frac{[\widetilde a,\widetilde b]}
+                     {\ell(q^\ell-q^{-\ell})}\right|_{q=\zeta}.
+\]
+Write $\operatorname{pr}_{\Lie(G^*)}$ for projection along
+$\g_{\rm diag}$ in $\g\oplus\g$.
+
+\begin{theorem}[The Poisson structure on the Frobenius center]\label{thm:fr-poisson}
+The bracket is well defined and makes $\C[G^*]$ a Poisson Hopf
+algebra. It is the bracket of the Manin triple
+$(\g\oplus\g,\Lie(G^*),\g_{\rm diag})$ for the difference of
+the invariant forms. At $k=(k_1,k_2)$ contraction in the first
+argument of the Poisson tensor is given for $X\in\g$ by
+\[
+ (X,dk_1\,k_1^{-1}-dk_2\,k_2^{-1})
+ \longmapsto -k\,\operatorname{pr}_{\Lie(G^*)}
+                    \bigl(\Ad_{k^{-1}}(X,X)\bigr).
+\]
+\end{theorem}
+
+See \cite[Propositions~2.1 and 4.1, Theorem~4.3]{Tm}.
+
+\Needspace{11\baselineskip}
+For a derived category $\mathcal C$ write
+$Z(\mathcal C)=H^0\RHom(\mathrm{id}_{\mathcal C},\mathrm{id}_{\mathcal C})$
+in the category of functors preserving direct sums.
+Take the small quantum group block $u_P$ of
+Corollary~\ref{cor:derived-fiber} for the weight $\lambda$. Thus $\lambda+\rho$ is dominant
+with $W_{\lambda+\rho}=W_{\overline{\lambda+\rho}}=W_P$, where
+the bar denotes reduction modulo $\ell X^*(T)$ and
+$\rho=\frac12\sum_{\alpha>0}\alpha$.
+
+\begin{lemma}\label{lem:equivariance}
+The isomorphism
+$Z(u_P)\simeq Z(\operatorname{QCoh}(\Map(S^1,G/P)))$
+induced by Corollary~\ref{cor:derived-fiber} intertwines quantum
+Frobenius with left translation by $G$ on $G/P$.
+\end{lemma}
+
+\begin{proof}
+For $a\in U_\zeta(\g)$ choose a lift $\widetilde a$ to the
+unrestricted integral form and define
+\[
+\begin{aligned}
+ D_{e_i}(a)
+ &=\left.
+ \frac{2K_{\alpha_i}^\ell
+       (q^{(\alpha_i,\alpha_i)/2}-q^{-(\alpha_i,\alpha_i)/2})^\ell
+       [E_i^\ell K_{\alpha_i}^{-\ell},\widetilde a]}
+      {(\alpha_i,\alpha_i)\ell(q^\ell-q^{-\ell})}
+ \right|_{q=\zeta},\\
+ D_{f_i}(a)
+ &=\left.
+ \frac{2K_{\alpha_i}^\ell
+       (q^{(\alpha_i,\alpha_i)/2}-q^{-(\alpha_i,\alpha_i)/2})^\ell
+       [F_i^\ell,\widetilde a]}
+      {(\alpha_i,\alpha_i)\ell(q^\ell-q^{-\ell})}
+ \right|_{q=\zeta}.
+\end{aligned}
+\]
+Centrality at $q=\zeta$ makes these derivations independent of
+the lift. Both functions $E_i^\ell K_{\alpha_i}^{-\ell}$ and
+$F_i^\ell$ on $G^*$ have coproduct
+$a\mapsto a\otimes K_{\alpha_i}^{-\ell}+1\otimes a$.
+Hence $K_{\alpha_i}^\ell\,da$ is right invariant for each.
+
+By Theorem~\ref{thm:fr-poisson}, each derivation on $\C[G^*]$
+is contraction of the Poisson tensor with this form multiplied by
+\[
+ \frac{2(\zeta^{(\alpha_i,\alpha_i)/2}
+           -\zeta^{-(\alpha_i,\alpha_i)/2})^\ell}{(\alpha_i,\alpha_i)} .
+\]
+Evaluation at $1$ \cite[Lemma~3.14, Proposition~3.21 and
+the proof of Theorem~4.4]{Tm} identifies the resulting forms with
+$(X,dk_1\,k_1^{-1}-dk_2\,k_2^{-1})$ for $X=e_i,f_i$, respectively.
+At $k=(k_1,k_2)$ Tanisaki's right-invariant vector for
+$v\in\Lie(G^*)$ is $-vk$. By Theorem~\ref{thm:fr-poisson} the
+tangent vector equals $-(X,X)k$ modulo $k\g_{\rm diag}$. Its image
+under $\eta(k)=k_1k_2^{-1}$ is $-[X,\eta(k)]$.
+Thus $D_X$ preserves the ideal of $1\in G^*$ and acts on the
+group coordinate by infinitesimal conjugation.
+
+The map from the unrestricted integral form to Lusztig's form
+induces the quotient onto the small quantum group in type one
+\cite[\S1.2]{BL}. Before specialization write the ordinary
+powers as divided powers times the quantum factorial. The latter
+cancels the denominator since
+\[
+ \left.\frac{\prod_{j=1}^\ell
+ (q^{j(\alpha_i,\alpha_i)/2}-q^{-j(\alpha_i,\alpha_i)/2})}
+ {\ell(q^\ell-q^{-\ell})}\right|_{q=\zeta}
+ =\frac{(\alpha_i,\alpha_i)}{2}.
+\]
+Indeed the first $\ell-1$ factors have product $\ell$ at $\zeta$,
+and the ratio of the last factor to $q^\ell-q^{-\ell}$ tends
+to $(\alpha_i,\alpha_i)/2$. Since $K_{\alpha_i}^\ell=1$ in the
+small quantum group, $D_X$ reduces to commutation with
+$E_i^{(\ell)}$ or $F_i^{(\ell)}$. Apply
+Theorem~\ref{thm:quantum-action} on the center.
+
+Return to the affine open set $S$ with coordinates $(k,[a]_P)$
+and the resolution $Y$ of Lemma~\ref{lem:small-resolution}.
+The derivation $D_X$ extends to $U_S$ by the \'etale map to
+the full center. It fixes $[a]_P$. Indeed fixing this coordinate
+is compatible with $[\eta(k)]=[a^\ell]$ by conjugation invariance.
+The two derivations on $\C[S]$ agree since $S$ is generically
+\'etale over $G^*$ and reduced. The corresponding vector field
+on $Y$ acts on the flag by $\exp(-sX)$ to first order.
+
+Over the regular locus the descended algebra $\mathcal A$ is
+the pullback of $U_S$. Hence $D_X$ acts on $\mathcal A$ there.
+It extends uniquely to all of $Y$ by applying it to sections
+on the regular locus and extending the results by Hartogs.
+This respects products by uniqueness. Derived sections therefore
+intertwine the two infinitesimal actions, also after base change
+to $1\in G^*$. By Lemma~\ref{lem:group-loop} the action on the
+derived fiber is induced by the action on $G/P$.
+
+Over $\C[s]/(s^2)$ the transported splitting and the constant
+splitting differ by a line bundle trivial modulo $s$. Its class
+lies in
+\[
+ H^1(\Map(S^1,G/P),\cO)
+   =\bigoplus_{j\ge0}H^{j+1}(G/P,\Omega^j_{G/P})=0,
+\]
+by the square-zero sequence of units and \eqref{eq:hkr}.
+Thus the two Morita equivalences are isomorphic to first order.
+Here the center is taken relative to $\C[s]/(s^2)$. It is the
+scalar extension of the original center, as one sees on the
+regular bimodule by flatness. Isomorphic functors induce the
+same map on this center.
+On the algebra side conjugation differentiates multiplication
+by a central element $c$ to multiplication by $D_X(c)$.
+This proves the assertion for the Chevalley generators, hence
+for $G$ since it is connected.
+\end{proof}
+
+\section{Hochschild homology and the center}\label{sec:hoch}
+
+Let $P\supseteq B$ be a parabolic. Give fiberwise linear functions
+on $T^*(G/P)$ weight one. A subscript $b$ on cotangent forms
+denotes fiber weight. Cup products use total degree $i+j$ on
+$H^i(T^*(G/P),\Omega^j)$.
+
+On $G/P$ the sheaf $\Omega_{G/P}^{a,b}$ consists of iterated forms
+with $a$ occurrences of the first differential $d_1$ and $b$ of
+the second $d_2$. They anticommute and square to zero. A mixed
+differential $d_1d_2$ counts once in each. Forms of negative degree
+are zero. Let $\pi\colon T^*(G/P)\to G/P$ be the projection
+and put $n_P=\dim(G/P)$.
+
+\begin{lemma}\label{lem:pairing}
+    There is a perfect $G$-equivariant pairing
+    \[
+        (\pi_*\Omega_{T^*(G/P)}^{n_P-a+b})_b\otimes
+        \Omega_{G/P}^{a,b}\longrightarrow\Omega_{G/P}^{n_P}.
+    \]
+\end{lemma}
+
+\begin{proof}
+Pair a cotangent form with an iterated form by applying the latter
+to the former. In cohomology take the cotangent cochain first.
+Let $v_{df}$ generate fiberwise translation by $df$ on $T^*(G/P)$.
+Iterated forms act by
+\[
+    f\mapsto\pi^*f,\qquad d_1f\mapsto\pi^*df\wedge,\qquad
+    d_2f\mapsto\iota_{v_{df}},\qquad d_1d_2f\mapsto\mathcal L_{v_{df}}.
+\]
+In dual coordinates $z^i,p_i$ the last three operators for $f=z^i$
+are $dz^i\wedge,\partial_{dp_i},\partial_{p_i}$. They supercommute.
+Here $\partial_{dp_i}$ is the left odd derivative.
+Cartan's formula gives the chain rule \eqref{eq:chain} in the form
+\[
+    \mathcal L_{v_{df}}=\sum_i\partial_i f\,\partial_{p_i}
+    +\sum_{i,j}\partial_i\partial_j f\,dz^i\wedge\partial_{dp_j}.
+\]
+Thus the action is intrinsic and $G$-equivariant.
+
+An operator of bidegree $(a,b)$ shifts form degree by $a-b$ and
+weight by $-b$. The pairing therefore takes values in
+$(\pi_*\Omega_{T^*(G/P)}^{n_P})_0=\Omega_{G/P}^{n_P}$.
+The monomial $p^m\,dp_J\wedge dz_I$ pairs only with
+$d_1z_{I^c}\,d_2z_J\,(d_1d_2z)^m$, with coefficient $\pm m!$.
+This proves perfection.
+\end{proof}
+
+\Needspace{9\baselineskip}
+Put $n_P=\dim(G/P)$. The subscripts $(a,b)$ on double loops
+count $d_1,d_2$, respectively. On $T^*(G/P)$ the subscript $b$
+denotes fiber weight.
+
+\begin{proposition}\label{prop:serre}
+    For $a,b\geq0$ and $k\in\Z$ there is a $G$-equivariant isomorphism
+    \[
+        H^{-k}(\Map(S^1\times S^1,G/P),\cO)_{a,b}^*
+        \cong H^{n_P-a-b+k}(T^*(G/P),\Omega^{n_P-a+b})_b.
+    \]
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:total} the left side is $H^{a+b-k}(G/P,\Omega^{a,b})^*$.
+Apply Serre duality to Lemma~\ref{lem:pairing} and use that $\pi$ is affine.
+For \eqref{eq:partial-hodge} set $k=0$ and $d=n_P-a$, and apply
+\eqref{eq:kappa}.
+\end{proof}
+
+In degree zero \eqref{eq:partial-hodge} pairs bidegree $(n_P-d,b)$ of
+$\C[\X_0]^{W_P}$ with $H^{d-b}(T^*(G/P),\Omega^{d+b})_b$.
+Here $\X_0$ is the zero fiber of the normalized isospectral
+commuting variety and $W_P$ the Levi Weyl group.
+
+To normalize the pairing, identify the Cartan subalgebras of
+$G$ and $G^\vee$ by the invariant form for which the short roots
+of $G$ have square length two. Borel's presentation gives
+\[
+    H^\bullet(G^\vee/B^\vee)\simeq\C[\tfr]/(\C[\tfr]^W_+)
+    \simeq\bigoplus_d H^d(G/B,\Omega_{G/B}^d).
+\]
+The characteristic classes are those of Lemma~\ref{lem:frames},
+with the total product above.
+For $D=\prod_{\alpha>0}\alpha$ the trace is
+\[
+    \tr_{G/B}(p)=\left.\sum_{w\in W}w(p/D)\right|_{x=0}.
+\]
+The sum is polynomial by alternation. Let $D_P$ be the product of
+the positive Levi roots. Normalize the Serre traces by
+\[
+    \tr_{G/B}(D)=|W|,\qquad
+    \tr_{G/P}(p)=\frac{1}{|W_P|}\tr_{G/B}(D_Pp).
+\]
+Extend them by zero outside the top degree.
+Write $\langle-,-\rangle_P$ for the resulting pairing in
+\eqref{eq:partial-hodge}. We omit the subscript for $P=B$.
+The cup product on the right of \eqref{eq:partial-hodge} now
+defines a product on the dual on the left.
+
+Let $G$ be simple and simply connected with Coxeter number $h$.
+Let $\zeta$ have odd order $\ell>h$ prime to the Cartan determinant
+and, in type $G_2$, to $3$. Write $\Lambda=X^*(T)$,
+$\rho=\frac12\sum_{\alpha>0}\alpha$ and let the bar denote
+reduction modulo $\ell\Lambda$.
+Choose $\lambda\in\Lambda$ with $\lambda+\rho$ dominant and
+$W_{\lambda+\rho}=W_{\overline{\lambda+\rho}}=W_P$.
+Take the block $u_P$ containing the simple $u_\zeta(\g)$-module
+$L(\mu)$ of restricted highest weight $\mu$ with $\bar\mu=\bar\lambda$.
+
+Write $\Delta$ for the diagonal of $\Map(S^1,G/P)$ and
+$\HH^\bullet$ for Hochschild cohomology.
+
+\begin{lemma}\label{lem:morita}
+    There is a quasi-isomorphism of complexes
+    \[
+        \mathrm R\Gamma(\Map(S^1\times S^1,G/P),\cO)
+        \simeq u_P\otimes^{\mathbf L}_{u_P^{\mathrm{op}}\otimes u_P}u_P
+    \]
+    and an isomorphism of graded algebras
+    \[
+        \HH^\bullet(u_P)\cong
+        \operatorname{Ext}^\bullet_{\Map(S^1,G/P)^2}
+        (\Delta_*\cO,\Delta_*\cO).
+    \]
+    In degree zero the second map intertwines the quantum
+    Frobenius action of $G$ with the action induced from $G/P$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:hkr} the loop space is affine over $G/P$.
+The pullbacks of the powers of an ample line bundle are perfect
+and generate $\operatorname{QCoh}(\Map(S^1,G/P))$ by affine adjunction.
+Thus the loop space is a perfect stack.
+By the kernel theorem \cite[Corollaries~4.8 and~4.10]{BFN},
+the identity functor has kernel $\Delta_*\cO$ and evaluation
+on a kernel is derived pullback along $\Delta$ followed by
+derived sections. Thus its trace is
+\[
+ \mathrm R\Gamma(\Map(S^1,G/P),\mathbf L\Delta^*\Delta_*\cO).
+\]
+This computes functions on the derived self-intersection of
+the diagonal, hence on the double loop space.
+
+For modules over $u_P$ the kernels are bimodules, the identity
+kernel is the regular bimodule, and evaluation tensors it over
+$u_P^{\mathrm{op}}\otimes u_P$ with the given kernel. An equivalence
+preserves the trace of the identity and its algebra of derived
+endomorphisms. This proves both assertions. For degree zero
+apply Lemma~\ref{lem:equivariance}.
+\end{proof}
+
+The algebra $u_P$ is symmetric. Indeed put $n_P=\dim(G/P)$.
+By \eqref{eq:hkr} exterior multiplication into the top summand gives
+\[
+ \mathrm R\mathcal H\!om_{G/P}(\cO_{\Map(S^1,G/P)},\omega_{G/P}[n_P])
+   \simeq\cO_{\Map(S^1,G/P)}
+\]
+as modules over the loop space. Hence the Serre functor on
+$\operatorname{Perf}(\Map(S^1,G/P))$, the category of perfect
+complexes, is the identity. Transport this duality by
+Corollary~\ref{cor:derived-fiber} and evaluate
+on the regular module. Naturality in both arguments identifies
+$u_P^*$ with $u_P$ as bimodules. Thus Hochschild chains are
+degreewise dual to Hochschild cochains.
+
+Koszul duality takes the diagonal calculation from
+$\Map(S^1,G/P)$ to $T^*(G/P)$. Keep the small quantum group
+block $u_P$ of Lemma~\ref{lem:morita}, whose shifted stabilizer
+is the Levi Weyl group $W_P$. Now $\cO_\Delta$ denotes the
+structure sheaf of the diagonal in $(T^*(G/P))^2$. The subscript
+$j$ denotes weight under simultaneous fiber dilation, with
+linear functions of weight one.
+
+\begin{lemma}\label{lem:dg-diagonal}
+    There is an isomorphism of graded algebras given in degree $k$ by
+    \[
+        \HH^k(u_P)\simeq
+        \bigoplus_{i+2j=k}
+        \operatorname{Ext}^i_{(T^*(G/P))^2}
+            (\cO_{\Delta},\cO_{\Delta})_j.
+    \]
+    In degree zero it intertwines the quantum Frobenius action
+    of $G$ with the cotangent lift of the action on $G/P$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:morita} it suffices to compute the derived
+endomorphisms of the diagonal sheaf on $\Map(S^1,G/P)^2$.
+Put $n_P=\dim(G/P)$. On $(G/P)^2$ apply
+\[
+    \mathrm R\mathcal H\!om_{\Map(S^1,G/P)^2}
+    (\cO_{(G/P)^2},-),
+\]
+with values in differential graded modules over
+$\Sym_{\cO_{(G/P)^2}}(T_{(G/P)^2}[-2])$.
+For one factor the resolution of the augmentation is
+\[
+    \cO_{\Map(S^1,G/P)}\otimes\Sym_{\cO_{G/P}}(\Omega_{G/P}^1[2]),
+\]
+with differential sending each generator of degree $-2$ to its
+copy of degree $-1$. Constant derivatives in the even generators
+act on the resolution. They identify
+$\Sym_{\cO_{G/P}}(T_{G/P}[-2])$ with the derived sheaf of
+endomorphisms of the augmentation module.
+Indeed, after composition with the augmentation, derivatives of
+order $d$ give the perfect polarization pairing in symmetric
+degree $d$.
+For bundles $E,F$ on $(G/P)^2$ regarded as augmentation modules,
+the comparison of derived internal Homs is the identity on
+$E^\vee\otimes F\otimes\Sym(T_{(G/P)^2}[-2])$ under
+these identifications. Thus the functor is fully faithful on
+augmentation bundles. They generate the bounded coherent category
+by truncation and finite locally free resolutions on $(G/P)^2$.
+For bounded targets only finitely many symmetric powers contribute
+in each degree.
+
+On the diagonal of $\Map(S^1,G/P)$ the two sets of odd generators act alike.
+Thus the image is supported on the base diagonal and is given there,
+in local coordinates $z^i$, by
+\[
+    \left(\cO_{\Map(S^1,G/P)}[\xi_i,\xi'_i]_{1\le i\le n_P},\quad
+          -\sum_i(\xi_i+\xi'_i)\,dz^i\wedge\right),
+\]
+where $\xi_i,\xi'_i$ are the two copies of $\partial/\partial z^i$
+in degree two.
+The sums form a regular sequence. Projection onto the top exterior
+degree modulo these sums identifies the complex with the structure
+sheaf of the graph of fiberwise negation, tensored by $\omega_{G/P}[n_P]$,
+with the fiber variables in degree two. Negate the second fiber,
+tensor by the pullback of $\omega_{G/P}^{-1}$ from the first base
+factor and shift by $[-n_P]$. These operations preserve the
+endomorphism algebra.
+
+Finally take a finite locally free resolution of the ordinary diagonal
+on $(T^*(G/P))^2$, equivariant for fiber dilation. Such a resolution exists
+by regularity and the pullback of an ample line bundle on $(G/P)^2$.
+Push forward to $(G/P)^2$ and add twice the fiber weight to the degree.
+This gives a perfect resolution of the
+regraded diagonal. Indeed, locally on $(G/P)^2$ homogeneous bases on the
+zero section lift to graded free bases by graded Nakayama.
+Internal Hom and a finite affine \cech{} complex commute with this
+regrading. For a fixed total degree only finitely many weights occur,
+since the resolution and the \cech{} complex are bounded.
+All weight shifts are even, so composition is unchanged.
+
+The augmentation resolution, the graph of negation and the line
+bundle twist commute with automorphisms of $G/P$. Regrading
+is intrinsic. The chosen locally free resolution only computes
+the derived Hom.
+Equivariance in degree zero follows from Lemma~\ref{lem:morita}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hochschild}]
+The trace calculation in Lemma~\ref{lem:morita} identifies
+$H^{-k}(\Map(S^1\times S^1,G/P),\cO)$ with $\HH_k(u_P)$.
+For cohomology apply Lemma~\ref{lem:dg-diagonal} and the
+multiplicative Hochschild--Kostant--Rosenberg theorem
+\cite[Corollary~1.5]{CVdB}, \cite[Theorem~1.2]{He}. We obtain
+\[
+    \HH^k(u_P)\cong
+    \bigoplus_{i-j+2b=k}
+        H^i(T^*(G/P),{\textstyle\bigwedge^j}T_{T^*(G/P)})_{b-j}.
+\]
+Here a $j$-vector of fiber weight $b-j$ has total degree
+$i+j+2(b-j)=i-j+2b$ in cohomological degree $i$.
+From polyvectors to Hochschild cohomology one contracts by
+$\sqrt{\operatorname{td}(T_{T^*(G/P)})}$ before applying HKR.
+In the reverse direction one contracts by the inverse square
+root after inverse HKR. For the projection $\pi\colon T^*(G/P)\to G/P$
+the tangent sequence gives
+\[
+    \operatorname{td}(T_{T^*(G/P)})
+    =\pi^*\bigl(\operatorname{td}(T_{G/P})\operatorname{td}(\Omega^1_{G/P})\bigr).
+\]
+Contraction by the component of bidegree $(s,s)$ raises
+cohomological degree by $s$ and lowers polyvector degree by $s$.
+It preserves the total degree and the fiber weight.
+We transport the direct sum decomposition using the corrected map. For $P=B$ we have
+$[T_{G/B}]+[T_{G/B}^*]=[\g\otimes\cO_{G/B}]-[\tfr\otimes\cO_{G/B}]$
+in $K^0(G/B)$, so the correction is trivial. The corrected map
+commutes with fiber dilation and with every maximal torus in $G$,
+hence with $G$.
+
+Lowering indices by the exterior derivative of the tautological
+one-form on $T^*(G/P)$ identifies $j$-vectors of weight $b-j$
+with $j$-forms of weight $b$, compatibly with products.
+For $n_P=\dim(G/P)$ the indices in Proposition~\ref{prop:serre} are
+\[
+    i=n_P-a-b+k,\qquad j=n_P-a+b.
+\]
+Indeed $i-j+2b=k$. Conversely a $j$-form of weight $b$ has
+at most $b$ vertical and $n_P$ horizontal differentials. Hence
+$b\ge0$ and $a=n_P+b-j\ge0$. Since $0\le a+b-k\le n_P$, the sum
+is finite. This gives
+$H^{-k}(\Map(S^1\times S^1,G/P),\cO)^*\simeq\HH^k(u_P)$.
+Dualize in each degree.
+
+In degree zero put $d=i+b$ and $n_P=\dim(G/P)$.
+Then $j=d+b$ and $a=n_P-d$. We obtain a $G$-equivariant algebra isomorphism
+\begin{equation}\label{eq:center}
+    Z(u_P)\simeq
+    \bigoplus_{0\le b\le d\le n_P}
+    H^{d-b}(T^*(G/P),\Omega^{d+b})_b.
+\end{equation}
+Apply \eqref{eq:partial-hodge}. Taking $G$-invariants commutes
+with duality by reductivity.
+\end{proof}
+
+Let $Z(u_P)_{d,b}$ be the summand indexed by $(d,b)$ in
+\eqref{eq:center}. It pairs perfectly with
+$(\C[\X_0]^{W_P})_{n_P-d,b}$ and has degree $2d$ in \eqref{eq:partial}.
+The product on the dual uses the Serre pairing. No choice of
+symmetrizing trace on $u_P$ enters its definition.
+
+For a connected reductive $G$ the degree-zero functions on
+$\Map(S^1\times S^1,G/B)$ form $\C[\X_0]$, the coordinate ring
+of the zero fiber of the normalized isospectral commuting variety.
+The Weyl group $W$ acts on both Cartan coordinates simultaneously.
+The group $\mathrm{GL}_2$ acts by linear substitutions in the
+two differentials. For each $P\supseteq B$ let $W_P$ be its Levi
+Weyl group and $I_P$ the index set of the simple Levi roots.
+
+For the assertion on Hochschild homology assume in addition
+that $G$ is simple and simply connected with Coxeter number $h$.
+Let $\zeta$ have odd order $\ell>h$ prime to the Cartan determinant
+and, in type $G_2$, to $3$. Let $u_P$ be the block of $u_\zeta(\g)$
+containing the simple module $L((\ell-1)\sum_{i\in I_P}\omega_i)$,
+where $\omega_i$ are the fundamental weights. Thus $u_B=u_0$
+is the principal block.
+
+\begin{theorem}\label{thm:simultaneous}
+    The degree-zero Weyl action extends to a graded linear action
+    on $H^\bullet(\Map(S^1\times S^1,G/B),\cO)$ commuting with
+    $G\times\mathrm{GL}_2$ such that pullback induces
+    \[
+        H^{-k}(\Map(S^1\times S^1,G/P),\cO)
+        \xrightarrow{\ \sim\ } H^{-k}(\Map(S^1\times S^1,G/B),\cO)^{W_P}
+    \]
+    for all $P\supseteq B$ and $k\ge0$.
+    Likewise $\HH_\bullet(u_0)$ admits a graded linear $W$-action
+    with $\HH_k(u_P)\simeq\HH_k(u_0)^{W_P}$ for all such $P,k$.
+\end{theorem}
+
+\begin{proof}
+For a subset $I$ of the simple reflections let $P_I$ be the
+standard parabolic with Weyl group $W_I$ generated by $I$.
+Take the trace along $G/B\to G/P_I$, divide by $|W_I|$ and
+pull back. By Lemmas~\ref{lem:parabolic-transpose} and~\ref{lem:trace}
+this defines an idempotent $e_I$ on $\mathrm R\Gamma(G/B,\Kos(\bfr))$
+in the derived category of modules over the bracket complex
+$\Kos(\g)$. On hypercohomology it acts by the average
+$a_I=|W_I|^{-1}\sum_{w\in W_I}w$.
+
+Filter the complex of derived sections by its canonical truncations.
+By \eqref{eq:borel-homology} only degrees $-\dim\tfr$ through zero
+occur. Tensor each truncation over $\Kos(\g)$ with the augmentation
+module $\C$ in the derived sense and take the images in degree
+$-k$ of the double loop cohomology, using \eqref{eq:full-fiber}.
+This gives a finite filtration preserved by every $e_I$.
+
+On each successive quotient the operators $2e_{\{s\}}-1$ for
+simple reflections $s$ give a Weyl action, with $e_I$ acting
+by the average over $W_I$. Indeed the cone between consecutive
+truncations is a single cohomology module placed in its degree.
+There the asserted identities hold by Lemma~\ref{lem:trace}.
+After derived tensor product the successive quotient is a
+subquotient of the cohomology of that cone by the long exact
+sequence. Hence the identities hold there as well.
+
+It remains to split this filtration respecting all the images
+of pullback at once. For $w\in W$ let $\ell(w)$ be its length and put
+\[
+ A(w)=\{s\text{ simple}\mid\ell(sw)>\ell(w)\},\qquad
+ b_w=\sum_{v\in W_{A(w)}}vw .
+\]
+The $b_w$ form a basis of
+$\C[W]$ triangular in length. Those with $I\subseteq A(w)$
+are a basis of the left $W_I$-invariants, by counting shortest
+representatives of left cosets.
+
+For each graded piece $V$ choose a $G\times\mathrm{GL}_2$-equivariant
+linear section $j$ into its filtration step by reductivity.
+Lift the action map $\C[W]\otimes V\to V$ by
+\[
+       b_w\otimes v\longmapsto e_{A(w)}j(b_w v).
+\]
+This is a lift since $b_w v$ is fixed by $W_{A(w)}$. On tensors
+invariant under left $W_I$ on the first factor it takes values
+in the image of pullback from $G/P_I$, since pullback from
+$G/P_{A(w)}$ factors through $G/P_I$ if $I\subseteq A(w)$.
+Compose with the $W$-equivariant section of the action map
+\[
+     v\longmapsto |W|^{-1}\sum_{w\in W} w\otimes w^{-1}v .
+\]
+The resulting section sends $V^{W_I}$ into the image of $e_I$
+for every $I$.
+
+Transport the actions by the direct sum of these sections.
+The inclusions just obtained are equalities since the associated
+graded of the image of an idempotent preserving a filtration is
+the image of its associated graded. All maps commute with
+$G\times\mathrm{GL}_2$. In degree zero only the last filtration
+quotient contributes by \eqref{eq:kappa}, giving the original action.
+For Hochschild homology apply Lemma~\ref{lem:morita}.
+\end{proof}
+
+The construction involves choices. In negative degrees we use
+only the linear action.
+
+\section{The principal block and the affine Springer fiber}\label{sec:springer}
+
+In Sections~\ref{sec:springer} and~\ref{sec:coproduct} let $G$
+be simple and simply connected with Coxeter number $h$.
+Let $\zeta$ have odd order $\ell>h$ prime to the Cartan determinant
+and, in type $G_2$, to $3$. For the principal block $u_0$ of the small
+quantum group $u_\zeta(\g)$ use \eqref{eq:center} to view central
+elements as Hodge classes on $T^*(G/B)$. Let $\pi$ be the projection
+to $G/B$ and $o$ its zero section. Transpose multiplication on
+$Z(u_0)$ under the pairing
+\begin{equation}\label{eq:serre}
+    \langle q,v\rangle=\tr_{G/B}\bigl(o^*(q\cdot v)\bigr),
+    \qquad q\in\C[\X_0],\quad v\in Z(u_0).
+\end{equation}
+Here $q$ acts by iterated differentials as in \eqref{eq:kappa}
+and Lemma~\ref{lem:pairing}. The trace on $G/B$ sends the product
+of the positive roots to $|W|$.
+Pullback by the zero section kills all positive weights. Moving
+the operator past a cochain of degree $i$ gives
+$(-1)^{(\dim(G/B)-i)i}$, the sign for taking $v$ first in Serre duality.
+
+\Needspace{10\baselineskip}
+Let $\X_0$ be the zero fiber of the normalized isospectral
+commuting variety over $\g^2$. Put $\tr_{G/B}=\int_{G/B}$ and let
+$\delta_{G/B}$ be the diagonal class. Use subscripts $1,2$ for
+the two copies of the Cartan coordinates $x,y$.
+
+\begin{proposition}
+    The transpose of multiplication in $Z(u_0)$ preserves
+    $\C[\X_0]^G$. On the class of $f\in\C[x,y]$ the
+    coproduct and counit are
+    \[
+        \Delta f=\delta_{G/B}(x_1,x_2)\,f(x_1,y_1+y_2),
+        \qquad f\longmapsto\tr_{G/B}(f(x,0)).
+    \]
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:frames}, $p(x)$ acts by multiplication by $\pi^*p$.
+For $\nu\in\tfr^*$ the class $\nu(y)$ acts by vertical contraction
+with the corresponding class in $H^1(G/B,\Omega^1_{G/B})$. This raises
+cohomological degree by one and lowers form degree and fiber weight by one.
+Locally vertical contraction is an odd derivation. Cupping
+with its coefficient in cohomological degree one contributes
+the second odd sign. Thus the induced operator on cohomology
+is an even derivation. It is nilpotent by the weight bound
+in \eqref{eq:partial-hodge}.
+Hence
+\[
+    Z(u_0)\longrightarrow H^\bullet(G/B),\qquad
+    v\longmapsto v|_\nu:=o^*\bigl(e^{-\nu(y)}\cdot v\bigr)
+\]
+preserves products. For the tautological one-form $\theta$ on
+$T^*(G/B)$ we have
+\begin{equation}\label{eq:taut}
+    (\pi^*p)|_\nu=p,\qquad (-d\theta)|_\nu=\nu,
+\end{equation}
+since contraction of $d\theta=\sum_i dp_i\wedge dz^i$ gives $\pi^*\nu$.
+
+For $v\in Z(u_0)$ formula \eqref{eq:serre} now reads
+\begin{equation}\label{eq:transform}
+    \langle p(x)e^{-\nu(y)},v\rangle=\tr_{G/B}(p\,v|_\nu).
+\end{equation}
+The diagonal class is characterized by
+\[
+    (\tr_{G/B}\otimes\tr_{G/B})\bigl(\delta_{G/B}\,(p\otimes q)\bigr)=\tr_{G/B}(pq).
+\]
+Thus for $v,v'\in Z(u_0)$,
+\[
+    \begin{aligned}
+        \langle p(x)e^{-\nu(y)},vv'\rangle
+        &=\tr_{G/B}(p\,v|_\nu\,v'|_\nu)\\
+        &=\langle\delta_{G/B}(x_1,x_2)\,p(x_1)e^{-\nu(y_1+y_2)},v\otimes v'\rangle.
+    \end{aligned}
+\]
+Both sides are polynomial in $\nu$ by nilpotence.
+Comparing coefficients gives \eqref{eq:coproduct} for every Cartan polynomial,
+hence on $\C[\X_0]^G$ by Corollary~\ref{prop:restriction}. Pairing
+with $1$ gives the counit.
+\end{proof}
+
+In \eqref{eq:coproduct} one may replace $x_1$ by $x_2$ since
+$(x_1-x_2)\delta_{G/B}=0$.
+
+Let $G^\vee$ be the dual group and $T^\vee$ its dual torus.
+Identify $\Lie T^\vee$ with $\tfr$ by the invariant form for which
+the short roots of $G$ have square length two. Put $\C[x]=\C[\tfr]$ and
+$\C[x,y]=\C[\tfr^2]$. Linear functions of $x$ have cohomological
+degree two. We take cohomology by inverse limit over finite
+projective unions of cells and Borel--Moore homology by direct
+limit. We give the finite stages the discrete topology. A family
+of equivariant classes has polynomial values at the fixed points,
+with no uniform bound on their degrees. In ordinary cohomology
+only finitely many degrees occur, by the cell bound below.
+
+\Needspace{20\baselineskip}
+Let $P\supseteq B$ have Levi Weyl group $W_P$. Take the parahoric
+of $G^\vee$ with reduction in the dual parabolic $P^\vee$.
+For regular $s\in\Lie T^\vee$ the affine Spaltenstein fiber
+$\,{}^0\Fl^P$ consists of the cosets represented by $g\in G^\vee((t))$
+such that $\Ad_{g^{-1}}(ts)$ lies in the Lie algebra of the
+pro-unipotent radical of this parahoric.
+For $P=B$ this is the affine Springer fiber $\Fl$.
+
+Put $\Lambda=X_*(T^\vee)=X^*(T)$. Each root $\alpha$ of $G$ is
+a coroot of $G^\vee$. Write $s_\alpha$ for its reflection.
+For $\mu\in\Lambda$ and $u=wW_P\in W/W_P$ write $c_{\mu,u}$
+for the value of an equivariant class at $t^\mu w$.
+
+\begin{theorem}\label{thm:fixed-points}
+    The Iwahori cells pave $\,{}^0\Fl^P$ by affine spaces of dimension
+    at most $\dim(G/B)$. Its $T^\vee$-fixed points are the $t^\mu w$
+    indexed by $\Lambda\times W/W_P$.
+    Restriction identifies $H^\bullet_{T^\vee}({}^0\Fl^P)$ with
+    the families $c_{\mu,u}\in\C[x]$ satisfying, for every root $\alpha$,
+    \begin{equation}\label{eq:partial-gkm}
+        c_{\mu,u}\equiv c_{\mu+j\alpha,s_\alpha u}\pmod{\alpha(x)}
+        \qquad(j\in\Z,\ s_\alpha u\ne u).
+    \end{equation}
+    Reduction modulo $(x)$ gives ordinary cohomology.
+\end{theorem}
+
+For $P=B$ the congruences on the affine Springer fiber $\Fl$ read
+\begin{equation}\label{eq:gkm}
+    c_{\mu,w}\equiv c_{\mu+j\alpha,s_\alpha w}\pmod{\alpha(x)}
+    \qquad(j\in\Z,\ \alpha\text{ a root}).
+\end{equation}
+
+\begin{proof}
+Apply \cite[Lemmas~2.6(b),(c) and~2.7]{BBASV} to the face
+with finite Levi Weyl group $W_P$. One can take the shifted
+weight $\sum_{i\notin I_P}\omega_i$ of Example~\ref{ex:block},
+where $I_P$ indexes the simple Levi roots, and rename the loop
+parameter $t^\ell$ as $t$. The geometry is independent of this
+auxiliary order. For $z=t^\mu w$, an affine reflection with
+linear part $s_\alpha$ belongs to $zW_Pz^{-1}$ for some shift
+precisely when $w^{-1}s_\alpha w\in W_P$. Otherwise all integer
+shifts occur in the congruence. This gives \eqref{eq:partial-gkm}.
+For full flags the two edges per positive root in
+\cite[Proposition~4.6(1)]{BAL} give the same congruences
+\eqref{eq:gkm} by iteration along each rank one chain.
+
+For clarity, the cell bound follows from the root calculation
+in the proof of \cite[Lemma~2.6]{BBASV}. A free coordinate for
+a root $\beta$ of $G^\vee$ has loop exponent
+$\langle\beta,\mu\rangle$ or $\langle\beta,\mu\rangle-1$,
+according as $w^{-1}\beta$ is negative or positive outside the
+Levi. Opposite candidates have exponents summing to $-1$, so
+at most one lies in the Iwahori. The paving gives split
+surjections on equivariant cohomology at finite stages by
+evenness. Reduction modulo $(x)$ commutes with the resulting
+product since this ideal is finitely generated.
+\end{proof}
+
+For $\lambda\in\Lambda$ let $t^\lambda$ denote translation
+by $\lambda$. The left action of $\We=\Lambda\rtimes W$ on
+the full affine Springer fiber cohomology is given by
+\[
+    \bigl((t^\lambda v)c\bigr)_{\mu,w}
+    =v\bigl(c_{v^{-1}(\mu-\lambda),v^{-1}w}\bigr)
+    \qquad(v\in W)
+\]
+as in \cite[(5.4)]{BAL}. The congruences show that this action
+preserves products and the ideal generated by the equivariant
+parameters. It therefore acts on ordinary cohomology.
+
+Give $\C[x]=H^\bullet_{T^\vee}(\mathrm{pt})$ the discrete topology
+and $H^\bullet_{T^\vee}(\Fl)$ the inverse limit topology.
+
+\begin{lemma}[{\cite[Remark~4.4 and Proposition~4.6(2),(3)]{BAL}}]\label{lem:bm-duality}
+    The $T^\vee$-equivariant Borel--Moore homology of $\Fl$ is free
+    over $\C[x]$ and specializes at $x=0$ to ordinary homology.
+    It is the continuous $\C[x]$-dual of equivariant cohomology,
+    which in turn is its full $\C[x]$-dual.
+\end{lemma}
+
+\begin{proof}
+The cited results give duality and specialization.
+Freeness follows from the paving since each new cell adds
+a free summand in even degree.
+\end{proof}
+
+\Needspace{18\baselineskip}
+On $\Fl$ use the left action of $\We=\Lambda\rtimes W$, with
+$\Lambda=X^*(T)$ acting by translations. Write $[f]$ for the
+pullback of $f\in\C[x,y]=\C[\tfr^2]$ to the zero fiber $\X_0$
+of the normalization and $(x,y)$ for the ideal of the origin.
+Let $M_B$ consist of tuples $(h_w)_{w\in W}$ in $\C[x,y]$ satisfying
+\[
+    h_w\equiv h_{s_\alpha w}\pmod{(\alpha(x),\alpha(y))}
+    \qquad\text{for every root }\alpha.
+\]
+For $v\in W$ put $(vh)_w=v(h_{v^{-1}w})$, with $v$ acting
+on both Cartan variables.
+
+\begin{lemma}\label{lem:tuple-B}
+    The module $M_B$ is free over $\C[x]$. There are natural isomorphisms
+    \[
+        \bigl(H^\bullet(\Fl)^\Lambda\bigr)^*\simeq M_B/(x,y)M_B,
+        \qquad
+        \bigl(H^\bullet(\Fl)^{\We}\bigr)^*\simeq\C[\X_0]^G.
+    \]
+    The first is $W$-equivariant. The second is induced by
+    \begin{equation}\label{eq:rho-B}
+        \rho_B\colon M_B\longrightarrow\C[\X_0]^G,\qquad
+        h\longmapsto\left[\frac1{|W|}\sum_{w\in W}w^{-1}h_w\right].
+    \end{equation}
+    A tuple homogeneous of $x$-degree $a$ has homological
+    degree $2(\dim(G/B)-a)$.
+\end{lemma}
+
+\begin{proof}
+Right translation of the indices commutes with this left action.
+Let $D=\prod_{\alpha>0}\alpha$ be the product of the positive roots.
+By Lemma~\ref{lem:bm-duality} each finite stage has rank equal
+to the number of its fixed points. Their evaluations are independent
+over the fraction field, since $D$ times any point indicator satisfies
+\eqref{eq:gkm}. Thus the fixed point classes form a basis after
+localization. Writing $[\mu,w]$ for a fixed point class, we obtain
+finite sums
+\begin{equation}\label{eq:loc-B}
+    \sum_{\mu,w}\frac{h_{\mu,w}(x)}{wD(x)}[\mu,w].
+\end{equation}
+Pair with $wD$ times the indicator of $(\mu,w)$. This shows
+that $h_{\mu,w}$ is polynomial and gives the degree assertion.
+Next pair with $D/\alpha$ times the indicator of
+$(\mu+\Z\alpha)\times\{w,s_\alpha w\}$. Both tests satisfy
+\eqref{eq:gkm}. Since $s_\alpha wD=-wD$, we obtain
+\[
+    \sum_{\nu\in\mu+\Z\alpha}(h_{\nu,w}-h_{\nu,s_\alpha w})
+    \equiv0\pmod{\alpha(x)}.
+\]
+Conversely, \eqref{eq:gkm} makes every class constant modulo
+$\alpha(x)$ on this set. Thus these congruences cancel all poles.
+The resulting functional is continuous since it uses finitely many
+evaluations. By the perfect pairing on finite stages it comes from
+equivariant homology.
+
+For $\lambda\in\Lambda$ let $e^\lambda$ be the corresponding
+basis element of $\C[\Lambda]$. Collect the numerators as
+$h_w=\sum_\mu h_{\mu,w}(x)e^{-\mu}$.
+The congruences become
+\begin{equation}\label{eq:group-ring}
+    h_w-h_{s_\alpha w}\in(\alpha(x),1-e^\alpha),
+\end{equation}
+since $\C[\Lambda]/(1-e^\alpha)=\C[\Lambda/\Z\alpha]$.
+Translation by $\lambda$ multiplies the tuple by $e^{-\lambda}$,
+and $v\in W$ sends it to $(v(h_{v^{-1}w}))_w$ since $(vw)D=v(wD)$.
+
+We compare the two tuple modules at the identity of
+$T=\Spec\C[\Lambda]$. Choose a $W$-equivariant regular map
+$\phi\colon T\to\tfr$ with $\phi(1)=0$ and $d\phi_1=1$.
+For instance use the characters of a lattice basis minus one
+as coordinates in the dual basis, then average the map over $W$.
+For each root $\alpha$ we have
+\[
+    \alpha(\phi)\in(1-e^\alpha),\qquad
+    (\alpha(\phi))=(1-e^\alpha)\quad\text{in }\cO_{T,1}.
+\]
+Indeed $s_\alpha$ fixes the reduced locus $e^\alpha=1$ pointwise,
+even when $\alpha$ is not primitive. The quotient of the two
+functions is a unit at $1$ by the differential condition.
+
+Consequently substitution $y=\phi$ sends $M_B$ to the module of
+numerators in \eqref{eq:group-ring}. After scalar extension from
+$\C[y]$ to $\cO_{T,1}$ it identifies $M_B$ with the localization
+of that module at $1$. Indeed $\phi$ is \'etale there, so flat
+base change preserves the kernel of the congruence map. Setting
+$x=0$ and taking translation coinvariants thus gives
+$M_B/(x,y)M_B$. This is the fiber of the tuple module.
+Evaluating its entries separately at the origin can lose classes.
+
+For a canonical identification in the other direction apply
+the following $\C[x]$-linear maps entrywise for $b\ge0$,
+\[
+    e^\lambda\longmapsto\frac{\lambda(y)^b}{b!}.
+\]
+Each takes \eqref{eq:group-ring} to the polynomial congruences
+since $(\lambda+\alpha)(y)^b-\lambda(y)^b$ is divisible by
+$\alpha(y)$. The components of a product are given by convolution
+by the binomial theorem. Thus their sum modulo $(x,y)M_B$ kills
+$(x)$ and the augmentation ideal times the numerator module.
+Only finitely many degrees survive by finite generation over
+$\C[x,y]$. On a tuple homogeneous of $y$-degree $b$, substitution
+of $\phi$ followed by these maps gives zero below $b$ and the
+original tuple in degree $b$ since $d\phi_1=1$. On the fiber
+the composite is therefore triangular with identity diagonal.
+Hence the sum gives a $W$-equivariant isomorphism independent
+of $\phi$. We use this isomorphism throughout.
+
+For fixed $b$ the degree $b$ map alone retracts substitution
+on tuples homogeneous of $y$-degree $b$. They form a direct
+summand of the numerator module, free over $\C[x]$ by the paving.
+This summand is finite graded projective over $\C[x]$, hence
+free by graded Nakayama.
+
+Dualizing translation coinvariants gives translation invariants
+in cohomology by Lemma~\ref{lem:bm-duality}. The fiber is finite
+dimensional, so we can dualize back.
+
+The left invariant tuples are $(wf)_w$ for $f\in\C[x,y]$.
+The identity component of the left average gives \eqref{eq:rho-B}.
+To compute the relations, take invariants in
+\[
+    M_B\otimes(\tfr\oplus\tfr)
+    \xrightarrow{\ (x,-)+(y,-)\ } M_B\longrightarrow
+    M_B/(x,y)M_B\longrightarrow0.
+\]
+An invariant vector tuple is $(wF)_w$ with $w$ acting also on the
+values. Its congruences say that $F$ takes $H\times H$ into $H$
+for every reflecting hyperplane $H$. Thus the relations are exactly
+those of Corollary~\ref{prop:restriction}. This identifies the
+left coinvariants with $\C[\X_0]^G$. The inverse sends $[f]$
+to the class of $(wf)_w$.
+\end{proof}
+
+\begin{example}[Type $A_1$]\label{ex:rank-one-tuples}
+Use $\alpha$ as coordinate on each Cartan. Then
+\[
+ M_B=\{(p,q)\in\C[x,y]^2\mid p-q\in(x,y)\}.
+\]
+The decomposition $(p,q)=q(1,1)+(p-q,0)$ shows that
+$(1,1),(x,0),(y,0)$ give a basis of $M_B/(x,y)M_B$.
+The last two tuples vanish at the origin, but their classes
+are nonzero. Corollary~\ref{prop:restriction} gives
+$\C[\X_0]^G=\C[x,y]/(x,y)^2$. Formula~\eqref{eq:rho-B} sends the three classes
+to $1,x/2,y/2$.
+\end{example}
+
+Let $\nu\in\Lambda$ and let $\widetilde c$ be an equivariant lift
+of $c\in H^\bullet(\Fl)$. Since $s_\alpha w\nu-w\nu\in\Z\alpha$,
+the tuple $(\widetilde c_{w\nu,w})_w$ satisfies the flag
+congruences by \eqref{eq:gkm}. This gives a $\C[x]$-algebra map
+on equivariant cohomology. By equivariant formality it induces
+an algebra map
+\[
+    H^\bullet(\Fl)\longrightarrow H^\bullet(G^\vee/B^\vee),
+    \qquad c\longmapsto c|_\nu.
+\]
+At $\nu=0$ it is restriction to the constant flags.
+We use the Borel presentation in which $p$ has equivariant
+values $(wp)_w$. On the dual flag variety we transport the
+trace $\tr_{G/B}$ through this presentation. In particular
+the denominator $wD$ uses the positive roots of $G$, also
+when the root lengths differ.
+
+\begin{proof}[Proof of Theorem~\ref{thm:quantum} for $P=B$]
+We construct the map $\Theta_B$ in \eqref{eq:partial}.
+By Lemma~\ref{lem:tuple-B} the class of $(wf)_w$ corresponds to
+$[f]\in\C[\X_0]^G$. Pairing this class with $c\in H^\bullet(\Fl)^{\We}$
+defines a linear functional on $\C[\X_0]^G$. By \eqref{eq:serre}
+there is a unique $\Theta_B(c)\in Z(u_0)^G$ representing it.
+Thus $\Theta_B$ is a graded linear isomorphism.
+
+Let $p\in\C[x]$ and $\nu\in\Lambda$. For $D=\prod_{\alpha>0}\alpha$
+and $e^{-\nu}$ the basis element of $\C[\Lambda]$, the orbit sum
+\begin{equation}\label{eq:orbit}
+    p(x)e^{-\nu}\longmapsto \sum_{w\in W}w(p/D)[w\nu,w]
+\end{equation}
+has numerator $w(p\,e^{-\nu})$ at $w$. This satisfies
+\eqref{eq:group-ring} and gives $[p(x)e^{-\nu(y)}]$ under
+\eqref{eq:rho-B} by the degree formula in Lemma~\ref{lem:tuple-B}. Evaluating on a lift of
+$c\in H^\bullet(\Fl)^{\We}$ and then setting $x=0$ gives
+\begin{equation}\label{eq:exp}
+    \left\langle p(x)e^{-\nu(y)},\Theta_B(c)\right\rangle
+    =\left.\sum_{w\in W}w(p/D)\,\widetilde c_{w\nu,w}\right|_{x=0}
+    =\tr_{G/B}(p\,c|_\nu).
+\end{equation}
+Comparing with \eqref{eq:transform} and using flag duality gives
+\begin{equation}\label{eq:restriction}
+    \Theta_B(c)|_\nu=c|_\nu\qquad(\nu\in\Lambda).
+\end{equation}
+For $c,c'\in H^\bullet(\Fl)^{\We}$, restriction preserves products.
+Thus the pairing of $p(x)e^{-\nu(y)}$ with $\Theta_B(cc')$ is
+\[
+ \tr_{G/B}(p\,c|_\nu\,c'|_\nu)
+ =\left\langle\Delta\bigl(p(x)e^{-\nu(y)}\bigr),
+                  \Theta_B(c)\otimes\Theta_B(c')\right\rangle
+\]
+by the full flag coproduct \eqref{eq:coproduct}. The unit pairs
+by $\tr_{G/B}(p)$. The exponential is polynomial in $\nu$ by
+nilpotence. Since the weight lattice is Zariski dense, these
+classes span their coefficients, hence $\C[\X_0]^G$ by
+Corollary~\ref{prop:restriction}. The two transposes therefore agree.
+This proves multiplicativity and shows that the restrictions
+separate elements of $Z(u_0)^G$. At $\nu=0$ restriction to
+constant flags corresponds to pullback by the zero section.
+\end{proof}
+
+\begin{example}
+In type $A_1$ let $\alpha$ be the positive root. Put $H=\alpha/2$ and let $H_1,H_2$ be its two
+images. Then $\tr_{G/B}(H)=1$. The ring of
+Example~\ref{ex:rank-one-tuples} has basis $1,H_1,H_2$.
+Formula~\eqref{eq:coproduct} gives
+\[
+ \begin{aligned}
+ \Delta(1)&=H_1\otimes1+1\otimes H_1,\\
+ \Delta(H_1)&=H_1\otimes H_1,\\
+ \Delta(H_2)&=H_1\otimes H_2+H_2\otimes H_1 .
+ \end{aligned}
+\]
+The counit is dual to $H_1$. In the dual algebra the other two
+basis elements have degree two and every product of two such
+elements is zero.
+\end{example}
+
+\Needspace{9\baselineskip}
+Let $G$ be simple and simply connected with Coxeter number $h$.
+Let $u_0$ be the principal block of $u_\zeta(\g)$, with
+$\ell=\operatorname{ord}(\zeta)>h$ odd and prime to the Cartan
+determinant and, in type $G_2$, to $3$.
+On the affine Springer fiber $\Fl$ of $G^\vee$ use the left
+action of $\We=X^*(T)\rtimes W$.
+
+\begin{corollary}\label{cor:dimension}
+    For the zero fiber $\X_0$ of the normalization we have
+    \[
+        \dim\C[\X_0]^G=\dim Z(u_0)^G
+        =\dim H^\bullet(\Fl)^{\We}=(h+1)^{\operatorname{rk}G}.
+    \]
+\end{corollary}
+
+\begin{proof}
+Take $d=1$ in \cite[Theorem~1.2]{BAL}, applied to $G^\vee$.
+On the homology side tensoring on the right with the trivial
+one-dimensional module first sets $x=0$ and then takes
+$\We$-coinvariants by \cite[(5.4)]{BAL}. By
+Lemma~\ref{lem:bm-duality} this is dual to
+$H^\bullet(\Fl)^{\We}$. Apply Theorem~\ref{thm:quantum} for $P=B$.
+\end{proof}
+
+\begin{example}\label{ex:images}
+    For a weight $\lambda$ let $a_\lambda,\sigma\in H^2(\Fl)$
+    have equivariant lifts
+    \[
+        (\mu,w)\longmapsto w\lambda,\qquad
+        (\mu,w)\longmapsto\mu.
+    \]
+    Both families satisfy \eqref{eq:gkm} and are fixed by the left
+    action of $W$. Translation by $\gamma$ fixes the first family
+    and subtracts the constant $\gamma$ from the second. Hence both
+    classes are $\We$-invariant. Let $\pi\colon T^*(G/B)\to G/B$
+    be the projection and $\theta$ the tautological one-form.
+    Since $a_\lambda|_\nu=\lambda$ and $\sigma|_\nu=\nu$,
+    \eqref{eq:taut} and \eqref{eq:restriction} give
+    \[
+        \Theta_B(a_\lambda)=\pi^*\lambda,\qquad \Theta_B(\sigma)=-d\theta.
+    \]
+\end{example}
+
+\section{The coproduct for partial flags}\label{sec:coproduct}
+
+Let $P\supseteq B$ have Levi Weyl group $W_P$. For the positive
+roots $\Phi^+$ of $G$ and $\Phi_P^+$ of the Levi put
+$D=\prod_{\alpha\in\Phi^+}\alpha$ and
+$D_P=\prod_{\alpha\in\Phi_P^+}\alpha$.
+For $u=wW_P$ put $uf=wf$ if $f$ is $W_P$-invariant.
+The Euler class at $w$ factors as
+\[
+    wD=(wD_P)\,u(D/D_P).
+\]
+The first factor is the relative Euler class for $G/B\to G/P$.
+The second is the Euler class at $u$.
+
+Write $c_{\mu,u}$ for the value of a $T^\vee$-equivariant class
+on the affine Spaltenstein fiber $\,{}^0\Fl^P$ at
+$(\mu,u)\in\Lambda\times W/W_P$, with $\Lambda=X_*(T^\vee)$.
+The left action of $\We=\Lambda\rtimes W$ is
+\[
+    \bigl((t^\lambda v)c\bigr)_{\mu,u}
+    =v\bigl(c_{v^{-1}(\mu-\lambda),v^{-1}u}\bigr).
+\]
+On the full affine Springer fiber $\Fl$ we also use right
+translation of $w\in W$ by $W_P$.
+
+\begin{lemma}\label{lem:sign}
+    The map
+    \begin{equation}\label{eq:sign}
+        c\longmapsto\left(\frac{wD_P}{|W_P|}\,c_{\mu,wW_P}\right)_{\mu,w}
+    \end{equation}
+    identifies $H^\bullet_{T^\vee}({}^0\Fl^P)$ with the sign component
+    of $H^\bullet_{T^\vee}(\Fl)$ for the right $W_P$-action.
+    It commutes with the left $\We$-action and raises degree by
+    $2\dim(P/B)$. The same holds in ordinary cohomology.
+\end{lemma}
+
+\begin{proof}
+If $s_\alpha u=u$, then $w^{-1}s_\alpha w$ is a Levi reflection.
+For an alternating family $b$ the congruence \eqref{eq:gkm} at
+$j=0$ gives $b_{\mu,w}\equiv-b_{\mu,w}\pmod{\alpha(x)}$.
+Taking one positive root for each such reflection gives the product
+$wD_P$ up to sign. Hence $b_{\mu,w}/(wD_P)$ is polynomial and depends only on $\mu,u$.
+All congruences with $s_\alpha u=u$ hold automatically for multiples
+of these factors.
+
+If $s_\alpha u\ne u$, then $wD_P$ and $s_\alpha wD_P$ agree and
+are nonzero modulo $\alpha(x)$. Cancel this common factor to obtain
+exactly \eqref{eq:partial-gkm}. This proves the assertion in both
+directions. Equivariance and the degree follow from \eqref{eq:sign}.
+Both fibers have affine pavings, so specialization gives the last
+assertion.
+\end{proof}
+
+\Needspace{23\baselineskip}
+Let $[\mu,u]$ be the class of the fixed point of the affine
+Spaltenstein fiber $\,{}^0\Fl^P$ labelled by
+$\mu\in\Lambda=X_*(T^\vee)$ and $u\in W/W_P$.
+Using the Euler class $u(D/D_P)$ of $G/P$ at $u$,
+write a localized equivariant homology class as
+\begin{equation}\label{eq:par-loc}
+    \sum_{\mu,u}\frac{h_{\mu,u}(x)}{(u(D/D_P))(x)}[\mu,u].
+\end{equation}
+Write $[f]$ for the pullback of $f\in\C[x,y]=\C[\tfr^2]$ to
+the zero fiber $\X_0$ of the normalization and $(x,y)$ for
+the ideal of the origin. Let $M_P$ consist of tuples
+$(h_u)_{u\in W/W_P}$ in $\C[x,y]$ satisfying
+\[
+    h_u\equiv h_{s_\alpha u}\pmod{(\alpha(x),\alpha(y))}
+    \qquad\text{for every root }\alpha.
+\]
+View them as tuples on $W$ constant on each coset.
+For $v\in W\subseteq\We=\Lambda\rtimes W$ put
+$(vh)_u=v(h_{v^{-1}u})$, with $v$ acting on both Cartan variables.
+
+\begin{lemma}\label{lem:tuple-fiber}
+    The module $M_P$ is free over $\C[x]$. There are natural isomorphisms
+    \[
+        \bigl(H^\bullet({}^0\Fl^P)^\Lambda\bigr)^*
+        \simeq M_P/(x,y)M_P,\qquad
+        \bigl(H^\bullet({}^0\Fl^P)^{\We}\bigr)^*
+        \simeq \C[\X_0]^{G\times W_P}.
+    \]
+    The first is $W$-equivariant. The second is induced by
+    \begin{equation}\label{eq:par-rho}
+        \rho_P\colon M_P\longrightarrow\C[\X_0]^{G\times W_P},\qquad
+        h\longmapsto\left[\frac1{|W|}\sum_{w\in W}w^{-1}h_{wW_P}\right].
+    \end{equation}
+    A numerator of $x$-degree $a$ in \eqref{eq:par-loc} has
+    homological degree $2(\dim(G/P)-a)$.
+\end{lemma}
+
+\begin{proof}
+By the factorization of $wD$, the transpose of \eqref{eq:sign} takes
+\eqref{eq:loc-B} to \eqref{eq:par-loc} by averaging the numerators
+over $wW_P=u$. The right action on full flag homology permutes
+these numerators with a sign, since $wvD=\sgn(v)\,wD$. Hence
+Lemma~\ref{lem:sign} identifies partial flag homology with the
+repeated numerators. Their degree follows from
+$\deg(D/D_P)=\dim(G/P)$.
+
+Thus $M_P$ consists of the right $W_P$-invariant tuples in $M_B$
+of Lemma~\ref{lem:tuple-B}. Averaging the entries over each
+coset commutes with the degree maps of Lemma~\ref{lem:tuple-B},
+passage to the fiber and the left action. Each $y$-degree is a graded direct summand of a finite
+free $\C[x]$-module, hence free by graded Nakayama. On $(wf)_w$ right translation
+by $v$ replaces $f$ by $vf$. Thus $\rho_P$ is the restriction of $\rho_B$
+and its inverse on coinvariants sends $[f]$ to the class of $(uf)_u$.
+\end{proof}
+
+\Needspace{22\baselineskip}
+Let $u_P$ be the block of $u_\zeta(\g)$ containing the simple module
+$L((\ell-1)\sum_{i\in I_P}\omega_i)$, where $\ell=\operatorname{ord}(\zeta)$
+and $I_P$ indexes the simple Levi roots. For $f\in\C[x,y]^{W_P}$
+and $c\in H^\bullet({}^0\Fl^P)^{\We}$ define $\Theta_P$ in
+\eqref{eq:partial} by
+\[
+  \langle[f],\Theta_P(c)\rangle_P=\langle[(uf)_u],c\rangle,
+  \qquad uf=wf\quad(u=wW_P).
+\]
+The pairings are Serre duality and evaluation on homology.
+Thus $\Theta_P$ is a graded linear isomorphism.
+
+Write $\widetilde c_{\mu,u}$ for the value of an equivariant lift
+at $t^\mu u$, $D,D_P$ for the positive root products of $G$ and
+the Levi of $P$, and $\operatorname{Av}_{W_P}$ for diagonal
+$W_P$-averaging on $\tfr^2$.
+
+\begin{corollary}\label{prop:average}
+    For $p\in\C[x]$ and $\nu\in X^*(T)$ the identities
+    \begin{equation}\label{eq:theta-P}
+        \left\langle\operatorname{Av}_{W_P}\bigl(p(x)e^{-\nu(y)}\bigr),
+                         \Theta_P(c)\right\rangle_P
+        =\left.\frac{1}{|W_P|}\sum_{w\in W}
+              w\!\left(\frac{pD_P}{D}\right)\widetilde c_{w\nu,wW_P}
+          \right|_{x=0}
+    \end{equation}
+    determine $\Theta_P(c)\in Z(u_P)^G$.
+\end{corollary}
+
+\begin{proof}
+On numerators, right averaging followed by $\rho_P$ equals
+$\operatorname{Av}_{W_P}\rho_B$. Thus the left side of \eqref{eq:theta-P}
+is the full flag pairing of $p(x)e^{-\nu(y)}$ with the image of $c$
+under \eqref{eq:sign}. Substitution in \eqref{eq:exp} gives the right side.
+By the proof of Theorem~\ref{thm:quantum} for $P=B$, the classes
+$p(x)e^{-\nu(y)}$ span $\C[\X_0]^G$. Their averages therefore
+determine $\Theta_P(c)$.
+\end{proof}
+
+\Needspace{25\baselineskip}
+Let $D,D_P$ be the positive root products of $G$ and the Levi of $P$.
+For $f\in\C[x,y]$ the full flag formula lifts to
+\begin{equation}\label{eq:lift-B}
+   \bigl(\widetilde\Delta_B f\bigr)_{w,w'}
+     =\delta_{w,w'}\,wD\,(wf)(x,y_1+y_2).
+\end{equation}
+Here $\delta$ is the Kronecker delta and $wD$ the Euler class at $w$.
+Recall that $M_B$ consists of tuples $(h_w)_{w\in W}$ in $\C[x,y]$
+with $h_w-h_{s_\alpha w}\in(\alpha(x),\alpha(y))$ for every root
+$\alpha$. In $M_P$ the entries are constant on cosets $u=wW_P$.
+
+For $f\in\C[x,y]^{W_P}$ write $uf=wf$ and consider the system
+\begin{equation}\label{eq:descent}
+   (wD_P)\,(\widetilde\Delta_P f)_{w,w'}
+      =\sum_{v\in W_P}(\widetilde\Delta_B f)_{w,w'v}
+      \qquad (w,w'\in W)
+\end{equation}
+in $M_B\otimes_{\C[x]}M_B$. The corresponding diagonal matrix is
+\begin{equation}\label{eq:par-matrix}
+   \bigl(\widetilde\Delta_P f\bigr)_{u,u'}
+   =\delta_{u,u'}\,u(D/D_P)\,(uf)(x,y_1+y_2)
+   \qquad (u,u'\in W/W_P).
+\end{equation}
+Write $[f]$ for restriction to the zero fiber $\X_0$ and
+$\rho_P(h)=[|W|^{-1}\sum_{w\in W}w^{-1}h_{wW_P}]$.
+Put $\tr_{G/P}=\int_{G/P}$, so $\tr_{G/P}(D/D_P)=|W/W_P|$.
+Use the pairings of Corollary~\ref{prop:average} for the block $u_P$
+and the affine Spaltenstein fiber $\,{}^0\Fl^P$, with $\We=X^*(T)\rtimes W$.
+
+\begin{theorem}\label{thm:par-coproduct}
+    The matrix \eqref{eq:par-matrix} is the unique solution of
+    \eqref{eq:descent} and belongs to $M_P\otimes_{\C[x]}M_P$.
+    On $\C[\X_0]^{G\times W_P}$ the formulas
+    \begin{equation}\label{eq:par-delta}
+       \Delta_P[f]=(\rho_P\otimes\rho_P)\widetilde\Delta_P f,
+       \qquad
+       \epsilon_P[f]=\tr_{G/P}(f(x,0))
+    \end{equation}
+    define the coproduct and counit dual to multiplication and
+    the unit in both $H^\bullet({}^0\Fl^P)^{\We}$ and $Z(u_P)^G$.
+    The coproduct has bidegree $(\dim(G/P),0)$ for the total bigrading.
+\end{theorem}
+
+The tensor products embed in the polynomial matrices by
+freeness over $\C[x]$ of the tuple modules and their ambient
+modules. In entry $(w,w')$ of
+\eqref{eq:descent} only the summand with $w'v=w$ can contribute.
+It occurs precisely when $wW_P=w'W_P$. Division by $wD_P$
+therefore gives \eqref{eq:par-matrix} and proves uniqueness.
+We still have to show membership in the tensor product and
+identify the two transposes.
+
+Recall that $M_P$ consists of tuples $(h_u)_{u\in W/W_P}$ with
+$h_u-h_{s_\alpha u}\in(\alpha(x),\alpha(y))$ for each root $\alpha$.
+For $u=wW_P$ and $f\in\C[x,y]^{W_P}$ we have $uf=wf$.
+The Euler class $u(D/D_P)$ at $u$ is the translate of the
+product of the positive roots outside the Levi.
+
+\begin{lemma}\label{lem:par-graph}
+    The diagonal matrix with entries $u(D/D_P)(uf)(x,y_1+y_2)$
+    belongs to $M_P\otimes_{\C[x]}M_P$. On the coinvariants
+    $H^{\mathrm{BM}}_\bullet({}^0\Fl^P)_{\We}$ for $\We=X^*(T)\rtimes W$,
+    the diagonal of the affine Spaltenstein fiber induces
+    $\Delta_P$ of \eqref{eq:par-delta}.
+\end{lemma}
+
+\begin{proof}
+Use equivariant K\"unneth over $\C[x]$ on finite closed unions of
+cells, then pass to the direct limit. The paving gives freeness.
+The diagonal takes a point class to its tensor square. In
+\eqref{eq:par-loc} the denominator is squared, so the numerator
+acquires the factor $u(D/D_P)$. On full flags this factor is $wD$.
+Summing over the second refinements gives \eqref{eq:descent}
+for repeated numerators in the group ring.
+
+The diagonal sends $e^\lambda$ to $e^\lambda\otimes e^\lambda$.
+Apply the degree maps $e^\lambda\mapsto\lambda(y)^i/i!$ of
+Lemma~\ref{lem:tuple-B} in each factor. In total degree $b$ we get
+\[
+    \sum_{i+j=b}\frac{\lambda(y_1)^i}{i!}\frac{\lambda(y_2)^j}{j!}
+    =\frac{\lambda(y_1+y_2)^b}{b!}.
+\]
+Every tuple homogeneous of $y$-degree $b$ occurs on the right
+before substitution of $y_1+y_2$. Indeed substitution of the
+equivariant map $T\to\tfr$ in the proof of Lemma~\ref{lem:tuple-B}
+is a section of the degree $b$ map on such tuples. The left side
+comes from the tensor product of the two tuple modules. This
+proves membership and gives \eqref{eq:par-matrix} on $(uf)_u$.
+
+Now apply the averages $\rho_P$ in each factor and sum over $b$.
+Only finitely many terms survive. By Lemma~\ref{lem:tuple-fiber}
+this sum gives the identification on coinvariants, so the
+induced map is \eqref{eq:par-delta}.
+
+The tensor of the two averages is balanced over $\C[x]$ since $\rho_P(gh)=g(0,0)\rho_P(h)$
+for scalar $g\in\C[x,y]$. The diagonal intertwines the simultaneous
+left action, so the result depends only on $[f]$ and is dual to
+cup product on invariants. The constant class pairs by
+$\sum_u (uf)(x,0)/u(D/D_P)$ at $x=0$, which gives $\epsilon_P$.
+\end{proof}
+
+Let $\Delta_P,\Delta$ be dual to cup product on
+$H^\bullet({}^0\Fl^P)^{\We}$ and $H^\bullet(\Fl)^{\We}$,
+respectively. Write $D_P$ for the product of the positive Levi
+roots and $\operatorname{Av}_{W_P}$ for the diagonal average
+over the Levi Weyl group. Let $x$ be the first Cartan coordinate
+on the zero fiber $\X_0$ of the normalization.
+
+\begin{corollary}\label{cor:ordinary-descent}
+    For $[f]\in\C[\X_0]^{G\times W_P}$ we have
+    \begin{equation}\label{eq:ordinary-descent}
+        (D_P(x)\otimes 1)\Delta_P[f]
+           =|W_P|(1\otimes\operatorname{Av}_{W_P})\Delta[f]
+    \end{equation}
+    in $\C[\X_0]^G\otimes\C[\X_0]^{G\times W_P}$.
+\end{corollary}
+
+\begin{proof}
+Apply the average $\rho_B$ of \eqref{eq:rho-B} to both factors
+of \eqref{eq:descent}. We have $\rho_B((wD_P)_w h)=D_P(x)\rho_B(h)$
+and $\rho_B((h_{wv})_w)=v\rho_B(h)$. For $P=B$ the preceding
+lemma gives \eqref{eq:coproduct} by Section~\ref{sec:springer}.
+\end{proof}
+
+\begin{remark}
+    Formula \eqref{eq:ordinary-descent} determines $\Delta_P$
+    whenever multiplication by $D_P(x)$ is injective on
+    $\C[\X_0]^{G\times W_P}$. Formula \eqref{eq:descent} needs
+    no such hypothesis. Averaging both factors of \eqref{eq:coproduct}
+    alone already fails in type $A_1$ for $P=G$. For the positive
+    root $\alpha$ the average of
+    $\Delta(1)=\tfrac12(\alpha(x)\otimes1+1\otimes\alpha(x))$
+    is zero, whereas
+    $\Delta_G(1)=1\otimes1$.
+\end{remark}
+
+To transpose the Hodge product on $G$-invariants we must apply
+the Reynolds projection separately in the two factors. We show
+that on the Cartan graphs it is given by \eqref{eq:par-rho}.
+
+For each root $\alpha$ put $I_\alpha=(\alpha(x),\alpha(y))$
+in $\C[\tfr^2]$ and let $s_\alpha$ be its reflection.
+Consider a family of polynomials $(p_\alpha)$ satisfying
+\[
+    p_{-\alpha}=p_\alpha,\qquad p_\alpha\in I_\alpha^2,\qquad
+    p_\alpha-p_{s_\beta\alpha}\in I_\beta
+    \quad\text{for all }\alpha,\beta.
+\]
+
+\begin{lemma}\label{lem:par-division}
+    Every such family admits a decomposition
+    \[
+        p_\alpha=\alpha(x)q_\alpha^x+\alpha(y)q_\alpha^y
+    \]
+    for polynomial families $q^x,q^y$ odd under
+    $\alpha\mapsto-\alpha$ and satisfying the same congruences
+    modulo $I_\beta$.
+\end{lemma}
+
+\begin{proof}
+Let $M^+$ and $M^-$ consist of even and odd families, respectively,
+satisfying the congruences alone. Both modules are free over $\C[x]$. Indeed, for each orbit of
+root lines choose a root $\gamma$ on one of them. The tuples
+$(p_{w\gamma})_w$ give the trivial and orientation components of
+$M_B$ for the right action of the line stabilizer.
+Apply Lemma~\ref{lem:tuple-B} in each $y$-degree.
+
+Consider the rowwise complex
+\[
+ 0\longrightarrow M^+\xrightarrow{(-\alpha(y),\alpha(x))}
+ (M^-)^2\xrightarrow{(\alpha(x),\alpha(y))}M^+
+ \longrightarrow\bigoplus_{\alpha>0}\C[x,y]/I_\alpha^2 .
+\]
+Indeed each odd family in $M^-$ has its $\alpha$-entry in
+$I_\alpha$ by the congruence with $\beta=\alpha$. Exactness at $(M^-)^2$ follows
+from the ordinary syzygy $(-\alpha(y),\alpha(x))t_\alpha$.
+The family $t$ is even. For $\beta\ne\pm\alpha$ cancel the common
+nonzero image of $\alpha(x)$ and $(s_\beta\alpha)(x)$ modulo
+$I_\beta$ to get the congruence for $t$.
+
+If the homology at the last $M^+$ is nonzero, choose an associated
+prime $\mathfrak q$. It is also associated to the cokernel of
+the middle map, whose localization at $\mathfrak q$ thus has
+depth zero. Only congruences for roots $\beta$ with
+$I_\beta\subseteq\mathfrak q$ survive. Independent $\beta(x)$
+from this subsystem form a regular sequence on the first three
+localized terms by freeness. The depth lemma applied twice
+therefore bounds the rank of the subsystem by two.
+For all roots outside this subsystem choose a common $c\in\C$
+such that $\alpha(x+cy)$ is a unit locally. Then take
+$q_\alpha^x=p_\alpha/\alpha(x+cy)$ and $q_\alpha^y=cq_\alpha^x$.
+The two sets of roots are stable under the remaining reflections.
+For the subsystem clear a common denominator outside $\mathfrak q$.
+The conditions are membership in finitely many ideals, so we may
+solve the polynomial problem with the other coordinates as coefficients.
+Rank one follows from $I_\alpha^2=\alpha(x)I_\alpha+\alpha(y)I_\alpha$.
+
+In rank two take bidegree $(a,b)$ in the two transverse planes,
+with $a>0$ after interchanging $x,y$ if necessary. On the cone
+$\det(x,y)=0$ prescribe
+\[
+ q_\alpha^x(uz,vz)=u^{a-1}v^b\,p_\alpha(z,z)/\alpha(z),\qquad
+ q_\alpha^y(uz,vz)=0.
+\]
+Lift $q^x$ to an odd family of polynomials in $I_\alpha$ and
+take $q^y=0$.
+Indeed $p_\alpha(z,z)$ is divisible by $\alpha(z)^2$.
+Pair each of the $a+b-1$ linear factors in $z$ of each term
+with a factor $u$ or $v$, including the remaining $\alpha(z)$.
+The congruences hold on the cone by cancellation on $\ker\beta$
+if $\beta\ne\pm\alpha$, and by vanishing otherwise. Every
+$(\ker\beta)^2$ lies on the cone.
+
+Now $p_\alpha-\alpha(x)q_\alpha^x=\det(x,y)h_\alpha$.
+The determinant has order one along $I_\alpha$, so
+$h_\alpha\in I_\alpha$. Write $h_\alpha=\alpha(x)h_\alpha^x+
+\alpha(y)h_\alpha^y$ with both coefficient families odd. Adding
+$\det(x,y)(h^x,h^y)$ to $(q^x,0)$ solves the equation without
+changing the congruences.
+This contradicts the choice of $\mathfrak q$.
+\end{proof}
+
+\Needspace{15\baselineskip}
+Recall that $\Xn$ is the normalization of the isospectral
+commuting variety and $\X_0$ its fiber over $(0,0)\in\g^2$.
+The dominant parametrization $(g,x,y)\mapsto(\Ad_g x,\Ad_g y,x,y)$
+lifts to $\Xn$ by normality of $G\times\tfr^2$. At
+$(\dot w,w^{-1}x,w^{-1}y)$ we obtain the lift of the graph
+$(x,y,w^{-1}x,w^{-1}y)$. It is independent of the representative
+$\dot w$ by density of the regular locus. Write $\operatorname{Av}_G$
+for the Reynolds projection.
+
+For $a\in\C[\Xn]^{W_P}$ and $h=(h_u)_{u\in W/W_P}$ write
+\[
+    \res_P(a)_{wW_P}=a(x,y,w^{-1}x,w^{-1}y),\qquad
+    \rho_P(h)=\left[\frac1{|W|}\sum_{w\in W}w^{-1}h_{wW_P}\right],
+\]
+where brackets denote restriction to $\X_0$ and $W_P$ is the Levi
+Weyl group.
+
+\begin{proposition}\label{prop:par-reynolds}
+    For $u\in W/W_P$ and every root $\alpha$ we have
+    $\res_P(a)_u\equiv\res_P(a)_{s_\alpha u}\pmod{(\alpha(x),\alpha(y))}$.
+    Moreover
+    \begin{equation}\label{eq:par-averages}
+        \rho_P\bigl(\res_P(a)\bigr)=\operatorname{Av}_G(a|_{\X_0}).
+    \end{equation}
+\end{proposition}
+
+\begin{proof}
+It suffices to treat $P=B$, since $W_P$-invariance repeats the
+entries on each coset. On $(\ker\beta)^2$ the lifts at $w$ and
+$s_\beta w$ differ by an element of the root $\mathrm{SL}_2$.
+This connected group fixes the point of $\X$, hence every point
+of its finite inverse image. This proves the tuple congruences.
+
+For $G$-invariants \eqref{eq:par-averages} follows from Cartan
+restriction. Otherwise take a matrix coefficient $a=\xi\circ F$
+of a $G$-map $F\colon\Xn\to V$ with $V$ simple and nontrivial.
+Write $F(x,y)\in V^T$ for its value on the identity graph.
+The entries are $\xi(\dot w F(w^{-1}x,w^{-1}y))$.
+Thus \eqref{eq:par-rho} replaces $\xi$ by its Weyl average on
+$V^T$. We may assume $\xi$ is $N_G(T)$-invariant.
+
+For dual root vectors put $p_\alpha=\xi(e_{-\alpha}e_\alpha F)$.
+The two orders agree on $V^T$. On $(\ker\beta)^2$ the root
+$\mathrm{SL}_2$ fixes $F$, and a representative of $s_\beta$
+takes dual vectors to dual vectors. Thus the family is even and
+$p_\alpha-p_{s_\beta\alpha}\in I_\beta=(\beta(x),\beta(y))$.
+By Proposition~\ref{prop:covariants}, $e_\alpha^2F\in I_\alpha^2 V$.
+Consider a root string of highest weight $2j$ meeting $V^T$.
+For $j=0$ the operator $e_\alpha$ vanishes. For $j=1$ the
+functional $\xi$ kills the zero line
+since $s_\alpha$ acts there by $-1$. For $j\ge2$ the square
+$e_\alpha^2$ is injective on the zero lines. Hence $p_\alpha\in I_\alpha^2$.
+
+Write $p_\alpha=\alpha(x)q_\alpha^x+\alpha(y)q_\alpha^y$ by
+Lemma~\ref{lem:par-division}. Let $\alpha^\sharp$ be dual to
+$\alpha$. For the highest weight $\lambda$ of $V$ and the
+half sum $\rho$ of the positive roots the Casimir identity gives
+\[
+ \tfrac12(\lambda,\lambda+2\rho)\,\xi(F)=\sum_{\alpha>0}p_\alpha
+  =\Bigl(x,\sum_{\alpha>0}q_\alpha^x\alpha^\sharp\Bigr)
+   +\Bigl(y,\sum_{\alpha>0}q_\alpha^y\alpha^\sharp\Bigr).
+\]
+Here $(\lambda,\lambda+2\rho)>0$. On $(\ker\beta)^2$ both vector sums are fixed
+by $s_\beta$ by oddness and the congruences. Thus the right side
+vanishes in $\C[\X_0]^G$ by Corollary~\ref{prop:restriction}.
+\end{proof}
+
+\Needspace{24\baselineskip}
+For $x,y\in\tfr$ let $V_x,V_y$ be the induced vector fields on
+$G/P$. Let $d_1,d_2$ be the two de Rham differentials on iterated
+forms. Setting $(X_1,X_2,\varepsilon)=(x,y,0)$ in \eqref{eq:action}
+gives the differential
+\[
+ \partial_{x,y}d_1f=V_xf,\quad
+ \partial_{x,y}d_2f=V_yf,\quad
+ \partial_{x,y}d_1d_2f=d_2(V_xf)-d_1(V_yf).
+\]
+By Lemmas~\ref{lem:grothendieck} and~\ref{lem:trace} the derived
+sections of the iterated forms are connective and
+\begin{equation}\label{eq:par-base}
+ \mathbb H^0(G/P,\Omega^{\bullet,\bullet}\otimes\C[x,y],\partial_{x,y})
+    \simeq\C[\Xn]^{W_P}\otimes_{\C[\g^2]}\C[x,y].
+\end{equation}
+Indeed in degree zero derived base change takes the ordinary
+tensor product over $H^0(\Kos(\g))$, a quotient of $\C[\g^2]$.
+Here $\Xn$ is the normalized isospectral commuting variety.
+At the flag $wW_P$, evaluation sends $a\otimes g$ to
+$g(x,y)\,a(x,y,w^{-1}x,w^{-1}y)$ on the lifted Cartan graph.
+This follows for regular $x$ by pullback to a Borel refinement
+and \eqref{eq:borel-homology}, hence everywhere by polynomiality.
+
+Use the Cartan base change \eqref{eq:par-base} at $(x,y_1+y_2)$
+as source and the tensor product over $\C[x]$ of its copies at
+$(x,y_1)$ and $(x,y_2)$ as target. Write $W_P$ for the Levi Weyl
+group and $e_T$ for the equivariant Euler class.
+
+\begin{lemma}\label{lem:par-deform}
+    The Serre transpose of the Hodge cup product on $T^*(G/P)$
+    lifts to a $\C[x,y_1,y_2]$-linear map between these modules.
+    For a $W_P$-invariant polynomial $f$ in the ordered Cartan
+    coordinates its image on the two sets of graphs is diagonal,
+    with entry $e_T(T_u(G/P))(wf)(x,y_1+y_2)$ at $u=wW_P$.
+\end{lemma}
+
+\begin{proof}
+Write $\widetilde V_x$ for the cotangent lift of $V_x$ and put
+$\mu_y(z,p)=p(V_y(z))$. On $T^*(G/P)$ place $j$-forms of weight
+$b$ in degree $2b-j$. Take forms relative to the parameters and put
+\[
+    \mathcal D_{x,y}=\iota_{\widetilde V_x}+d\mu_y\wedge .
+\]
+Both terms have degree one and $\mathcal D_{x,y}^2=\widetilde V_x(\mu_y)=0$.
+Wedge product is a chain map from the two complexes for $y_1,y_2$
+to the one for $y_1+y_2$, since $d\mu_y$ is linear in $y$ and
+contraction is a derivation.
+
+Let $\pi\colon T^*(G/P)\to G/P$ have zero section $o$ and put
+$n_P=\dim(G/P)$. Apply an iterated form to a cotangent form as in
+Lemma~\ref{lem:pairing}, then take the horizontal top coefficient
+along $o$. In this order the pairing is a chain map to
+$\omega_{G/P}[n_P]$. Write
+$v_{df}$ for the generator of vertical translation by $df$.
+The supercommutators
+of $\mathcal D_{x,y}$ with the operators for $d_1f,d_2f,d_1d_2f$
+are respectively
+\[
+    V_x f,\qquad V_y f,\qquad
+    \iota_{v_{d(V_x f)}}-\pi^*d(V_y f)\wedge .
+\]
+These are the operators in \eqref{eq:action}, since
+$[\widetilde V_x,v_{df}]=v_{d(V_x f)}$ and
+$v_{df}(\mu_y)=V_y f$. Pullback to the zero section followed
+by projection to top forms kills $\mathcal D_{x,y}$.
+Indeed $o^*d\mu_y=0$ and contraction on $G/P$ cannot have
+top degree as output.
+
+Keep second degrees $b\le n_P+1$ in the iterated forms and
+quotient the cotangent forms by the ideal of higher weights.
+The differential $\partial_{x,y}$ cannot raise $b$, and
+$\mathcal D_{x,y}$ cannot lower the weight.
+These are dual bounded complexes of vector bundles by
+Lemma~\ref{lem:pairing}. In fact the piece of degree $-a-b$
+pairs with degree $a+b-n_P$. The discarded quotient of iterated
+forms is in degrees $\le -n_P-2$, so its derived sections are in
+degrees $\le-2$, also after base change. Thus the retained
+complex has connective derived sections with the same $H^0$.
+Over $\C[x,y_1,y_2]$ apply relative Serre duality to wedge product
+on derived sections. This construction commutes with
+base change since the complexes are perfect and the flag variety
+is smooth and projective.
+Connectivity identifies $H^0$ of the derived tensor product with
+the ordinary tensor product in the statement. At zero we recover
+the transpose in \eqref{eq:partial-hodge}, with the sign of
+\eqref{eq:serre}.
+
+Invert $D(x)$. The first Koszul complex
+$(\Omega^\bullet_{G/P},\iota_{V_x})$ resolves the fixed flags.
+Its inclusion in the retained iterated forms is a quasi-isomorphism.
+Indeed away from the zeros of $V_x$ the Koszul contraction still
+applies. In eigenvector coordinates $z^i$ at a fixed flag with
+$V_xz^i=\lambda_i(x)z^i$, replace $d_2z^i$ by
+\[
+ \partial_{x,y}(d_1d_2z^i)=
+     \lambda_i(x)d_2z^i-\lambda_i(y)d_1z^i .
+\]
+The change and its inverse preserve the filtration by second
+degree. The new generator and $d_1d_2z^i$ form a polynomial
+de Rham complex whose Euler homotopy preserves this filtration.
+Dually the projection to weight zero on cotangent forms is a
+quasi-isomorphism. It preserves products. Thus multiplication
+is pointwise, and the pairing is the trace of the product
+on the first Koszul complex.
+
+To compute this trace before localization, the first Koszul
+complex over $\C[x]$ has free hypercohomology in degree zero
+alone by $H^i(G/P,\Omega^j)=0$ for $i\ne j$. Its Borel
+presentation is $\C[x]\otimes_{\C[x]^W}\C[x]^{W_P}$.
+Indeed the Levi adjoint quotient on $G\times^P\pfr$ gives the
+map by derived restriction to $\tfr\subset\g$, with $1\otimes g$
+taking value $ug$ at $u$. At zero it is Borel's map by pullback
+to $G/B$ and \eqref{eq:frames}. Apply graded Nakayama and equality
+of ranks. The trace has polynomial degree $-n_P$ and is determined
+by its reduction since the basis degrees are at most $n_P$.
+Consequently
+\[
+ \tr^T_{G/P}(g)=\frac1{|W_P|}\sum_w w(D_Pg/D)
+           =\sum_u\frac{ug}{u(D/D_P)}.
+\]
+The sum is polynomial by alternation and has the prescribed
+reduction by Section~\ref{sec:hoch}.
+
+The transpose of multiplication sends the idempotent at $u$
+to its tensor square times the reciprocal trace $u(D/D_P)$. On full flags
+this gives \eqref{eq:lift-B}. Grouping the refinements at $u$
+replaces $wD$ by $wD/(wD_P)$ while $wf=uf$ is unchanged.
+Thus \eqref{eq:descent} holds after inverting $D(x)$.
+By Proposition~\ref{prop:par-reynolds} the two graph restrictions
+land in $M_P$ before localization. Since $M_P\otimes_{\C[x]}M_P$
+is free over $\C[x]$, the identity already holds there.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:quantum} and~\ref{thm:par-coproduct}]
+By uniqueness in \eqref{eq:descent}, Lemmas~\ref{lem:par-graph}
+and~\ref{lem:par-deform} give the same tensor in
+$M_P\otimes_{\C[x]}M_P$. By Proposition~\ref{prop:par-reynolds},
+\[
+    \rho_P(g\,\res_P(a))=g(0,0)\operatorname{Av}_G(a|_{\X_0}).
+\]
+Thus applying $\rho_P$ to each factor on the Hodge side specializes
+at zero and projects each factor to $G$-invariants. This is exactly
+the transpose of restricting cup product to invariants. No
+injectivity of graph restriction at zero is needed.
+
+For $c,c'\in H^\bullet({}^0\Fl^P)^{\We}$ and
+$f\in\C[x,y]^{W_P}$ we obtain
+\[
+ \begin{aligned}
+ \langle [f],\Theta_P(cc')\rangle_P
+ &=\langle\Delta_P[f],\Theta_P(c)\otimes\Theta_P(c')\rangle_P\\
+ &=\langle[f],\Theta_P(c)\Theta_P(c')\rangle_P .
+ \end{aligned}
+\]
+The pairing is perfect. Both units pair by $\tr_{G/P}(f(x,0))$,
+and $\deg(D/D_P)=\dim(G/P)$ gives the bidegree assertion.
+Hence $\Theta_P$ is an isomorphism of graded algebras.
+\end{proof}
+
+Let $z\in Z(u_P)^G$. We describe $\Theta_P^{-1}z$ as a functional
+on homology. For $\gamma\in H^{\mathrm{BM}}_\bullet({}^0\Fl^P)$,
+lift $\gamma$ to equivariant homology and write the lift as in
+\eqref{eq:par-loc}. Then
+\begin{equation}\label{eq:inverse-theta}
+    (\Theta_P^{-1}z)(\gamma)=
+    \left\langle
+      \rho_P\left(\left(\sum_\mu h_{\mu,u}(x)e^{-\mu(y)}\right)_u\right),
+      z\right\rangle_P .
+\end{equation}
+Take each homogeneous part of the exponential before applying
+$\rho_P$. Only finitely many contribute by Lemma~\ref{lem:tuple-fiber}.
+Changing the lift adds terms in $(x)M_P$. A translation multiplies
+by an exponential with constant term one, and the average in
+\eqref{eq:par-rho} removes the finite Weyl action.
+Thus the functional is well defined and $\We$-invariant.
+On the tuple $(uf)_u$ it has value $\langle[f],z\rangle_P$,
+as required by Lemma~\ref{lem:tuple-fiber}.
+
+\Needspace{15\baselineskip}
+Let $H$ be an ample class on $G/P$ and $H_1=H(x),H_2=H(y)$
+its pullbacks from the two circles to the zero fiber $\X_0$ of
+the normalization. Put $n_P=\dim(G/P)$ and let $D_P$ be the
+product of the positive Levi roots. Write $\tr_{G/P}$ for integration
+over $G/P$ and $\Delta_P$ for the coproduct dual to multiplication
+in the invariant center of the small quantum group block for $P$.
+
+\begin{proposition}\label{prop:rank-two}
+    Suppose $\C[\X_0]^{G\times W_P}$ is generated by $H_1,H_2$.
+    Then multiplication by $D_P(x)$ into $\C[\X_0]^G$ is injective
+    on this subspace and for $a,b\ge0$ we have
+    \begin{equation}\label{eq:par-hyperplane}
+        \Delta_P(H_1^aH_2^b)=
+        (H_1^a\otimes1)(H_2\otimes1+1\otimes H_2)^b
+        \frac{\sum_{i=0}^{n_P}H_1^i\otimes H_1^{n_P-i}}
+             {\tr_{G/P}(H^{n_P})}.
+    \end{equation}
+    The generation hypothesis holds for every maximal proper
+    parabolic in rank two.
+\end{proposition}
+
+\begin{proof}
+Only $a+b\le n_P$ occurs by \eqref{eq:total}. Restriction along the
+diagonal $S^1\to S^1\times S^1$ sends both classes to $H$. Thus
+$D_P(x)H_1^aH_2^b$ restricts on the single loop space of $G/B$
+to $D_PH^{a+b}$. This class is nonzero since
+$\tr_{G/B}(D_PH^{n_P})=|W_P|\tr_{G/P}(H^{n_P})\ne0$.
+The images have distinct bidegrees.
+
+In $y$-degree zero, \eqref{eq:par-matrix} is the equivariant
+diagonal and $\rho_P$ is the Borel quotient. Thus $\Delta_P(1)$
+is the fraction in \eqref{eq:par-hyperplane} by trace duality
+in the basis $1,H,\ldots,H^{n_P}$. Apply \eqref{eq:ordinary-descent}
+to $H_1^aH_2^b$. By \eqref{eq:coproduct} the two factors preceding
+the fraction come out of the average since $H$ is $W_P$-fixed.
+Apply \eqref{eq:ordinary-descent} to $1$ and cancel $D_P(x)$.
+
+In rank two choose coordinates $H,\alpha$ with $\alpha$ the
+simple Levi root. The reflection negates $\alpha$ and fixes $H$.
+Its invariants on $\tfr^2$ are generated by $H_1,H_2$ and
+$\alpha(x)^2,\alpha(x)\alpha(y),\alpha(y)^2$. The invariant
+quadratic form and its polarization vanish in $\C[\X_0]^G$,
+so the last three are multiples of $H_1^2,H_1H_2,H_2^2$.
+Apply Corollary~\ref{prop:restriction} and average.
+\end{proof}
+
+\begin{example}\label{ex:partial-projective}
+    Suppose $G/P=\PP^m$. Let $H$ denote the hyperplane class and
+    $H_1,H_2$ its two pullbacks. Let $\pi\colon T^*\PP^m\to\PP^m$
+    be the projection and $\theta$ the tautological one-form. Then
+    \[
+        \begin{aligned}
+            H^0(\Map(S^1\times S^1,\PP^m),\cO)
+            &\cong\C[H_1,H_2]/(H_1,H_2)^{m+1},\\
+            Z(u_P)=Z(u_P)^G
+            &\cong\C[\pi^*H,-d\theta]/(\pi^*H,-d\theta)^{m+1}.
+        \end{aligned}
+    \]
+    As above, the monomials through degree $m$ are independent.
+
+    For $a+b\le m$ filter $\Omega_{\PP^m}^{a,b}$ by the number
+    of factors, counting $d_1d_2z^i$ once. By \eqref{eq:chain} each
+    graded piece with $l$ factors is a summand of
+    $(\Omega^1_{\PP^m})^{\otimes l}$. Tensoring the Euler sequence
+    $l$ times gives cohomology $\C$ in degree $l$ alone, since
+    $\cO(-1),\ldots,\cO(-l)$ are acyclic. Only $l=a+b$ can contribute
+    to \eqref{eq:total} in degree zero. This gives at most one class
+    per bidegree, proving the first isomorphism.
+
+    To restrict at $tH$, exponentiate minus the contraction with
+    the vertical lift of $tH$, then pull back to the zero section.
+    As in \eqref{eq:taut}, this sends $(\pi^*H)^a(-d\theta)^b$ to
+    $t^bH^{a+b}$. Hence these monomials are independent for $a+b\le m$.
+    Higher products vanish by \eqref{eq:partial-hodge}.
+    The dimension count proves that they form a basis.
+    Both generators are fixed by $G$.
+    For the center see also \cite[Corollary~3.5]{LQ2}.
+
+    The Euler class is $(m+1)H^m$ and has trace $|W/W_P|=m+1$.
+    Thus $\tr_{G/P}(H^m)=1$ in \eqref{eq:par-hyperplane}.
+\end{example}
+
+\section{Gordon's quotient and affine Springer homology}\label{sec:cherednik}
+
+Let $G$ be simple. Write $\X_0$ for the zero fiber over $\g^2$
+of the normalization of the isospectral commuting variety.
+We return to the ordinary product on $\C[\X_0]^G$. We may assume
+$G$ simply connected since a central isogeny changes neither the
+variety nor the adjoint action.
+
+\begin{definition}\label{def:cherednik}
+For $c\in\C$ the rational Cherednik
+algebra $\mathsf H_c$ is generated by $W$ and two abelian spaces
+$\tfr,\tfr^*$. Conjugation by $W$ is the natural action and
+\[
+ [v,\xi]=\xi(v)-c\sum_{\alpha>0}\alpha(v)\xi(\alpha^\vee)s_\alpha
+ \qquad(v\in\tfr,\ \xi\in\tfr^*).
+\]
+Give $W$ filtration degree zero and both spaces degree one.
+Write $L_c$ for the simple quotient of the polynomial representation
+induced from the trivial $W$-module killed by $\tfr$.
+Use the invariant form to identify $\tfr^*$ with $\tfr$. Under
+$\operatorname{gr}\mathsf H_c=\C[\tfr^2]\rtimes W$ the symbols
+of $\xi,v$ are $\xi(x),(v,y)$.
+\end{definition}
+
+\Needspace{10\baselineskip}
+Let $h$ be the Coxeter number and put $c=1+1/h$. On the simple
+quotient $L_c$ of the polynomial representation of $\mathsf H_c$
+use Euler degrees $1,-1$ for $\tfr^*,\tfr$, respectively.
+
+\begin{theorem}[Gordon {\cite[\S\S4.9, 5]{Go}}]\label{thm:gordon-input}
+The module $L_c$ is finite dimensional and $\dim L_c^{\sgn}=1$.
+With the sign line in Euler degree zero, for $w\in W$ we have
+\[
+ \sum_j q^j\tr(w\mid (L_c)_j)
+  =q^{-\dim(G/B)}\frac{\det_{\tfr}(1-q^{h+1}w)}{\det_{\tfr}(1-qw)} .
+\]
+\end{theorem}
+
+For $c=1+1/h$ Gordon's filtration is
+\[
+    F_i L_c=(\mathsf H_c)_{\le i} L_c^{\sgn}.
+\]
+This is the quotient filtration in \cite[\S\S2.4, 5]{Go},
+where the sign idempotent tensored with $1$ spans $L_c^{\sgn}$.
+Gordon's quotient is $\C[\tfr^2]$ modulo the annihilator of
+$\operatorname{gr}_F L_c$. Total degree $a+b$ and Euler degree
+$a-b$ recover the bidegree $(a,b)$.
+
+\Needspace{12\baselineskip}
+Let $\Fl$ be the affine Springer fiber for the dual group $G^\vee$
+at $ts$, with $s\in\Lie T^\vee$ regular. The subscript
+$\We=X^*(T)\rtimes W$ denotes coinvariants in Borel--Moore
+homology for the left action of Section~\ref{sec:springer}.
+The commuting Chern--Springer action descends to these coinvariants
+\cite[Corollary~5.5]{BAL}. Use the Springer action of $W$ on
+homology and put $\sgn=\det_{\tfr}$. Write $x,y$ for the ordered
+Cartan coordinates on the zero fiber $\X_0$ of the normalization.
+
+\begin{lemma}\label{lem:bal-fiber}
+There is a $W$-module isomorphism
+\[
+  \C[\X_0]^G\otimes\sgn
+  \xrightarrow{\ \sim\ } H^{\mathrm{BM}}_\bullet(\Fl)_{\We}
+\]
+under which Springer translation by $\lambda\in X^*(T)$ and the
+Chern class of $v\in\tfr$ act by multiplication by $e^{\lambda(x)}$
+and $(v,y)$, respectively.
+\end{lemma}
+
+\begin{proof}
+Invert the second isomorphism in Lemma~\ref{lem:tuple-B} and
+interchange $x,y$ by the $\mathrm{GL}_2$-action. Write $[\mu,w]$
+for the fixed point class of $t^\mu w$. For $p\in\C[\tfr]$
+and $\nu\in X^*(T)$, \eqref{eq:orbit} gives
+\[
+ p(y)e^{-\nu(x)}\longmapsto \sum_{w\in W}w(p/D)[w\nu,w],
+ \qquad D=\prod_{\alpha>0}\alpha .
+\]
+Form the sum before specialization. The exponentials span the
+polynomials in $x$ on the fiber by nilpotence and Zariski density.
+
+Set the loop rotation parameter $\hbar$ to zero in
+\cite[Lemma~5.2]{BAL}. At $t^\mu w$ a Chern polynomial acts by
+its $w$-translate and $u\in\We$ sends the fixed point class to
+that of $t^\mu wu^{-1}$. Thus translation by $\lambda$ replaces
+$\nu$ by $\nu-\lambda$. For $u\in W$ reindexing gives
+$(p,\nu)\mapsto(\sgn(u)\,up,u\nu)$ since $uD=\sgn(u)D$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gordon}]
+Let $B_1$ be the Procesi bimodule of \cite[(1.2)]{BAL} for
+$G^\vee$ and $\C_{\rm triv}$ the trivial $W$-module at the origin.
+By \cite[Theorem~1.1]{BAL} with $d=1$,
+\[
+ H^{\mathrm{BM}}_\bullet(\Fl)_{\We}
+ \simeq B_1\otimes_{\C[\tfr^2]\rtimes W}\C_{\rm triv}.
+\]
+Indeed the right specialization sets the equivariant parameters
+to zero and takes $\We$-coinvariants. It is unchanged by completion
+\cite[(5.4) and proof of Lemma~7.10]{BAL}.
+
+Since $\Lie T^\vee=\tfr^*$, the left generators $\lambda\in X^*(T)$
+and $v\in\tfr$ act by the logarithm of Springer translation and
+by the Chern class, respectively \cite[\S2.3 and Lemma~2.6]{BAL}.
+By Lemma~\ref{lem:bal-fiber} these multiply by $\lambda(x)$ and
+$(v,y)$. Thus as an ungraded $\C[\tfr^2]\rtimes W$-module the
+right specialization is $\C[\X_0]^G\otimes\sgn$.
+
+Use the surjection between (6.13) and (6.14) in the proof of
+\cite[Proposition~6.6]{BAL}. Take total degree in
+\cite[Remark~3.6]{BAL}, giving the linear generators degree one
+and $\hbar$ degree two. By (6.12) the bimodule in (6.13) has
+associated graded $B_1$. The filtration is bounded below since
+the deformation is graded free over $\C[\hbar]$ and $B_1$ is
+finite over $\C[\tfr^2]^W$ \cite[Proposition~3.1]{BAL}.
+
+Tensoring on the right with the trivial module $L_{1/h}$ in
+degree zero gives $L_c$ for $c=1+1/h$ by (6.14). Let $E$ be
+the quotient filtration. For $b$ of filtration at most $i$ in
+(6.13), write $[b]_i$ for its class modulo filtration $i-1$.
+The surjection is
+\[
+ B_1\otimes_{\C[\tfr^2]\rtimes W}\C_{\rm triv}
+ \twoheadrightarrow\operatorname{gr}_E L_c,\qquad
+ [b]_i\otimes 1\longmapsto [b\otimes 1]_i.
+\]
+The relations $ba\otimes1=0$ for a linear generator $a$ and
+$bw\otimes1=b\otimes1$ for $w\in W$ pass to symbols. The map is
+onto by definition of $E$ and commutes with left multiplication
+by symbols. By \cite[Theorem~1.2]{BAL} and
+Theorem~\ref{thm:gordon-input} both dimensions are
+$(h+1)^{\dim\tfr}$. Hence this is a $\C[\tfr^2]\rtimes W$-module
+isomorphism.
+
+The source is generated by its sign line, corresponding to
+$\C\cdot1\otimes\sgn$. To see its degree, recall that the sign and
+invariant summands of the Procesi bundle are $\cO(1)$ and $\cO$
+\cite[\S\S2.2, 3.3]{BAL}. In \cite[(1.2)]{BAL} the dual of the
+sign summand cancels the twist $\cO(1)$. Thus the left sign part
+of $B_1$ is the left invariant part of the regular bimodule $B_0$
+as a graded right module. Its right specialization is $\C$ in
+degree zero.
+
+Hence $\operatorname{gr}_E L_c$ is generated by its degree-zero
+sign line. Since $E$ is bounded below, $E_{-1}L_c=0$ and
+$E_0L_c=L_c^{\sgn}$. Lifting homogeneous polynomials of degree
+$i$ acting on this line gives
+\[
+ E_iL_c=(\mathsf H_c)_{\le i}L_c^{\sgn}+E_{i-1}L_c
+ \qquad(i\ge 1).
+\]
+Induction gives $E_iL_c=F_iL_c$.
+
+Taking polynomial annihilators now identifies Gordon's quotient
+with $\C[\X_0]^G$ by the identity on $\C[\tfr^2]$, hence with
+both gradings. Proposition~\ref{prop:diagonal-fiber} identifies
+the map from diagonal coinvariants with pullback by normalization.
+The lattice formula follows from \cite[Theorem~1.2]{BAL} since
+the coroot lattice of $G^\vee$ is the root lattice of $G$.
+\end{proof}
+
+\Needspace{9\baselineskip}
+Let $h$ be the Coxeter number. On the zero fiber $\X_0$ of the
+normalization use the degrees $a,b$ in the two Cartan coordinates.
+Take determinants on $\tfr$ and put $\sgn(w)=\det w$.
+
+\begin{corollary}\label{cor:character}
+    For $w\in W$ we have
+    \[
+        \sum_{a,b}q^{a-b}\tr\bigl(w\mid\C[\X_0]_{a,b}^G\bigr)
+        =\sgn(w)\,q^{-\dim(G/B)}\frac{\det(1-q^{h+1}w)}{\det(1-qw)}.
+    \]
+    In particular $\tr(w\mid\C[\X_0]^G)=\sgn(w)(h+1)^{\dim\tfr^w}$.
+\end{corollary}
+
+\begin{proof}
+Use $\operatorname{gr}_F L_{1+1/h}\simeq\C[\X_0]^G\otimes\sgn$ and
+Theorem~\ref{thm:gordon-input}. As $q\to1$ each fixed direction
+contributes $h+1$ to the determinant ratio. Every other eigenvalue
+contributes one.
+\end{proof}
+
+For the spherical part we get
+$\operatorname{gr}_F(L_{1+1/h}^W)\simeq(\C[\X_0]^G)^{\sgn}$.
+Its dimension is the number of $W$-orbits in $Q/(h+1)Q$,
+where $Q$ is the root lattice.
+
+\Needspace{17\baselineskip}
+Let $G$ be simple and simply connected with Coxeter number $h$.
+For $P\supseteq B$ let $I_P$ index the simple Levi roots and $W_P$
+be the Levi Weyl group. For $\ell=\operatorname{ord}(\zeta)$ as
+in Theorem~\ref{thm:hochschild}, take the block $u_P$ of $u_\zeta(\g)$
+containing $L((\ell-1)\sum_{i\in I_P}\omega_i)$, where $\omega_i$
+are the fundamental weights. Write
+$Z(u_P)_{d,b}=H^{d-b}(T^*(G/P),\Omega^{d+b})_b$,
+where $b$ is the weight for scaling the cotangent fibers.
+On the affine Spaltenstein fiber $\,{}^0\Fl^P$ for $G^\vee$
+we take invariants under $\We=X^*(T)\rtimes W$.
+Put $[m]_q=1+q+\cdots+q^{m-1}$. Let $e$ run over the
+exponents of $W_P$ with multiplicities, including
+$\dim\tfr^{W_P}$ additional zeros.
+
+\begin{corollary}\label{cor:par-dim}
+    The graded and ordinary dimensions are
+    \begin{align}
+        \sum_{d,b}q^{d+b}\dim Z(u_P)_{d,b}^G
+        &=\prod_e\frac{[h+1-e]_q}{[e+1]_q},\label{eq:par-molien}\\
+        \dim H^\bullet({}^0\Fl^P)^{\We}
+        &=\dim Z(u_P)^G
+        =\frac1{|W_P|}\sum_{w\in W_P}\sgn(w)(h+1)^{\dim\tfr^w}.\notag
+    \end{align}
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:quantum} the common dimension is the
+multiplicity of the trivial $W_P$-module in $\C[\X_0]^G$.
+Apply Corollary~\ref{cor:character}.
+Put $n=\dim(G/B)$ and $n_P=\dim(G/P)$.
+For the grading use $d+b=n_P-(a-b)$ in \eqref{eq:partial-hodge}.
+The transposition of the two Cartan variables preserves characters.
+Thus the left hand side of \eqref{eq:par-molien} is
+\[
+    \frac{q^{n_P-n}}{|W_P|}
+    \sum_{w\in W_P}
+    \frac{\sgn(w)\det(1-q^{h+1}w)}{\det(1-qw)}.
+\]
+By Solomon's theorem on invariant differential forms \cite{Sol},
+the average with $q^{h+1}$ replaced by $t$ equals
+\[
+    \prod_e\frac{q^e-t}{1-q^{e+1}}.
+\]
+Indeed $\sgn(w)\det(1-tw)=(-t)^{\dim\tfr}\det(1-t^{-1}w^{-1})$.
+Set $t=q^{h+1}$ and use $\sum_e e=n-n_P$. Each zero
+exponent contributes a factor $[h+1]_q$.
+\end{proof}
+
+For $W_P=\langle s_\alpha\rangle$ the dimension is
+$h(h+1)^{\dim\tfr-1}/2$.
+
+\Needspace{12\baselineskip}
+We now sum over all blocks. Keep $G$ simple and simply connected
+with Coxeter number $h$. Write the highest root of the coroot
+system as $\sum_i m_i\alpha_i^\vee$ in simple coroots.
+Let $\zeta$ have odd order $\ell>h$ prime to the Cartan
+determinant, to each $m_i$ and, in type $G_2$, to $3$.
+Let $e$ run over the exponents of $W$ with multiplicities.
+
+\begin{theorem}\label{thm:all-blocks}
+    For the small quantum group $u_\zeta(\g)$ we have
+    \begin{equation}\label{eq:all-dimension}
+        \dim Z(u_\zeta(\g))^G
+        =\frac1{|W|}\prod_e\bigl((h+1)\ell-e\bigr).
+    \end{equation}
+    Each block admits the double loop and affine Spaltenstein
+    fiber descriptions of Theorems~\ref{thm:hochschild}
+    and~\ref{thm:quantum} for some standard parabolic.
+\end{theorem}
+
+\begin{proof}
+Let $Q\subset\Lambda=X^*(T)$ be the root lattice.
+Each $\bar\mu\in\Lambda/\ell\Lambda$ has a lift with the same
+finite stabilizer. Indeed, after conjugation take a lift
+$\mu$ in the closed $\ell$-alcove. Since $Q\cap\ell\Lambda=\ell Q$,
+the stabilizer of $\bar\mu$ is the projection of the stabilizer
+of $\mu$ in $W\ltimes\ell Q$. The latter is generated by reflections
+in the walls containing $\mu$.
+
+Only the top wall needs consideration. On this wall
+$\sum_i m_i\langle\mu,\alpha_i^\vee\rangle=\ell$. The coefficients
+$m_i$ for which $\langle\mu,\alpha_i^\vee\rangle>0$ have greatest
+common divisor one, since it divides $\ell$. Choose integers $c_i$
+supported on these indices with $\sum_i m_ic_i=1$. For the
+fundamental weights $\omega_i$ the lift
+\[
+    \mu-\ell\sum_i c_i\omega_i
+\]
+is fixed by the linear parts of all incident reflections.
+Its stabilizer is therefore precisely $W_{\bar\mu}$.
+Conjugate the new lift into the dominant chamber. It satisfies
+\eqref{eq:block-stabilizers} as a shifted weight. For fixed $P$,
+Section~\ref{sec:hoch} gives the same $G$-algebra $Z(u_P)$ for
+every such block. Hence Corollary~\ref{cor:par-dim} applies to each.
+
+The blocks are indexed by the $W$-orbits of the shifted residues
+$\overline{\lambda+\rho}$. We have just seen that every residue
+fixed by $w$ lifts to $\Lambda^w$. Hence
+$(\Lambda/\ell\Lambda)^w=\Lambda^w/\ell\Lambda^w$ has cardinality
+$\ell^{\dim\tfr^w}$. Summing over orbits and using
+$|W\bar\mu|=|W|/|W_{\bar\mu}|$ gives
+\[
+    \dim Z(u_\zeta(\g))^G
+    =\frac1{|W|}\sum_{w\in W}\sgn(w)((h+1)\ell)^{\dim\tfr^w}.
+\]
+The identity $\sum_w\sgn(w)t^{\dim\tfr^w}=\prod_e(t-e)$
+follows from the same invariant form formula by setting the two
+variables equal to $q$ and $q^t$ and letting $q$ tend to one,
+with the factor $|W|=\prod_e(e+1)$.
+\end{proof}
+
+The coprimality hypothesis matters. For type $F_4$ and any odd
+multiple of three greater than $12$, the exponents are $1,5,7,11$.
+None of the factors $13\ell-e$ is divisible by three, whereas
+$3$ divides $|W|$. Thus the right side of \eqref{eq:all-dimension}
+is not an integer at these orders.
+
+\Needspace{28\baselineskip}
+\section{The Lefschetz action and the two circles}
+
+Let $G$ be simple and simply connected with Coxeter number $h$.
+Let $u_0$ be the principal block of $u_\zeta(\g)$, with
+$\ell=\operatorname{ord}(\zeta)>h$ odd and prime to the Cartan
+determinant and, in type $G_2$, to $3$. Let $\Fl$ be the affine Springer
+fiber for $G^\vee$ at $ts$, with $s\in\Lie T^\vee$ regular.
+Put $\We=X^*(T)\rtimes W$.
+
+At a fixed point $t^\mu w$, write $c_{\mu,w}$ for the value of an
+equivariant lift. For $v\in W$, right translation
+$(v\cdot c)_{\mu,w}=c_{\mu,wv}$ preserves the root congruences
+and commutes with the left $\We$-action. Transport this $W$-action
+to the invariant center by the algebra isomorphism
+$\Theta_B\colon H^\bullet(\Fl)^{\We}\to Z(u_0)^G$
+of Theorem~\ref{thm:quantum}.
+In type $A$ see also \cite[Corollary~5.1]{HLQ}.
+
+Let $\theta$ be the tautological one-form on $T^*(G/B)$.
+Let $\sigma\in H^2(\Fl)^{\We}$ have equivariant values $\mu(x)$
+at $t^\mu w$, where $x$ is the equivariant variable
+(Example~\ref{ex:images}).
+
+Put $\sgn=\det_{\tfr}$. On the zero fiber $\X_0$ of the
+normalization use the $\mathfrak{sl}_2$-action by polarization
+in the two Cartan coordinates. On the simple quotient $L_{1+1/h}$
+of the polynomial representation use the Cherednik triple.
+
+\begin{theorem}\label{thm:lef}
+    The $W$-action on $Z(u_0)^G$ preserves products and extends
+    the usual action on the pullback of $H^\bullet(G/B)$ to
+    $T^*(G/B)$. We have $\Theta_B(\sigma)=-d\theta$.
+    With multiplication by $\sigma$ and $-d\theta$ as the respective
+    raising operators, we have isomorphisms of
+    $W\times\mathfrak{sl}_2$-modules
+    \[
+        H^\bullet(\Fl)^{\We}\xrightarrow[\Theta_B]{\ \sim\ } Z(u_0)^G
+        \simeq\sgn\otimes\bigl(\C[\X_0]^G\bigr)^*\simeq L_{1+1/h}^*.
+    \]
+\end{theorem}
+
+\begin{proof}
+By Example~\ref{ex:images} we have $\Theta_B(\sigma)=-d\theta$.
+Recall that $c|_\nu$ is the flag class obtained from an
+equivariant lift at $(w\nu,w)$, $w\in W$. Right translation gives
+$(v\cdot c)|_\nu=v(c|_{v^{-1}\nu})$.
+For the projection $\pi\colon T^*(G/B)\to G/B$ we have
+$(\pi^*p)|_\nu=p$. Hence $v\pi^*p=\pi^*(vp)$ by \eqref{eq:restriction}.
+Write $\langle q,c\rangle=\langle q,\Theta_B(c)\rangle$
+for $q\in\C[\X_0]^G$ and $c\in H^\bullet(\Fl)^{\We}$.
+The pairing \eqref{eq:exp} transforms by $\sgn$ since
+$\tr_{G/B}(vp)=\sgn(v)\tr_{G/B}(p)$. Moreover
+\[
+    \langle q,\sigma c\rangle
+    =-\langle (x\cdot\partial_y)q,c\rangle.
+\]
+Indeed for $q=p(x)e^{-\nu(y)}$ both sides equal
+$\tr_{G/B}(p\,\nu\,c|_\nu)$.
+
+Put $n=\dim(G/B)$. In cotangent coordinates $(z^i,p_i)$ the
+commutator of multiplication by $-d\theta$ with
+$-\sum_i\partial_{dz^i}\partial_{dp_i}$ acts on $j$-forms by $j-n$.
+This is the Lefschetz triple of Lachowska and Qi
+\cite[Theorem~4.3]{LQ1} with both signs reversed.
+It commutes with $G$ and preserves the cohomological degree
+$d-b$ in \eqref{eq:center}. Its weight $d+b-n$ is opposite to
+the weight $(n-d)-b$ on the dual piece. Thus the pairing
+intertwines the raising and weight operators with their contragredients. It also intertwines the
+lowering operators. Indeed their difference after transport
+would be killed by the raising operator and have weight $-2$
+in the endomorphism space. No finite-dimensional
+$\mathfrak{sl}_2$-module has such a nonzero vector.
+
+Finally $-(x,x)/2$ and $(y,y)/2$ in $\mathsf H_{1+1/h}$ act by commutators
+on the generators as $x\cdot\partial_y$ and $y\cdot\partial_x$
+\cite[\S\S2.1--2.3]{Go}. The triple commutes with $W$, hence kills
+the sign line of $L_{1+1/h}$. Thus it preserves Gordon's filtration
+and acts by polarization on
+$\operatorname{gr}_F L_{1+1/h}\simeq\sgn\otimes\C[\X_0]^G$.
+Complete reducibility gives the last isomorphism noncanonically.
+\end{proof}
+
+\Needspace{17\baselineskip}
+Let $Q$ be the root lattice, $h$ the Coxeter number and $n=\dim(G/B)$.
+In the principal block center write
+$Z(u_0)_{d,b}=H^{d-b}(T^*(G/B),\Omega^{d+b})_b$,
+where $b$ is the weight under fiber dilation. On the affine
+Springer fiber $\Fl$ for $G^\vee$ let $\sigma$ have equivariant
+values $\mu(x)$ at $t^\mu w$. Put $\We=X^*(T)\rtimes W$.
+
+\begin{corollary}\label{cor:lefchar}
+    For right translation, $Z(u_0)^G\simeq\C[Q/(h+1)Q]$
+    as $W$-modules. For $w\in W$ we have
+    \[
+        \sum_{d,b}q^{d+b}\tr(w\mid Z(u_0)_{d,b}^G)
+        =\frac{\det_{\tfr}(1-q^{h+1}w)}{\det_{\tfr}(1-qw)}.
+    \]
+    For $j\ge0$ the number of Jordan blocks of size $j+1$ for
+    multiplication by $\sigma$ on $H^\bullet(\Fl)^{\We}$ is the
+    coefficient of $q^{n-j}$ in
+    \[
+        (1-q^2)(1+q+\cdots+q^h)^{\operatorname{rk}G}.
+    \]
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:gordon} and Corollary~\ref{cor:character}
+to the dual with the sign twist. The summand $Z(u_0)_{d,b}^G$
+pairs with $\C[\X_0]^G_{n-d,b}$ and $2n=h\operatorname{rk}G$.
+Each copy of $\Sym^j\C^2$ gives one block of size $j+1$. At $w=1$
+subtract the multiplicity of weight $-j-2$ from that of weight $-j$.
+\end{proof}
+
+For $d+b\le n$ the opposite weights in the full center give
+the Lefschetz isomorphism
+\[
+    (d\theta)^{n-d-b}\colon Z(u_0)_{d,b}\xrightarrow{\ \sim\ } Z(u_0)_{n-b,n-d}.
+\]
+On each diagonal of fixed $d-b$ the multiplicities of any simple
+$G$-module are symmetric and unimodal. On $G$-invariants
+the dual isomorphisms read
+\[
+    (x\cdot\partial_y)^{b-a}\colon\C[\X_0]^G_{a,b}
+    \xrightarrow{\ \sim\ }\C[\X_0]^G_{b,a}\qquad(a\le b).
+\]
+
+Restriction to the two coordinate circles gives
+\[
+    \Map(S^1,G/B)\longleftarrow\Map(S^1\times S^1,G/B)
+                            \longrightarrow\Map(S^1,G/B).
+\]
+The projections $S^1\times S^1\to S^1$ give sections.
+On degree-zero functions we get
+\begin{equation}\label{eq:axes}
+    H^\bullet(G/B)\longrightarrow\C[\X_0]\longleftarrow H^\bullet(G/B),
+    \qquad p\longmapsto p(x),\quad p\longmapsto p(y)
+\end{equation}
+by Lemma~\ref{lem:frames}. The retractions keep the terms of bidegree
+$(a,0)$ and $(0,b)$, respectively. On Cartan polynomials they set
+$y=0$ and $x=0$. The two copies meet in the constants.
+
+\Needspace{27\baselineskip}
+Put $n=\dim(G/B)$. The principal center summand
+$Z(u_0)_{d,b}=H^{d-b}(T^*(G/B),\Omega^{d+b})_b$ of fiber weight
+$b$ is dual to $\C[\X_0]_{n-d,b}$.
+For $c\in H^\bullet(\Fl)^{\We}$ on the affine Springer fiber
+of $G^\vee$, with $\We=X^*(T)\rtimes W$, let $c|_\nu$ be the
+flag class obtained by evaluating an equivariant lift at
+$t^{w\nu}w$ for all $w\in W$ and then passing to ordinary flag
+cohomology. Bidegree $(d,b)$ means that $c$ has degree $2d$
+and $c|_\nu$ is homogeneous of degree $b$ in the weight $\nu$.
+
+For the tautological one-form $\theta$ on $T^*(G/B)$ and
+cotangent coordinates $(z^i,p_i)$ normalize the symplectic star by
+\[
+    \eta\wedge\star\xi=\langle\eta,\xi\rangle_{d\theta}
+    \frac{(d\theta)^n}{n!},\qquad
+    \langle dp_i,dz^k\rangle_{d\theta}=\delta_i^k,
+\]
+where the pairing on exterior powers is given by determinants.
+
+Let $S$ denote the transpose of circle exchange under Serre
+duality on the center and the fixed point pairing on affine
+Springer cohomology. Write
+$\Theta_B\colon H^\bullet(\Fl)^{\We}\to Z(u_0)^G$
+for the algebra isomorphism of Theorem~\ref{thm:quantum}.
+View $\mu,\nu\in X^*(T)$ as degree-two flag classes and write
+$\tr_{G/B}$ for integration over $G/B$.
+
+\begin{theorem}\label{thm:exchange}
+    The involution $S$ commutes with $\Theta_B$. On $Z(u_0)$ it is
+    \begin{equation}\label{eq:star}
+        S=(-1)^{\binom{d-b}{2}}\star\colon
+        Z(u_0)_{d,b}\xrightarrow{\ \sim\ }Z(u_0)_{n-b,n-d}.
+    \end{equation}
+    For $c\in H^\bullet(\Fl)^{\We}$, $Sc$ is characterized by
+    \begin{equation}\label{eq:transpose}
+        \tr_{G/B}\bigl(e^{-\mu}(Sc)|_\nu\bigr)
+        =\tr_{G/B}\bigl(e^{-\nu}c|_\mu\bigr)
+        \qquad(\mu,\nu\in X^*(T)).
+    \end{equation}
+    On both spaces $S$ fixes $d-b$, sends $d+b$ to $2n-d-b$
+    and interchanges the Lefschetz raising and lowering operators.
+\end{theorem}
+
+\begin{proof}
+On forms of degree $d+b$ and weight $b$ the star gives degree
+$2n-d-b$ and weight $n-d$. The signed star in \eqref{eq:star}
+acts separately on each Darboux pair. In the determinant pairing
+each pair of odd factors contributes a minus sign from reordering.
+The cross terms in $\binom{d-b}{2}$ cancel these signs since
+$d-b$ has the parity of the form degree. More explicitly, on
+$p^m dp_J\wedge dz^I$ we have $d+b=|I|+|J|$ and $b=|m|+|J|$.
+Thus
+\[
+    \binom{d-b}{2}\equiv\binom{d+b}{2}+|m|+|J|\pmod 2.
+\]
+Each $p_i$ contributes a minus sign. On each exterior factor the rule is
+\[
+    1\longleftrightarrow dp_i\wedge dz^i,\qquad
+    dz^i\longmapsto dz^i,\qquad dp_i\longmapsto-dp_i.
+\]
+Thus it fixes the horizontal top coefficient along the zero section,
+interchanges $dz^i\wedge$ and $\partial_{dp_i}$ and negates
+$\partial_{p_i}$. By Lemma~\ref{lem:pairing} this is precisely the
+transpose of $d_1\leftrightarrow d_2$, $d_1d_2\mapsto-d_1d_2$.
+The same calculation interchanges multiplication by $-d\theta$
+and $-\sum_i\partial_{dz^i}\partial_{dp_i}$.
+
+Exchanging $x,y$ in $e^{-\mu(x)-\nu(y)}$ gives \eqref{eq:transpose}
+by \eqref{eq:exp}. These exponentials span $\C[\X_0]^G$ by
+Corollary~\ref{prop:restriction} and Zariski density.
+Now apply Theorem~\ref{thm:lef}.
+\end{proof}
+
+\Needspace{18\baselineskip}
+Let $P\supseteq B$ be parabolic and put $n_P=\dim(G/P)$.
+Normalize $\star$ on $T^*(G/P)$ as above, with symplectic form
+$d\theta$ and volume $(d\theta)^{n_P}/n_P!$. Subscripts denote
+weights under fiber dilation. For the small quantum group block
+$u_P$ with shifted stabilizer the Levi Weyl group $W_P$, write
+$Z(u_P)_{d,b}=H^{d-b}(T^*(G/P),\Omega^{d+b})_b$.
+
+For $a,b,k\ge0$ take the summand of circle degrees $(a,b)$ in
+$H^{-k}(\Map(S^1\times S^1,G/P),\cO)$.
+Use $\binom{m}{2}=m(m-1)/2$ for all $m\in\Z$.
+
+\begin{corollary}
+    Under Serre duality the transpose of circle exchange is
+    \[
+       \begin{aligned}
+       (-1)^{\binom{n_P-a-b}{2}}\star\colon
+           &H^{n_P-a-b+k}(T^*(G/P),\Omega^{n_P-a+b})_b\\
+       {}\xrightarrow{\ \sim\ }{}&
+        H^{n_P-a-b+k}(T^*(G/P),\Omega^{n_P-b+a})_a.
+       \end{aligned}
+    \]
+    For $k=0$ and $d=n_P-a$ it sends $Z(u_P)_{d,b}$ to
+    $Z(u_P)_{n_P-b,n_P-d}$ and preserves $G$-invariants.
+\end{corollary}
+
+\begin{proof}
+Apply the calculation in $n_P$ Darboux pairs.
+The two operators have the same total number $a+b$ of
+differentials, so their \cech{} signs agree. The symplectic form is
+$G$-invariant.
+\end{proof}
+
+To describe the two axes in \eqref{eq:axes} on the affine
+Springer fiber, consider the closed embedding of constant flags
+\[
+    G^\vee/B^\vee\lhook\joinrel\longrightarrow\Fl,\qquad
+    gB^\vee\longmapsto g\operatorname{ev}_0^{-1}(B^\vee).
+\]
+Here $\operatorname{ev}_0$ is evaluation at zero and
+$\Ad_{g^{-1}}(ts)$ vanishes modulo $t$. Use the invariant form
+and Borel's presentation to identify the flag cohomologies of
+$G$ and $G^\vee$. For a flag class $p$ let $a_p$ have
+equivariant values $wp$ at $t^\mu w$, using a polynomial
+representative of $p$. These values satisfy \eqref{eq:gkm} and
+positive-degree invariant polynomials give base classes.
+Thus restriction to the fixed points $t^{w\nu}w$, $w\in W$,
+gives the flag class $a_p|_\nu=p$ for every weight $\nu$.
+
+Under the isomorphism $\Theta_B$ with the invariant principal
+center, $a_p$ corresponds to $\pi^*p$ for the projection
+$\pi\colon T^*(G/B)\to G/B$. The class $\sigma$ with values
+$\mu(x)$ at $t^\mu w$ corresponds to $-d\theta$ for the
+tautological one-form $\theta$.
+
+Write $S$ for the transpose of circle exchange and $c|_0$ for
+restriction of $c\in H^\bullet(\Fl)^{\We}$ to constant flags,
+where $\We=X^*(T)\rtimes W$. Let $p\in H^{2d}(G^\vee/B^\vee)$
+and put $n=\dim(G/B)$.
+
+\begin{proposition}\label{prop:topflags}
+    Under flag duality the transposes of $p\mapsto p(x)$ and
+    $p\mapsto p(y)$ are $c\mapsto c|_0$ and $c\mapsto(Sc)|_0$,
+    respectively. On the center these are pullback by the zero
+    section and the same pullback after $S$. The retractions
+    setting $y=0$ and $x=0$ transpose to $p\mapsto a_p$
+    and $p\mapsto S(a_p)$, where
+    \begin{equation}\label{eq:topflags}
+        S(a_p)=a_p\frac{(-\sigma)^{n-d}}{(n-d)!},
+        \qquad
+        S(\pi^*p)=\pi^*p\,\frac{(d\theta)^{n-d}}{(n-d)!}.
+    \end{equation}
+    Thus $p\mapsto S(a_p)$ identifies $H^\bullet(G^\vee/B^\vee)$
+    with $H^{2n}(\Fl)^{\We}$ as regular $W$-modules.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:exp}, $\langle p(x),c\rangle=\tr_{G/B}(p\,c|_0)$ and
+$\langle f,a_p\rangle=\tr_{G/B}(f(x,0)p)$. Apply \eqref{eq:serre}
+on the center and exchange $x,y$ for the second axis, dual to
+degree $2n$. On a horizontal $d$-form, $S$ inserts
+$dp_i\wedge dz^i$ at each missing index. This gives
+\eqref{eq:topflags} by Theorem~\ref{thm:lef}. The Weyl action
+commutes with exchange by the same theorem.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\section{Nonnormality of the isospectral commuting variety}\label{sec:normality}
+
+Let $G$ be simple. Write $\X$ for the reduced isospectral
+commuting variety and $\Xn$ for its normalization. Recall that
+$\X_0$ is the scheme-theoretic fiber of $\Xn$ over $(0,0)\in\g^2$.
+The two circles map $H^\bullet(G/B)$ to $\C[\X_0]$ by
+$p\mapsto p(x),p(y)$ in the ordered Cartan coordinates.
+For $u_\zeta(\g)$ take the simply connected form of $G$ with
+maximal torus $T$ and Coxeter number $h$. Let $u_0$ be the principal
+block, with $\ell=\operatorname{ord}(\zeta)>h$ odd and prime to the
+Cartan determinant and, in type $G_2$, to $3$.
+
+\begin{lemma}\label{lem:normal-center}
+The two circle images generate $\C[\X_0]$ if and only if $\X$
+is normal. Equivalently,
+\[
+ \X\text{ is normal}\iff \C[\X_0]=\C[\X_0]^G
+ \iff Z(u_0)=Z(u_0)^G\iff Z(u_0)^T=Z(u_0)^G.
+\]
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:diagonal-fiber} the image of
+$\C[\X\times_{\g^2}\{(0,0)\}]$ in $\C[\X_0]$ is the algebra
+$\C[\X_0]^G$ generated by $x,y$. If $\X$ is normal this map is
+surjective. Conversely, surjectivity gives
+\[
+ \C[\Xn]=\C[\X]+(X_1,X_2)\C[\Xn].
+\]
+Apply graded Nakayama to the finite graded $\C[\X]$-module
+$\C[\Xn]/\C[\X]$.
+
+By Theorem~\ref{thm:hochschild} the principal center is dual to
+$\C[\X_0]$ as a $G$-module. The center of $G$ acts trivially on
+$\X$, hence on its normalization. Every simple constituent thus
+has highest weight in the root lattice and contains weight zero.
+Indeed a dominant weight in the root lattice is a nonnegative
+integral combination of simple roots. At each nonzero weight of
+this form some simple root with positive coefficient pairs
+positively with the weight. Subtract it using the root string
+and continue. Thus every nontrivial constituent contributes to
+$Z(u_0)^T/Z(u_0)^G$.
+\end{proof}
+
+\Needspace{12\baselineskip}
+For the principal block $u_0$ take the simply connected form of
+$G$ with maximal torus $T$ and Coxeter number $h$. As above the
+order $\ell>h$ is odd and prime to the Cartan determinant
+and, in type $G_2$, to $3$.
+
+\begin{theorem}\label{thm:normality}
+    If $G$ is simple of type other than $A$, its isospectral
+    commuting variety $\X$ is nonnormal and
+    \[
+        \dim Z(u_0)^T>\dim Z(u_0)^G=(h+1)^{\operatorname{rk}G}.
+    \]
+\end{theorem}
+
+Write $\X_G$ for the isospectral commuting variety of $G$.
+For $s\in\tfr$ put $L=Z_G(s)$.
+
+\begin{lemma}\label{lem:levi}
+    If $\X_G$ is normal at $(s,0,s,0)$, then $\X_{[L,L]}$
+    is normal.
+\end{lemma}
+
+\begin{proof}
+Throughout the proof restrict $a\in\Lie L$ to the open set where
+$\operatorname{ad}(a)$ is invertible on $\g/\Lie L$.
+On this open set $G\times^L\Lie L\to\g$ is \'etale.
+Indeed its differential at $[1,a]$ sends $(u,b)$ to $[u,a]+b$,
+which is an isomorphism by the invertibility assumption.
+
+With the same restriction on $X_1$, the conjugation map
+\[
+ G\times(\X_G\times_{\g,X_1}\Lie L)\longrightarrow\X_G
+\]
+is smooth. It factors through the $L$-torsor and the base change
+of the \'etale map above. Thus the indicated open part of
+$\X_G\times_{\g,X_1}\Lie L$ is reduced. Since smooth maps are open,
+the locus where $X_1$ is regular semisimple is dense in it.
+Commutation forces $X_2\in\Lie L$. Write $W_L$ for the Weyl group
+of $L$. Simultaneous diagonalization in $L$ on the dense open set
+gives a decomposition into the closed subschemes
+\[
+    \{(a,b,x,y)\mid a\in\Lie L,\quad
+                 (a,b,wx,wy)\in\X_L\},
+    \qquad w\in W_L\backslash W.
+\]
+
+These subschemes are disjoint. An intersection for $w,w^\prime$ implies
+$W_Lwx=W_Lw'x$ by the Levi adjoint quotient.
+The determinant of $\operatorname{ad}(a)$ on $\g/\Lie L$
+does not vanish. Hence every root vanishing on $wx$ belongs to $L$.
+It follows that $\operatorname{Stab}_W(wx)\subseteq W_L$.
+Indeed a general real linear combination of the real and
+imaginary parts of $wx$ has the same stabilizer. Apply the
+description of the stabilizer of a point in a closed chamber.
+Thus $W_Lw=W_Lw'$.
+
+Normality pulls back under conjugation and descends under
+projection from the product with $G$. In the component indexed by $W_L$ the germ
+at $(s,0,s,0)$ is the product of the germ of $\X_{[L,L]}$ at
+zero and a smooth factor $\mathfrak z(\Lie L)^2$. Thus
+$\X_{[L,L]}$ is normal at zero. Its nonnormal locus is closed
+and stable under dilation, hence empty.
+\end{proof}
+
+\Needspace{10\baselineskip}
+For $G$ simple with two root lengths let $\theta_s$ be the highest
+short root and $V=V(\theta_s)$ the little adjoint representation.
+
+\begin{theorem}[{Panyushev \cite[Proposition~2.2 and its proof]{Pa}}]\label{thm:little}
+The nonzero weights of $V$ are the short roots, each with
+multiplicity one. The dimension of $V^T$ is the number of
+short simple roots.
+\end{theorem}
+
+Recall that $\X_0$ is the zero fiber of the normalization of
+the isospectral commuting variety.
+
+\begin{lemma}\label{lem:little-fiber}
+In types $B_2$ and $G_2$ the module $V$ occurs in $\C[\X_0]_{1,1}$.
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:little},
+$V^T=\C v$ and $e_\alpha^2v=0$ for each root vector $e_\alpha$.
+The long root subgroups fix $v$.
+In type $B_2$ the module $V$ is the five-dimensional vector
+representation of $\mathrm{SO}_5$.
+In linear coordinates on $\tfr$ the map
+\[
+    (x,y)\longmapsto \det(x,y)\,v=(x_1y_2-x_2y_1)v
+\]
+satisfies \eqref{eq:covariants} since it vanishes on each
+$(\ker\alpha)^2$ and $e_\alpha^2v=0$. Long reflections fix
+$v$ and negate the map. If the map were a sum of contractions,
+we could alternate over the subgroup generated by the long
+reflections. Each linear covariant in the sum would then change
+sign under every long reflection. On $(\ker\alpha)^2$ its
+values are fixed by the root $\mathrm{SL}_2$, so it vanishes
+there for every long root $\alpha$. Two distinct such subspaces
+span $\tfr^2$. Thus all the linear covariants vanish. By
+Proposition~\ref{prop:covariants} the map gives a nontrivial
+$G$-summand in the fiber.
+
+This summand is isomorphic to $V$, since the highest weight
+of the dual is again the unique dominant short root.
+\end{proof}
+
+\begin{lemma}\label{lem:d4-fiber}
+In type $D_4$ the adjoint module occurs in $\C[\X_0]_{2,2}$,
+where $\X_0$ is the zero fiber of the normalized isospectral
+commuting variety.
+\end{lemma}
+
+\begin{proof}
+Use the standard coordinates for the roots $\pm e_i\pm e_j$.
+By Proposition~\ref{prop:covariants} an adjoint covariant is a
+polynomial map $\tfr^2\to\tfr$ taking $(\ker\alpha)^2$ into
+$\ker\alpha$ for every root $\alpha$.
+For $1\le l\le4$ define a quartic map $F^l\colon\tfr^2\to\tfr$.
+For $\{i,j,k,l\}=\{1,2,3,4\}$ put
+\begin{equation}\label{eq:quartic}
+ \begin{aligned}
+    F^l_l&=0,\\
+    F^l_i&=(x_i y_j-x_j y_i)(x_i y_k-x_k y_i)-(x_l y_j-x_j y_l)(x_l y_k-x_k y_l).
+ \end{aligned}
+\end{equation}
+On $(x_i,y_i)=\pm (x_j,y_j)$ we have $F^l_i=\pm F^l_j$, and on $(x_i,y_i)=\pm (x_l,y_l)$
+we have $F^l_i=0$. Thus $F^l$ is an adjoint covariant by
+Proposition~\ref{prop:covariants}.
+
+At least one of the four covariants survives in the fiber.
+Every relation among adjoint covariants has the form $Ax+By$, where the polynomial matrices $A,B$
+commute with each reflection on its wall.
+Indeed the $\g\otimes\g$-valued covariants in
+Proposition~\ref{prop:covariants} are fixed on the wall by
+the corresponding root $\mathrm{SL}_2$. Project to
+$\tfr\otimes\tfr$ and use the reflection in this subgroup.
+The space of all such $Ax+By$ is a $\C[\tfr^2]$-submodule stable
+under all signed permutations. We work modulo this larger space.
+
+Fix $i$. Alternating $F^jx_ky_l$ over the remaining three
+indices gives
+\[
+ F^j(x_k y_l-x_l y_k)+F^k(x_l y_j-x_j y_l)+F^l(x_j y_k-x_k y_j).
+\]
+We claim that this vector is nonzero modulo the relations.
+At $(x_i,y_i)=(0,0)$ its $i$th component is
+\[
+ 3(x_j y_k-x_k y_j)(x_k y_l-x_l y_k)(x_l y_j-x_j y_l).
+\]
+Suppose the alternating vector is $Ax+By$.
+Take $A,B$ homogeneous of degree five. Under sign changes
+$(x_m,y_m)\mapsto(\epsilon_m x_m,\epsilon_m y_m)$ the map
+$F^j$ has character $\prod_{m\ne j}\epsilon_m$. By projection
+we may take both matrices alternating in $j,k,l$ and of character
+$\epsilon\mapsto\epsilon_i$ under sign changes acting on the
+variables and by conjugation on the values.
+
+At $(x_i,y_i)=0$ the entry $A_{ij}$ is odd in $(x_j,y_j)$ and even in $(x_k,y_k),(x_l,y_l)$.
+It vanishes if $(x_k,y_k)=0$, since $A$ commutes there with both signed
+interchanges of $i,k$. Likewise for $(x_l,y_l)=0$. Thus the three degrees are $1,2,2$. At $(x_j,y_j)=(x_k,y_k)$ commutation gives
+$A_{ij}=A_{ik}$ and alternation gives $A_{ij}=-A_{ik}$.
+It vanishes also at $(x_j,y_j)=(x_l,y_l)$. Two general vectors span $\C^2$,
+so $A_{ij}=0$. The same applies to every off-diagonal entry in
+row $i$ of both matrices. This proves the claim.
+
+Since the relations form a module, some $F^j$ survives.
+Apply Proposition~\ref{prop:covariants} and the self-duality of
+the adjoint representation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:normality}]
+Lemmas~\ref{lem:little-fiber} and~\ref{lem:d4-fiber} give
+nontrivial $G$-summands in types $B_2,G_2,D_4$. Apply
+Lemma~\ref{lem:normal-center}. Every other irreducible Dynkin
+diagram outside type $A$ contains one of these as a Levi
+subdiagram. Lemma~\ref{lem:levi} gives nonnormality in general.
+The dimension assertion follows from Lemma~\ref{lem:normal-center}
+and Theorem~\ref{thm:gordon}.
+\end{proof}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+{\small
+
+\begin{thebibliography}{BFPRW}
+\raggedright
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+
+\bibitem[BAL]{BAL}
+P.~Boixeda Alvarez and I.~Losev,
+\href{https://doi.org/10.1215/00127094-2023-0027}
+    {\emph{Affine Springer fibers, Procesi bundles, and Cherednik algebras}},
+with an appendix by P.~Boixeda Alvarez, I.~Losev, and O.~Kivinen,
+Duke Math. J. 173 (2024), 807--872.
+Numbering as in \href{https://arxiv.org/abs/2104.09543v1}{arXiv:2104.09543v1}.
+
+\bibitem[BBASV]{BBASV}
+R.~Bezrukavnikov, P.~Boixeda Alvarez, P.~Shan, and E.~Vasserot,
+\href{https://doi.org/10.1017/S1474748026102011}
+    {\emph{A geometric realization of the centre of the small quantum group}},
+J. Inst. Math. Jussieu 26 (2027), 71--136.
+
+\bibitem[BFPRW]{BFPRW}
+Y.~Berest, G.~Felder, S.~Patotski, A.~C.~Ramadoss, and T.~Willwacher,
+\href{https://doi.org/10.4171/JEMS/729}
+    {\emph{Representation homology, Lie algebra cohomology and
+    the derived Harish-Chandra homomorphism}},
+J. Eur. Math. Soc. 19 (2017), 2811--2893.
+
+\bibitem[BFN]{BFN}
+D.~Ben-Zvi, J.~Francis, and D.~Nadler,
+\href{https://arxiv.org/abs/0805.0157}
+    {\emph{Integral transforms and Drinfeld centers in derived algebraic geometry}},
+J. Amer. Math. Soc. 23 (2010), 909--966.
+
+\bibitem[BG]{BG}
+K.~A.~Brown and I.~Gordon,
+\href{https://arxiv.org/abs/math/9911234}
+    {\emph{The ramification of centres: Lie algebras in positive characteristic and quantised enveloping algebras}},
+Math. Z. 238 (2001), 733--779.
+
+\bibitem[BL]{BL}
+R.~Bezrukavnikov and A.~Lachowska,
+\href{https://doi.org/10.1090/conm/433/08322}
+    {\emph{The small quantum group and the Springer resolution}},
+Contemp. Math. 433 (2007), 89--101.
+
+\bibitem[BN]{BN}
+D.~Ben-Zvi and D.~Nadler,
+\href{https://doi.org/10.1112/jtopol/jts007}
+    {\emph{Loop spaces and connections}},
+J. Topol. 5 (2012), 377--430.
+
+\bibitem[Bor]{Bo}
+A.~Borel,
+\href{https://doi.org/10.2307/1969728}
+    {\emph{Sur la cohomologie des espaces fibr\'es principaux et des espaces homog\`enes de groupes de Lie compacts}},
+Ann. of Math. (2) 57 (1953), 115--207.
+
+\bibitem[BZ]{BZ}
+K.~A.~Brown and J.~J.~Zhang,
+\href{https://arxiv.org/abs/math/0603732}
+    {\emph{Dualising complexes and twisted Hochschild (co)homology for Noetherian Hopf algebras}},
+J. Algebra 320 (2008), 1814--1850.
+
+\bibitem[CVdB]{CVdB}
+D.~Calaque and M.~Van den Bergh,
+\href{https://doi.org/10.1016/j.aim.2010.01.012}
+    {\emph{Hochschild cohomology and Atiyah classes}},
+Adv. Math. 224 (2010), 1839--1889.
+
+\bibitem[DK]{DK}
+C.~De Concini and V.~G.~Kac,
+\href{https://math.mit.edu/~kac/not-easily-available/representations.pdf}
+    {\emph{Representations of quantum groups at roots of $1$}},
+Progr. Math. 92, Birkh\"auser, 1990, 471--506.
+
+\bibitem[DT]{DT}
+G.~Dhillon and J.~Taylor,
+\href{https://arxiv.org/abs/2501.14157v2}
+    {\emph{Tame local Betti Langlands}},
+arXiv:2501.14157v2 (2025).
+
+\bibitem[Gin]{Gi}
+V.~Ginzburg,
+\href{https://doi.org/10.1215/00127094-1699392}
+    {\emph{Isospectral commuting variety, the Harish-Chandra $D$-module, and principal nilpotent pairs}},
+Duke Math. J. 161 (2012), 2023--2111.
+
+\bibitem[Gor]{Go}
+I.~Gordon,
+\href{https://doi.org/10.1007/s00222-003-0296-5}
+    {\emph{On the quotient ring by diagonal invariants}},
+Invent. Math. 153 (2003), 503--518.
+
+\bibitem[Hem]{He}
+N.~Hemelsoet,
+\href{https://arxiv.org/abs/2210.02111}
+    {\emph{Twisted equivariant HKR theorem for torus action and the small quantum group}},
+arXiv:2210.02111 (2022).
+
+\bibitem[HLQ]{HLQ}
+N.~Hemelsoet, A.~Lachowska, and Y.~Qi,
+\href{https://arxiv.org/abs/2612.22500v1}
+    {\emph{On the principal block center of $u_q(\mathfrak{sl}_m)$ and diagonal coinvariants}},
+arXiv:2612.22500v1 (2026).
+
+\bibitem[HLQ2]{HLQs}
+N.~Hemelsoet, A.~Lachowska, and Y.~Qi,
+\href{https://arxiv.org/abs/2612.35117v1}
+    {\emph{On the singular block center of $u_q(\mathfrak{sl}_m)$ and diagonal coinvariants}},
+arXiv:2612.35117v1 (2026).
+
+\bibitem[J]{J}
+A.~Joseph,
+\emph{On a Harish-Chandra homomorphism},
+C. R. Acad. Sci. Paris S\'er. I Math. 324 (1997), 759--764.
+
+\bibitem[KS]{KS}
+D.~Kochan and P.~\v Severa,
+\href{https://arxiv.org/abs/math/0307303}
+    {\emph{Differential gorms, differential worms}},
+arXiv:math/0307303 (2003).
+
+\bibitem[LNY]{LNY}
+P.~Li, D.~Nadler, and Z.~Yun,
+\href{https://doi.org/10.4007/annals.2024.200.2.5}
+    {\emph{Functions on the commuting stack via Langlands duality}},
+Ann. of Math. (2) 200 (2024), 609--748.
+Numbering as in \href{https://arxiv.org/abs/2301.02618v3}{arXiv:2301.02618v3}.
+
+\bibitem[LQ1]{LQ1}
+A.~Lachowska and Y.~Qi,
+\href{https://doi.org/10.1093/imrn/rnx062}
+    {\emph{The center of small quantum groups I: the principal block in type A}},
+Int. Math. Res. Not. IMRN (2018), no.~20, 6349--6405.
+
+\bibitem[LQ2]{LQ2}
+A.~Lachowska and Y.~Qi,
+\href{https://doi.org/10.1112/plms.12193}
+    {\emph{The center of small quantum groups II: singular blocks}},
+Proc. Lond. Math. Soc. (3) 118 (2019), 513--544.
+
+\bibitem[LQ3]{LQ}
+A.~Lachowska and Y.~Qi,
+\href{https://doi.org/10.1007/s00029-021-00686-7}
+    {\emph{Remarks on the derived center of small quantum groups}},
+Selecta Math. (N.S.) 27 (2021), Paper No.~68.
+
+\bibitem[Lur]{Lu}
+J.~Lurie,
+\href{https://www.math.ias.edu/~lurie/papers/HA.pdf}
+    {\emph{Higher Algebra}}, September 2017.
+
+\bibitem[Pan]{Pa}
+D.~Panyushev,
+\href{https://doi.org/10.5802/jolt.692}
+    {\emph{Invariant theory of little adjoint modules}},
+J. Lie Theory 22 (2012), 803--816.
+
+\bibitem[Sol]{Sol}
+L.~Solomon,
+\href{https://doi.org/10.1017/S0027763000011028}
+    {\emph{Invariants of finite reflection groups}},
+Nagoya Math. J. 22 (1963), 57--64.
+
+\bibitem[Stacks]{Stacks}
+The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/}{\emph{The Stacks Project}}.
+
+\bibitem[St]{St}
+R.~Steinberg,
+\href{https://www.numdam.org/item/PMIHES_1965__25__49_0/}
+    {\emph{Regular elements of semi-simple algebraic groups}},
+Publ. Math. Inst. Hautes \'Etudes Sci. 25 (1965), 49--80.
+
+\bibitem[SY]{SY}
+J.~Sempliner and X.~Yang,
+\href{https://arxiv.org/abs/2609.27360}
+    {\emph{On the normality of the commuting scheme}},
+arXiv:2609.27360 (2026).
+
+\bibitem[Tan1]{Tm}
+T.~Tanisaki,
+\href{https://arxiv.org/abs/1012.1149}
+    {\emph{Manin triples and differential operators on quantum groups}},
+arXiv:1012.1149 (2010).
+
+\bibitem[Tan2]{Ta}
+T.~Tanisaki,
+\href{https://arxiv.org/abs/2109.03319v4}
+    {\emph{Quantized flag manifolds and non-restricted modules over quantum groups at roots of unity}},
+arXiv:2109.03319v4 (2026).
+
+\end{thebibliography}
+}
+\end{document}
